@@ -1,0 +1,63 @@
+/* AppNest Casino 3.2 — poker room */
+#s-card .lv-tbl{--ar:1.155;--w:min(110%,calc((100dvh - 190px)*.86))}
+#cd-dlr{width:37cqw;bottom:calc(100% - 5cqw);z-index:0}
+#cd-bubble{left:64cqw;bottom:calc(100% + 5cqw);transform-origin:0 100%;border-bottom-left-radius:3px;max-width:29cqw}
+#s-card .lhand .pcard,.bot .pcard{width:var(--cw);height:calc(var(--cw)*1.4);font-size:calc(var(--cw)*.26);border-radius:calc(var(--cw)*.09)}
+#s-card .lhand .pcard .mid,.bot .pcard .mid{font-size:calc(var(--cw)*.6)}
+#s-card .lhand{z-index:3}#s-card .lcard{transition:transform .2s,opacity .25s}
+#cd-d{top:5.5%;--cw:13.5cqw}#cd-d .lcard+.lcard{margin-left:1cqw}
+#cd-c{top:28%;--cw:14cqw}#cd-c .lcard+.lcard{margin-left:1.2cqw}
+#cd-p{top:58%;--cw:18.5cqw}#cd-p .lcard+.lcard{margin-left:1.4cqw}
+#s-card .lhand .lcard.deal{--fx:34cqw;--fy:-34cqw}#cd-d .lcard.deal,#cd-d2 .lcard.deal{--fx:30cqw;--fy:0cqw}
+#cd-dt{top:auto;bottom:calc(100% - 4.6cqw);left:50%;transform:translateX(-50%);font-size:13px;padding:2px 12px;border-width:1px;z-index:5}
+#s-card .topbar h2{font-size:15.5px;line-height:1.12;max-width:27vw;flex:0 1 auto;margin-inline-end:auto}
+#cd-pt{top:auto;bottom:calc(42% + 3px);left:50%;transform:translateX(-50%);font-size:13.5px;padding:2px 12px}
+#s-card[data-g=threecard] #cd-d{--cw:16cqw;top:6.5%}#s-card[data-g=threecard] #cd-p{--cw:20cqw;top:57%}
+#s-card[data-g=caribbean] #cd-d{--cw:14.5cqw;top:6.5%}#s-card[data-g=caribbean] #cd-p{--cw:17cqw;top:59%}#s-card[data-g=caribbean] #cd-p .lcard+.lcard{margin-left:-2.2cqw}
+#s-card[data-g=paigow] #cd-d{--cw:11.6cqw;left:35%;top:9%}#s-card[data-g=paigow] #cd-d .lcard+.lcard{margin-left:-1.6cqw}
+#cd-d2{--cw:11.6cqw;left:78%!important;top:9%}#cd-d2 .lcard+.lcard{margin-left:.6cqw}
+#s-card[data-g=paigow] #cd-p{--cw:15.4cqw;top:62%}#s-card[data-g=paigow] #cd-p .lcard+.lcard{margin-left:-4.3cqw}#s-card[data-g=paigow] #cd-pt{bottom:calc(46% + 3px)}
+#s-card[data-g=paigow] #cd-p .lcard{cursor:pointer;touch-action:manipulation}#cd-p .lcard.low{transform:translateY(-5.5cqw);z-index:2}#cd-p .lcard.low .pcard{outline:3px solid #ffd35a;box-shadow:0 0 16px #ffc83d}
+/* the five cards that made the hand */
+.fin #cd-p .lcard:not(.best),.fin #cd-c .lcard:not(.best){opacity:.45}.fin .lcard.best .pcard{box-shadow:0 0 0 2px #ffd35a,0 0 14px rgba(255,205,80,.8)}.fin #cd-c .lcard.best{transform:translateY(-1.2cqw)}
+/* bets */
+#s-card .spot{top:71%;width:23cqw;height:23cqw}#s-card .spotlabel{top:71%}
+#s-card:not([data-phase=bet]) .spot,#s-card:not([data-phase=bet]) .spotlabel{display:none}
+.tspot{position:absolute;z-index:3;left:80%;top:66%;width:17cqw;height:17cqw;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,225,140,.75);background:rgba(0,0,0,.2);color:#ffe9ad;font-size:10.5px;font-weight:700;line-height:1.15;padding:2px;touch-action:manipulation}
+.tspot.on{border-style:solid}.tspot .stk{position:absolute;width:80%;left:10%;top:10%;transform:translateY(calc(var(--i)*-5.5%));filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tspot b{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font-size:12px;white-space:nowrap;text-shadow:0 1px 4px #000}
+.cbets{position:absolute;z-index:4;left:50%;bottom:-.5%;transform:translateX(-50%);display:flex;gap:5px;direction:ltr}
+.cbets div{display:flex;align-items:center;gap:5px;padding:2px 9px 2px 3px;border-radius:99px;background:rgba(14,8,7,.9);border:1px solid #8a6a40;animation:cbin .25s}.cbets img{width:26px;display:block}@keyframes cbin{from{transform:scale(.6);opacity:0}}
+.cbets span{display:grid;font-size:10.5px;line-height:1.05;color:#d9c59b;text-align:center}.cbets b{font-size:13.5px;color:#ffe08a;font-variant-numeric:tabular-nums}
+#s-card .lv-result{top:auto;bottom:-1.5%;transform:translate(-50%,0) scale(.6);z-index:6;display:grid;gap:2px;justify-items:center;padding:8px 18px;max-width:92cqw}#s-card .lv-result small{font-size:12px;font-weight:600;opacity:.9;white-space:normal;text-align:center}
+/* other players */
+.bot{position:absolute;z-index:3;width:21cqw;display:grid;justify-items:center;transform:translateX(-50%)}.b0{left:13%;top:55%}.b1{left:87%;top:55%}.b2{left:12%;top:-9%}
+.bf{width:13.5cqw;height:13.5cqw;border-radius:50%;overflow:hidden;border:2px solid #d3a94c;background:radial-gradient(circle at 50% 30%,#6b4a38,#24140f);box-shadow:0 4px 9px rgba(0,0,0,.5)}.bf svg{display:block;width:128%;margin:-3% 0 0 -14%}.bf .mx{display:none}.bf .idle{display:block}.bot.win .bf .idle{display:none}.bot.win .bf .happy{display:block}
+.bc{--cw:7.8cqw;display:flex;margin-top:-3.6cqw;gap:.5cqw;direction:ltr}.bot .pcard{margin:0;border:1px solid #d8ccb0;box-shadow:0 2px 5px #0007}.bot .pcard .br,.bot .pcard .mid{display:none}.bot .pcard .tl{position:static;font-size:calc(var(--cw)*.5);font-weight:800;line-height:1}.bot .pcard{display:grid;place-items:center}.bot .pcard.back{border:1.5px solid #fbf6e9}
+.bn{margin-top:2px;padding:1px 8px;border-radius:8px;background:rgba(12,8,8,.8);text-align:center;line-height:1.15;font-size:10.5px;color:#e8d8b4}.bn b{display:block;font-size:11px;color:#fff}.bn span{font-variant-numeric:tabular-nums}
+.bn em{display:block;font-style:normal;font-weight:700;white-space:nowrap;color:#f1ddb0}.bot.win .bn{background:linear-gradient(#ffe39a,#c8932a)}.bot.win .bn *{color:#2a1804}.bot.lose em{color:#ffb7a8}.bot.fold .bf,.bot.fold .bc{opacity:.45}
+/* dock */
+.chint{display:flex;align-items:center;justify-content:center;gap:9px;min-height:32px;color:#f1e0b8;font-size:13.5px;font-weight:600;text-align:center;text-shadow:0 1px 3px #000;line-height:1.2;touch-action:manipulation}.chint b{flex:none;font-size:12.5px;padding:5px 12px;border-radius:99px;border:1px solid #a98343;background:rgba(20,10,8,.85);color:#ffe08a}
+#s-card .lv-dock{gap:6px;min-height:178px}#cd-acts .lbtn{min-height:62px;font-size:17px}#cd-acts .lbtn small{display:block;font-size:12.5px;opacity:.9;font-variant-numeric:tabular-nums}
+body.in-cards .toast{bottom:calc(var(--safe-b) + 172px);padding-block:7px}
+.ptab{display:grid;gap:4px}.ptab div{display:flex;justify-content:space-between;padding:8px 13px;border-radius:9px;background:#2a1b17;border:1px solid #4e3a2a;font-size:14.5px}.ptab b{color:#ffe08a;font-variant-numeric:tabular-nums}
+/* video poker */
+#s-videopoker{background-image:url(../img/bg_luxe.webp)}
+.vcab{width:min(100cqw,84.7cqh,560px);aspect-ratio:1000/1180}
+.vcab .blb{top:1.35%;height:3.9%}.vcab .cab-sign{top:5.6%;height:9.1%;color:#ffe28a}.vcab .cab-meter{top:91.9%;height:6%}
+.vp-win{position:absolute;left:5.8%;top:17%;width:88.4%;height:73.1%;background:radial-gradient(circle at 50% 30%,#12327e,#070f33);display:flex;flex-direction:column;justify-content:space-between;padding:2.6cqw 2cqw 3.4cqw}
+.vp-pays{display:grid;border:1.5px solid #e6c254;border-radius:1.6cqw;overflow:hidden;background:#06103a;flex:1;margin-bottom:9.5cqw}
+.vp-pays div{display:flex;align-items:center;justify-content:space-between;padding:0 3cqw;font-size:max(11.5px,3.75cqw);font-weight:700;color:#ffe27a;line-height:1}.vp-pays div:nth-child(odd){background:rgba(90,130,255,.13)}.vp-pays b{font-variant-numeric:tabular-nums}
+.vp-pays .now{background:linear-gradient(90deg,#c21824,#e8434a)!important;color:#fff}.won .vp-pays .now{animation:tz .3s infinite alternate}
+.vp-hand5{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5cqw;direction:ltr}.vp-c{position:relative;padding:0;touch-action:manipulation;perspective:600px}
+.vp-c .pcard{width:100%;height:23.4cqw;margin:0;border-radius:1.6cqw;font-size:4.4cqw;border:1px solid #d8ccb0;box-shadow:0 4px 9px #0008}.vp-c .pcard .mid{font-size:10cqw}.vp-c i{position:absolute;left:50%;bottom:calc(100% + 1.4cqw);transform:translateX(-50%);font-style:normal;font-weight:800;font-size:max(11.5px,3.7cqw);color:#7f92cc;opacity:0;white-space:nowrap}
+.vp-c:not(:disabled) i{opacity:.75}.vp-c.held i{opacity:1!important;color:#2a1804;background:#ffd35a;border-radius:5px;padding:0 2cqw}.vp-c.held .pcard{outline:3px solid #ffd35a}.vp-c.held .lcard{transform:translateY(-1cqw)}
+@media (orientation:landscape) and (max-height:520px){
+ #s-card{flex-direction:row!important}#s-card .lv-stage{flex:1.5;height:100%}#s-card .lv-tbl{--w:min(100%,calc((100dvh - 78px)*1.155))}#cd-dlr{width:25cqw}#cd-bubble{bottom:calc(100% - 4cqw);left:62cqw}
+ #s-card .lv-dock{flex:1;max-width:330px;justify-content:center;padding-top:58px}#s-card .topbar h2{visibility:hidden}body.in-cards .toast{bottom:14px}#cd-acts,#cd-betdock .brow_{flex-wrap:wrap}#cd-deal{order:-1;flex:1 0 100%}#cd-tray{gap:5px}#cd-tray .tchip{width:46px;height:46px}
+ #s-videopoker{flex-direction:row!important}#s-videopoker .topbar h2{visibility:hidden}#s-videopoker .topbar{pointer-events:none}#s-videopoker .topbar>*{pointer-events:auto}
+}
+@media (min-height:760px) and (orientation:portrait){#s-card .lv-dock{min-height:176px;padding-bottom:calc(var(--safe-b) + 24px)}#s-card .lv-tbl{--w:min(112%,calc((100dvh - 240px)*.86))}}
+
+#s-card .lv-result.show{transform:translate(-50%,0)}#s-card[data-phase=done] .cbets{display:none}#s-card #cd-hint span{max-width:74%}#s-card[data-g=paigow] #cd-hint span{max-width:100%;font-size:12.5px}
+.vcab .cab-meter{left:16%;right:16%}.vcab .cab-meter span:only-child{font-size:max(11px,3.15cqw)}
+.vp-c i.long{font-size:max(8.5px,2.55cqw)}

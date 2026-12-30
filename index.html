@@ -713,7 +713,7 @@ input:focus{border-color:var(--gold);outline:none}
 }
 .game-help-btn{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-dim);background:var(--surface);color:var(--gold);font:900 17px var(--ff-body)}.game-help-btn:active{transform:scale(.94)}.help-box{max-width:560px;text-align:start}.help-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.help-icon{font-size:34px}.help-box h3{margin:0;font:800 23px var(--ff-disp);color:var(--gold)}.help-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}.help-list li{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);line-height:1.55;font-size:13px}.help-list li::before{content:"✓";color:var(--gold);font-weight:900;margin-inline-end:8px}.help-close{width:100%;margin-top:15px;min-height:46px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font-weight:800}@media(max-width:480px){.game-help-btn{width:36px;height:36px;flex-basis:36px}.help-box{max-height:82dvh;overflow:auto;padding:17px}.help-box h3{font-size:19px}.help-list li{font-size:12px;padding:9px 10px}}
 </style>
-<link rel="stylesheet" href="css/tables.css"><link rel="stylesheet" href="css/slots.css">
+<link rel="stylesheet" href="css/tables.css"><link rel="stylesheet" href="css/slots.css"><link rel="stylesheet" href="css/poker.css">
 <style id="abx-css">
 .abx-grp{border:1px solid var(--line);border-radius:var(--r,16px);overflow:hidden;margin-top:12px;background:var(--surface)}
 .abx-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--txt);font:inherit;text-align:start;cursor:pointer}
@@ -791,26 +791,9 @@ input:focus{border-color:var(--gold);outline:none}
 </section>
 
 <!-- ===== VIDEO POKER — Jacks or Better ===== -->
-<section class="screen" id="s-videopoker">
-  <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="vp-screen-title">Video Poker</h2><div class="bal" id="videopoker-bal">0</div></div>
-  <div class="gwrap"><div class="vp-machine">
-    <div class="vp-title" id="vp-machine-title">Jacks or Better</div><div class="vp-sub" id="vp-help"></div>
-    <div class="vp-hand" id="vp-hand"></div><div class="result" id="vp-result"></div>
-    <div class="vp-paytable" id="vp-paytable"></div>
-    <div class="betbar" id="vp-betbar"><div class="betrow"><button class="cbtn" id="vpb-minus">−</button>
-      <div><div class="lbl" id="vp-bet-label"></div><div class="amt" id="vp-bet">25</div></div><button class="cbtn" id="vpb-plus">+</button></div></div>
-    <div class="act-row"><button class="abtn go" id="vp-action" style="font-family:var(--ff-disp);font-size:17px"></button></div>
-  </div></div>
-</section>
-
 <!-- ===== THREE CARD POKER ===== -->
-<section class="screen" id="s-threecard"><div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button><h2 id="tcp-title"></h2><div class="bal" id="threecard-bal">0</div></div><div class="gwrap"><div class="np-table"><div class="np-zone"><div class="np-label" id="tcp-dealer-label"></div><div class="np-hand" id="tcp-dealer"></div><div class="np-info" id="tcp-dhand"></div></div><div class="np-zone"><div class="np-label" id="tcp-you-label"></div><div class="np-hand" id="tcp-player"></div><div class="np-info" id="tcp-phand"></div></div><div class="result" id="tcp-result"></div><div class="np-pay" id="tcp-pay"></div></div><div class="betbar" id="tcp-betbar"><div class="betrow"><button class="cbtn" id="tcp-minus">−</button><div><div class="lbl" id="tcp-bet-label"></div><div class="amt" id="tcp-bet">25</div></div><button class="cbtn" id="tcp-plus">+</button></div></div><div class="act-row" id="tcp-deal-row"><button class="abtn go" id="tcp-deal"></button></div><div class="act-row hidden" id="tcp-play-row"><button class="abtn no" id="tcp-fold"></button><button class="abtn go" id="tcp-play"></button></div></div></section>
 <!-- ===== CARIBBEAN STUD ===== -->
-<section class="screen" id="s-caribbean"><div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button><h2 id="cs-title"></h2><div class="bal" id="caribbean-bal">0</div></div><div class="gwrap"><div class="np-table"><div class="np-zone"><div class="np-label" id="cs-dealer-label"></div><div class="np-hand" id="cs-dealer"></div><div class="np-info" id="cs-dhand"></div></div><div class="np-zone"><div class="np-label" id="cs-you-label"></div><div class="np-hand" id="cs-player"></div><div class="np-info" id="cs-phand"></div></div><div class="result" id="cs-result"></div><div class="np-pay" id="cs-pay"></div></div><div class="betbar" id="cs-betbar"><div class="betrow"><button class="cbtn" id="cs-minus">−</button><div><div class="lbl" id="cs-bet-label"></div><div class="amt" id="cs-bet">25</div></div><button class="cbtn" id="cs-plus">+</button></div></div><div class="act-row" id="cs-deal-row"><button class="abtn go" id="cs-deal"></button></div><div class="act-row hidden" id="cs-play-row"><button class="abtn no" id="cs-fold"></button><button class="abtn go" id="cs-call"></button></div></div></section>
 <!-- ===== PAI GOW POKER ===== -->
-<section class="screen" id="s-paigow"><div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button><h2 id="pg-title"></h2><div class="bal" id="paigow-bal">0</div></div><div class="gwrap"><div class="np-table"><div class="np-zone"><div class="np-label" id="pg-pick-label"></div><div class="pg-hand" id="pg-cards"></div><div class="np-info" id="pg-info"></div></div><div class="pg-split"><div class="pg-box"><div class="np-label" id="pg-low-label"></div><div class="np-hand" id="pg-dealer-low"></div><div class="np-info" id="pg-low-info"></div></div><div class="pg-box"><div class="np-label" id="pg-high-label"></div><div class="np-hand" id="pg-dealer-high"></div><div class="np-info" id="pg-high-info"></div></div></div><div class="result" id="pg-result"></div><div class="np-pay" id="pg-rule"></div></div><div class="betbar" id="pg-betbar"><div class="betrow"><button class="cbtn" id="pg-minus">−</button><div><div class="lbl" id="pg-bet-label"></div><div class="amt" id="pg-bet">25</div></div><button class="cbtn" id="pg-plus">+</button></div></div><div class="act-row"><button class="abtn" id="pg-auto"></button><button class="abtn go" id="pg-action"></button></div></div></section>
-
 <!-- ===== BLACKJACK ===== -->
 <section class="screen lv" id="s-bj" data-phase="bet">
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
@@ -852,32 +835,40 @@ input:focus{border-color:var(--gold);outline:none}
 </div></div>
 
 <!-- ===== POKER (Casino Hold'em vs dealer) ===== -->
-<section class="screen" id="s-poker">
+<section class="screen lv" id="s-card">
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="t-poker"></h2><div class="bal" id="poker-bal">0</div></div>
-  <div class="gwrap">
-    <div class="pk-stage" id="pk-stage">
-      <canvas id="pk-canvas"></canvas>
-      <div class="pk-overlay" id="pk-overlay"></div>
-      <div class="pk-result-band"><div class="result" id="pk-result"></div></div>
-    </div>
-    <div class="betbar" id="pk-betbar">
-      <div class="betrow"><button class="cbtn" id="pkb-minus">−</button>
-        <div><div class="lbl" id="t-ante"></div><div class="amt" id="pk-ante">50</div></div>
-        <button class="cbtn" id="pkb-plus">+</button></div>
-    </div>
-    <div class="act-row" id="pk-deal-row">
-      <button class="abtn go" id="pk-deal" style="font-family:var(--ff-disp);font-size:17px"></button>
-    </div>
-    <div class="act-row hidden" id="pk-play-row">
-      <button class="abtn no" id="pk-fold"></button>
-      <button class="abtn go" id="pk-call"></button>
-    </div>
+    <h2 id="cd-title"></h2><div class="bal" id="card-bal">0</div></div>
+  <div class="lv-stage"><div class="lv-tbl" id="cd-tbl">
+    <div id="cd-dlr"></div><img class="surface" id="cd-img" alt="">
+    <div class="lv-name" id="cd-name"></div><div class="lv-bubble" id="cd-bubble" aria-hidden="true"></div>
+    <div class="lhand" id="cd-d"></div><div class="lhand" id="cd-d2"></div><b class="ltot" id="cd-dt" dir="auto"></b>
+    <div class="lhand" id="cd-c"></div><div id="cd-bots"></div>
+    <div class="spot empty" id="cd-spot" role="img"></div><div class="spotlabel" id="cd-place"></div><button class="tspot hidden" id="cd-trips"></button>
+    <div class="lhand" id="cd-p"></div><b class="ltot" id="cd-pt" dir="auto"></b>
+    <div class="cbets" id="cd-bets"></div>
+    <div class="lv-result" id="cd-res" aria-live="polite"></div>
+  </div></div>
+  <div class="lv-dock">
+    <button class="chint" id="cd-hint"><span dir="auto"></span><b></b></button>
+    <div id="cd-betdock"><div class="tray" id="cd-tray"></div>
+      <div class="brow_"><button class="lbtn sm" id="cd-clear"></button><button class="lbtn sm" id="cd-undo"></button><button class="lbtn sm" id="cd-x2"></button><button class="lbtn main" id="cd-deal"></button></div></div>
+    <div id="cd-play" class="hidden"><div class="brow_" id="cd-acts"></div></div>
   </div>
 </section>
-
-
-
+<section class="screen lv" id="s-videopoker">
+  <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
+    <h2 id="vp-title"></h2><div class="bal" id="videopoker-bal">0</div></div>
+  <div class="sl-main"><div class="cabwrap"><div class="cab vcab" dir="ltr">
+    <img class="cab-img" src="img/cab_vp.webp" alt=""><div class="blb a"></div><div class="blb b"></div>
+    <div class="cab-sign" id="vp-sign"></div>
+    <div class="vp-win"><div class="vp-pays" id="vp-pays" dir="auto"></div><div class="vp-hand5" id="vp-hand"></div></div>
+    <div class="cab-meter" id="vp-meter" aria-live="polite"></div>
+  </div></div></div>
+  <div class="lv-dock sl-dock">
+    <div class="sl-bet"><button id="vp-minus" aria-label="−">−</button><div><small id="vp-bet-l"></small><b id="vp-bet">0</b></div><button id="vp-plus" aria-label="+">+</button></div>
+    <div class="brow_"><button class="lbtn main" id="vp-action"></button></div>
+  </div>
+</section>
 <!-- ===== SCRATCH CARD ===== -->
 <section class="screen" id="s-scratch">
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
@@ -978,47 +969,6 @@ input:focus{border-color:var(--gold);outline:none}
 
 
 <!-- ===== ULTIMATE TEXAS HOLD'EM ===== -->
-<section class="screen" id="s-ultimate">
-  <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="t-ultimate"></h2><div class="bal" id="ultimate-bal">0</div></div>
-  <div class="gwrap">
-    <div class="felt ut-table">
-      <div class="seat-label"><span id="t-ut-dealer"></span> <b id="ut-dscore"></b></div>
-      <div class="hand small" id="ut-dealer"></div>
-      <div class="ut-community" id="ut-community"></div>
-      <div class="result" id="ut-result"></div>
-      <div class="seat-label"><span id="t-ut-you"></span> <b id="ut-pscore"></b></div>
-      <div class="hand small" id="ut-player"></div>
-      <div class="ut-bets" id="ut-bets"></div>
-    </div>
-    <div class="ut-stage-msg" id="ut-stage-msg"></div>
-    <div class="betbar" id="ut-setup">
-      <div class="betrow"><button class="cbtn" id="utb-minus">−</button>
-        <div><div class="lbl" id="t-ut-ante"></div><div class="amt" id="ut-ante-amt">50</div></div>
-        <button class="cbtn" id="utb-plus">+</button></div>
-      <div class="betrow" style="margin-top:8px;font-size:12px;color:var(--muted)">
-        <span id="ut-trips-row"><span id="t-ut-trips"></span>: <b id="ut-trips-amt" style="color:var(--gold)">0</b>
-        <button class="cbtn" id="ut-trips-toggle" style="width:auto;padding:0 10px;font-size:11px;border-radius:999px;margin-inline-start:6px">+</button></span></div>
-    </div>
-    <div class="act-row" id="ut-deal-row">
-      <button class="abtn go" id="ut-deal" style="font-family:var(--ff-disp)"></button>
-    </div>
-    <div class="act-row hidden" id="ut-pre-row">
-      <button class="abtn" id="ut-check1"></button>
-      <button class="abtn go" id="ut-bet4"></button>
-      <button class="abtn go" id="ut-bet3"></button>
-    </div>
-    <div class="act-row hidden" id="ut-flop-row">
-      <button class="abtn" id="ut-check2"></button>
-      <button class="abtn go" id="ut-bet2"></button>
-    </div>
-    <div class="act-row hidden" id="ut-river-row">
-      <button class="abtn no" id="ut-fold"></button>
-      <button class="abtn go" id="ut-bet1"></button>
-    </div>
-  </div>
-</section>
-
 <!-- ===== BACCARAT ===== -->
 <section class="screen" id="s-baccarat">
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
@@ -1276,7 +1226,7 @@ input:focus{border-color:var(--gold);outline:none}
    AppNest Casino — v3.0.0
    Lobby + Slots + Blackjack + Roulette, shared virtual chips.
    ========================================================================= */
-const VERSION = "3.1.0";
+const VERSION = "3.2.0";
 
 const LANG = {
 he:{ dir:"rtl", name:"עברית",
@@ -1518,7 +1468,7 @@ const DEFAULTS = {
   daily:{last:"", streak:0},           // last claim date (YYYY-MM-DD) + consecutive-day streak
   vipXP:0,                             // grows with every wager; drives the VIP level
   ach:{},                             // unlocked achievement ids -> true
-  pending:{}, bjRound:null, talk:true, haptic:true, s5theme:"egypt", slotBets:{}, pendingSpin:false,
+  pending:{}, bjRound:null, talk:true, haptic:true, s5theme:"egypt", slotBets:{}, pendingSpin:false, cardBets:{}, rounds:{},
   poker3d:{played:0,won:0,bestHand:-1,biggestPot:0,peak:START_CHIPS,migrated:false}
 };
 let S = JSON.parse(JSON.stringify(DEFAULTS));
@@ -1546,6 +1496,16 @@ function normalizeState(input, strict=false){
   const br=input.bjRound,okCards=a=>Array.isArray(a)&&a.every(c=>c&&Number.isInteger(c.r)&&c.r>=0&&c.r<13&&Number.isInteger(c.s)&&c.s>=0&&c.s<4);
   if(br&&okCards(br.deck)&&okCards(br.player)&&okCards(br.dealer)&&br.player.length>=2&&br.dealer.length>=2&&br.deck.length+br.player.length+br.dealer.length===52&&finiteNumber(br.bet,0,0)>0)
     out.bjRound={deck:br.deck,player:br.player,dealer:br.dealer,bet:br.bet,doubled:!!br.doubled};
+  /* poker hands in progress: kept only when every card and number makes sense */
+  const cb=input.cardBets&&typeof input.cardBets==="object"?input.cardBets:{}; out.cardBets={}; out.rounds={};
+  for(const k of ["poker","ultimate","threecard","caribbean","paigow","videopoker"]) if(Number.isInteger(cb[k])&&cb[k]>=0&&cb[k]<=1e8) out.cardBets[k]=cb[k];
+  const SH={poker:[2,2,5,["play","show"]],ultimate:[2,2,5,["pre","flop","river","show"]],threecard:[3,3,0,["play","show"]],caribbean:[5,5,0,["play","show"]],paigow:[7,7,0,["split","show"]]},rs=input.rounds&&typeof input.rounds==="object"?input.rounds:{};
+  const nn=v=>Number.isInteger(v)&&v>=0,idx=(a,m,n)=>Array.isArray(a)&&a.length<=m&&a.every(i=>nn(i)&&i<n)&&new Set(a).size===a.length;
+  for(const k in SH){ const r=rs[k],h=SH[k]; if(!r||!nn(r.ante)||!r.ante||!nn(r.play)||!nn(r.trips)||!h[3].includes(r.stage)||!okCards(r.p)||!okCards(r.d)||r.p.length!==h[0]||r.d.length!==h[1]) continue;
+    if(h[2]&&(!okCards(r.c)||r.c.length!==h[2])) continue; if(k==="paigow"&&(!idx(r.low,2,7)||(r.stage==="show"&&r.low.length!==2))) continue;
+    if(k==="poker"&&!(Array.isArray(r.seats)&&r.seats.length<=4&&r.seats[0]&&r.seats[0].me&&r.seats.every(s=>okCards(s.cards)&&s.cards.length===2&&Number.isFinite(s.chips)&&(s.me||(/^[A-Z][a-z]{1,6}$/.test(s.name)&&nn(s.bet)))))) continue;
+    out.rounds[k]=r; }
+  const vr=rs.videopoker; if(vr&&nn(vr.bet)&&vr.bet&&okCards(vr.hand)&&vr.hand.length===5&&okCards(vr.next)&&vr.next.length===5&&idx(vr.held,5,5)) out.rounds.videopoker=vr;
   const p3 = input.poker3d && typeof input.poker3d === "object" ? input.poker3d : {};
   out.poker3d = {
     played:finiteNumber(p3.played,0,0), won:finiteNumber(p3.won,0,0),
@@ -1631,7 +1591,7 @@ function recordOutcome(game, profit){
 function refreshChips(){
   const t = "💰 " + fmt(S.chips);
   const hc = $("home-chips"); if(hc) hc.textContent = t;
-  ["slot-bal","bj-bal","roul-bal","poker-bal","threecard-bal","caribbean-bal","paigow-bal","videopoker-bal","scratch-bal","mines-bal","plinko-bal","crash-bal","ultimate-bal","baccarat-bal","dragon-bal","war-bal","sicbo-bal","chuck-bal","keno-bal","wheel-bal","craps-bal"].forEach(id=>{ const e = $(id); if(e) e.textContent = fmt(S.chips); });
+  ["slot-bal","bj-bal","roul-bal","card-bal","videopoker-bal","scratch-bal","mines-bal","plinko-bal","crash-bal","baccarat-bal","dragon-bal","war-bal","sicbo-bal","chuck-bal","keno-bal","wheel-bal","craps-bal"].forEach(id=>{ const e = $(id); if(e) e.textContent = fmt(S.chips); });
   if(S.chips < 1 && current !== "home") checkBroke();
   if(typeof refreshVipHome === "function") refreshVipHome();
 }
@@ -1705,23 +1665,12 @@ function applyLang(){
   set("t-stats",T("stats")); set("t-settings",T("settings")); set("t-about",T("about"));
   set("t-bj",T("bj")); set("t-roul",T("roul")); set("t-poker",T("poker"));
   const vpCopy=VIDEO_POKER_I18N[S.lang]||VIDEO_POKER_I18N.en;
-  set("vp-screen-title",vpCopy.name);set("vp-machine-title",vpCopy.title);set("vp-help",vpCopy.help);set("vp-bet-label",vpCopy.bet);
-  if(typeof vpState!=="undefined") renderVideoPoker();
-  const npc=newPokerCopy();set("tcp-title",npc.threecard[0]);set("cs-title",npc.caribbean[0]);set("pg-title",npc.paigow[0]);
-  ["tcp","cs"].forEach(p=>{set(p+"-dealer-label",npc.dealer);set(p+"-you-label",npc.you);set(p+"-bet-label",npc.bet);});
-  set("tcp-pay",npc.tcpPay);set("cs-pay",npc.csPay);set("tcp-fold",npc.fold);set("tcp-play",npc.play);set("cs-fold",npc.fold);set("cs-call",npc.call);
-  set("pg-pick-label",npc.pgPick);set("pg-low-label",npc.pgLow);set("pg-high-label",npc.pgHigh);set("pg-bet-label",npc.bet);set("pg-auto",npc.pgAuto);set("pg-rule",npc.pgRule);
-  if(typeof tcpState!=="undefined")renderNewPokerLabels();
   set("t-scratch",T("scratch")); set("t-bet3",T("bet"));
   set("scratch-buy",T("scratch_buy")); set("scratch-reveal",T("scratch_reveal"));
   set("t-mines",T("mines")); set("t-bet5",T("bet")); set("t-mines-count",T("m_mines_n"));
   set("mines-start",T("m_start"));
   set("t-plinko",T("plinko")); set("t-bet6",T("bet")); set("t-pl-risk",T("pl_risk")); set("plinko-drop",T("pl_drop"));
   set("t-crash",T("crash")); set("t-bet7",T("bet")); set("crash-bet-btn",T("cr_bet"));
-  set("t-ultimate",T("ultimate")); set("t-ut-ante",T("ut_ante")); set("t-ut-trips",T("ut_trips"));
-  set("t-ut-dealer",T("ut_dealer")); set("t-ut-you",T("ut_you")); set("ut-deal",T("ut_deal"));
-  set("ut-check1",T("ut_check")); set("ut-bet4",T("ut_bet4")); set("ut-bet3",T("ut_bet3"));
-  set("ut-check2",T("ut_check")); set("ut-bet2",T("ut_bet2")); set("ut-fold",T("ut_fold")); set("ut-bet1",T("ut_bet1"));
   set("t-baccarat",T("baccarat")); set("t-bet8",T("bet")); set("t-bac-player",T("bac_player")); set("t-bac-banker",T("bac_banker"));
   set("bac-player-btn",T("bac_player")); set("bac-banker-btn",T("bac_banker")); set("bac-tie-btn",T("bac_tie"));
   set("t-dragon",T("dragon")); set("t-bet9",T("bet")); set("t-dt-dragon",T("dt_dragon")); set("t-dt-tiger",T("dt_tiger"));
@@ -1765,7 +1714,7 @@ function applyTheme(){
 }
 
 /* ================= NAVIGATION ================= */
-const SCREENS = {home:"s-home",zone:"s-zone",slots:"s-slot",bj:"s-bj",roul:"s-roul",poker:"s-poker",threecard:"s-threecard",caribbean:"s-caribbean",paigow:"s-paigow",videopoker:"s-videopoker",poker3d:"s-poker3d",scratch:"s-scratch",slots5:"s-slot",fruits:"s-slot",neon:"s-slot",treasure:"s-slot",mines:"s-mines",plinko:"s-plinko",crash:"s-crash",ultimate:"s-ultimate",baccarat:"s-baccarat",dragon:"s-dragon",war:"s-war",sicbo:"s-sicbo",chuck:"s-chuck",keno:"s-keno",wheel:"s-wheel",craps:"s-craps",rewards:"s-rewards",stats:"s-stats",settings:"s-set",about:"s-about"};
+const SCREENS = {home:"s-home",zone:"s-zone",slots:"s-slot",bj:"s-bj",roul:"s-roul",poker:"s-card",threecard:"s-card",caribbean:"s-card",paigow:"s-card",videopoker:"s-videopoker",poker3d:"s-poker3d",scratch:"s-scratch",slots5:"s-slot",fruits:"s-slot",neon:"s-slot",treasure:"s-slot",mines:"s-mines",plinko:"s-plinko",crash:"s-crash",ultimate:"s-card",baccarat:"s-baccarat",dragon:"s-dragon",war:"s-war",sicbo:"s-sicbo",chuck:"s-chuck",keno:"s-keno",wheel:"s-wheel",craps:"s-craps",rewards:"s-rewards",stats:"s-stats",settings:"s-set",about:"s-about"};
 let current = "home";
 function poker3dConfig(){ return {chips:S.chips,name:S.name,lang:S.lang,theme:S.theme,mode:S.mode,sound:S.sound,stats:S.poker3d}; }
 function syncPoker3DState(data){
@@ -1822,9 +1771,6 @@ function go(name){
     (current === "bj" && typeof bjState !== "undefined" && bjState === "dealer") ||
     (current === "sicbo" && typeof sicboRolling !== "undefined" && sicboRolling) ||
     (current === "chuck" && typeof chuckRolling !== "undefined" && chuckRolling) ||
-    (current === "threecard" && typeof tcpState !== "undefined" && tcpState === "play") ||
-    (current === "caribbean" && typeof csState !== "undefined" && csState === "play") ||
-    (current === "paigow" && typeof pgState !== "undefined" && pgState === "split") ||
     (current === "craps" && typeof crapsRolling !== "undefined" && crapsRolling);
   if(shortRoundBusy){ toast(T("spinning")); return; }
   document.querySelectorAll(".screen").forEach(s=>{ s.classList.remove("on"); s.setAttribute("aria-hidden","true"); });
@@ -1835,16 +1781,12 @@ function go(name){
   if(SCREENS[name] === "s-slot") enterSlot();
   if(name === "bj") enterBJ();
   if(name === "roul") enterRoulette();
-  if(name === "poker") enterPoker();
-  if(name === "threecard") enterThreeCard();
-  if(name === "caribbean") enterCaribbean();
-  if(name === "paigow") enterPaiGow();
+  if(SCREENS[name] === "s-card") enterCards();
   if(name === "videopoker") enterVideoPoker();
   if(name === "scratch") enterScratch();
   if(name === "mines") enterMines();
   if(name === "plinko") enterPlinko();
   if(name === "crash") enterCrash();
-  if(name === "ultimate") enterUltimate();
   if(name === "baccarat") enterBaccarat();
   if(name === "dragon") enterDragon();
   if(name === "war") enterWar();
@@ -2114,436 +2056,7 @@ function cardHTML(card, faceDown){
 <script src="js/core.js"></script>
 <script src="js/tables.js"></script>
 <script src="js/slots.js"></script>
-
-<script>
-"use strict";
-/* =========================================================================
-   GAME 4 — CASINO HOLD'EM (each player vs the dealer, rotating bots)
-   Uses the same SUITS/RANKS/freshDeck/cardHTML from the blackjack block.
-   ========================================================================= */
-const PK_NAMES = ["Vera","Marco","Sasha","Nadia","Leo","Rin","Omar","Bea","Kai","Tariq","Mia","Yon"];
-let pkAnte = 50;
-let pkDeck = [], pkCommunity = [], pkDealer = [];
-let pkSeats = [];          // {name, chips, bot, cards, folded, called, status, statusCls, active}
-let pkState = "bet";       // bet | flop | showdown
-let pkAwaitingNext = false;
-const PK_MAX_BOTS = 3;
-
-/* ---- 5-card hand evaluator (category + tiebreak kickers) ---- */
-function rankCounts(cards){
-  const c = {}; cards.forEach(k=>{ c[k.r] = (c[k.r]||0)+1; }); return c;
-}
-function eval5(cards){
-  // returns [category, ...tiebreakers]  (higher array compares greater)
-  const ranks = cards.map(c=>c.r).sort((a,b)=>b-a);
-  const suits = cards.map(c=>c.s);
-  const counts = rankCounts(cards);
-  const flush = suits.every(s=>s===suits[0]);
-  // straight: unique consecutive; treat Ace(0) as high(13) too
-  const uniq = [...new Set(ranks)].sort((a,b)=>b-a);
-  let straightHigh = -1;
-  const withAceHigh = uniq.includes(0) ? [13, ...uniq] : uniq;
-  for(let i=0;i<=withAceHigh.length-5;i++){
-    let ok = true;
-    for(let j=0;j<4;j++){ if(withAceHigh[i]-1 !== withAceHigh[i+1+ (j? j-1:0)] ){} }
-  }
-  // simpler straight detection
-  function isStraight(arr){
-    for(let i=0;i<=arr.length-5;i++){
-      let run = true;
-      for(let j=0;j<4;j++){ if(arr[i+j]-1 !== arr[i+j+1]){ run = false; break; } }
-      if(run) return arr[i];
-    }
-    return -1;
-  }
-  straightHigh = isStraight(withAceHigh);
-  // convert rank index to poker value (A high): 0->14, others r+1
-  const rv = r => r===0 ? 14 : r+1;
-  const groups = Object.entries(counts).map(([r,n])=>({r:parseInt(r), n}))
-    .sort((a,b)=> b.n-a.n || rv(b.r)-rv(a.r));
-  const kick = groups.map(g=>rv(g.r));
-  if(flush && straightHigh !== -1) return [8, straightHigh===13?14:straightHigh+1];
-  if(groups[0].n === 4) return [7, rv(groups[0].r), kick[1]];
-  if(groups[0].n === 3 && groups[1] && groups[1].n === 2) return [6, rv(groups[0].r), rv(groups[1].r)];
-  const highCards = ranks.map(rv).sort((a,b)=>b-a);
-  if(flush) return [5, ...highCards];
-  if(straightHigh !== -1) return [4, straightHigh===13?14:straightHigh+1];
-  if(groups[0].n === 3) return [3, rv(groups[0].r), ...kick.slice(1)];
-  if(groups[0].n === 2 && groups[1] && groups[1].n === 2) return [2, rv(groups[0].r), rv(groups[1].r), kick[2]];
-  if(groups[0].n === 2) return [1, rv(groups[0].r), ...kick.slice(1)];
-  return [0, ...highCards];
-}
-function bestOf7(cards){
-  // Choose the best five from any legal 5-7 card set. The old implementation
-  // always removed exactly two cards, which evaluated a five-card flop as 3 cards.
-  if(cards.length < 5 || cards.length > 7) return null;
-  let best = null;
-  const chosen = [];
-  function choose(start){
-    if(chosen.length === 5){
-      const score = eval5(chosen.map(i=>cards[i]));
-      if(!best || cmpScore(score, best) > 0) best = score;
-      return;
-    }
-    for(let i=start;i<=cards.length-(5-chosen.length);i++){
-      chosen.push(i); choose(i+1); chosen.pop();
-    }
-  }
-  choose(0);
-  return best;
-}
-function cmpScore(x, y){
-  for(let i=0;i<Math.max(x.length,y.length);i++){
-    const a = x[i]||0, b = y[i]||0; if(a !== b) return a-b;
-  }
-  return 0;
-}
-const HR_KEYS = ["hr_hc","hr_pair","hr_2pair","hr_trips","hr_straight","hr_flush","hr_fh","hr_quads","hr_sf","hr_sf"];
-function handName(score){ return T(HR_KEYS[score[0]] === "hr_sf" && score[0]===8 && score[1]===14 ? "hr_rf" : HR_KEYS[score[0]]); }
-
-/* ---- seat management: bots join, bust, and leave ---- */
-function makeBot(){
-  const used = pkSeats.map(s=>s.name);
-  const pool = PK_NAMES.filter(n=>!used.includes(n));
-  const name = pool.length ? pool[randomInt(pool.length)] : "Bot"+randomInt(99);
-  return {name, chips: 800 + randomInt(2200), bot:true, cards:[], folded:false, called:false, status:"", statusCls:""};
-}
-function initSeats(){
-  pkSeats = [{name: S.name.trim() || T("guest"), chips: S.chips, bot:false, cards:[], folded:false, called:false, status:"", statusCls:"", me:true}];
-  const n = 1 + randomInt(PK_MAX_BOTS);   // 1..3 bots at the start
-  for(let i=0;i<n;i++) pkSeats.push(makeBot());
-}
-function refillSeats(){
-  // remove broke bots (announce), then sometimes add newcomers up to the max
-  for(let i=pkSeats.length-1;i>=0;i--){
-    const s = pkSeats[i];
-    if(s.bot && s.chips < pkAnte){ toast(T("leaves", {n:s.name})); pkSeats.splice(i,1); }
-  }
-  const botCount = pkSeats.filter(s=>s.bot).length;
-  if(botCount < PK_MAX_BOTS && randomFloat() < 0.7){
-    const add = Math.min(PK_MAX_BOTS - botCount, 1 + (randomFloat()<0.3?1:0));
-    for(let i=0;i<add;i++){ const b = makeBot(); pkSeats.push(b); toast(T("joins", {n:b.name})); }
-  }
-}
-
-function enterPoker(){
-  if(pkState==="flop"){ requestAnimationFrame(()=>pkResize()); return; }
-  pkAnte = Math.min(Math.max(50, pkAnte), Math.max(50, S.chips));
-  $("pk-ante").textContent = fmt(pkAnte);
-  if(!pkSeats.length) initSeats();
-  pkSeats[0].chips = S.chips; pkSeats[0].name = S.name.trim() || T("guest");
-  pkState = "bet";
-  pkCommunity = []; pkDealer = [];
-  pkSeats.forEach(s=>{ s.cards = []; s.folded = false; s.called = false; s.status = ""; s.statusCls=""; });
-  $("pk-result").textContent = "";
-  $("pk-deal-row").classList.remove("hidden");
-  $("pk-betbar").classList.remove("hidden");
-  $("pk-play-row").classList.add("hidden");
-  $("pk-deal").textContent = T("pk_deal");
-  pkAwaitingNext = false;
-  requestAnimationFrame(()=>pkResize());   // size the canvas, then draw + render
-  checkBroke();
-}
-$("pkb-minus").onclick = ()=>{ pkAnte = Math.max(50, pkAnte - 50); $("pk-ante").textContent = fmt(pkAnte); blip(600,.03); };
-$("pkb-plus").onclick  = ()=>{ pkAnte = Math.max(50, Math.min(Math.floor(S.chips/100)*50, pkAnte + 50)); $("pk-ante").textContent = fmt(pkAnte); blip(700,.03); };
-
-/* ---- draw the perspective felt table on canvas ---- */
-let pkCanvas, pkCtx, pkSeatXY = [], pkDealerXY = null, pkCommXY = [];
-function pkResize(){
-  pkCanvas = $("pk-canvas"); if(!pkCanvas) return;
-  const stage = $("pk-stage");
-  const w = stage.clientWidth, h = stage.clientHeight;
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  pkCanvas.width = w * dpr; pkCanvas.height = h * dpr;
-  pkCtx = pkCanvas.getContext("2d"); pkCtx.setTransform(dpr,0,0,dpr,0,0);
-  drawPokerTable(w, h);
-  renderPoker(pkState !== "showdown");
-}
-function drawPokerTable(w, h){
-  const x = pkCtx; if(!x) return;
-  x.clearRect(0,0,w,h);
-  // dark surround
-  x.fillStyle = getComputedStyle(document.body).getPropertyValue("--bg").trim() || "#080808";
-  x.fillRect(0,0,w,h);
-
-  const feltCol = getComputedStyle(document.body).getPropertyValue("--felt").trim() || "#0d3a2b";
-  const gold = getComputedStyle(document.body).getPropertyValue("--gold").trim() || "#d4af37";
-  const cx = w/2;
-  // the table is an ellipse in perspective: wide at top (dealer), narrowing down.
-  // We draw it as a rounded "arena": an ellipse clipped, with a wooden rail.
-  const tableTop = h*0.06, tableBot = h*0.9;
-  const topRx = w*0.46, botRx = w*0.30;
-  const midY = (tableTop+tableBot)/2;
-
-  // wooden rail (slightly larger outline)
-  function tablePath(padX, padY){
-    x.beginPath();
-    // build a capsule-ish ellipse via bezier: top arc wide, bottom arc narrow
-    const t = tableTop - padY, b = tableBot + padY;
-    const trx = topRx + padX, brx = botRx + padX;
-    x.moveTo(cx - trx, t + (b-t)*0.16);
-    x.bezierCurveTo(cx - trx, t, cx + trx, t, cx + trx, t + (b-t)*0.16);       // top edge
-    x.bezierCurveTo(cx + trx, midY, cx + brx, b - (b-t)*0.10, cx + brx*0.62, b); // right side down
-    x.bezierCurveTo(cx + brx*0.3, b + (b-t)*0.04, cx - brx*0.3, b + (b-t)*0.04, cx - brx*0.62, b); // bottom
-    x.bezierCurveTo(cx - brx, b - (b-t)*0.10, cx - trx, midY, cx - trx, t + (b-t)*0.16); // left side up
-    x.closePath();
-  }
-  // rail
-  x.save(); tablePath(14, 12);
-  x.fillStyle = "#3a2a18"; x.fill();
-  x.lineWidth = 3; x.strokeStyle = "rgba(0,0,0,.5)"; x.stroke();
-  x.restore();
-  // felt
-  x.save(); tablePath(0,0);
-  const g = x.createRadialGradient(cx, midY, 20, cx, midY, Math.max(topRx, tableBot-tableTop));
-  g.addColorStop(0, mix(feltCol, "#ffffff", 0.10));
-  g.addColorStop(1, feltCol);
-  x.fillStyle = g; x.fill();
-  // gold arc line inside the rail
-  x.lineWidth = 2.5; x.strokeStyle = gold; x.globalAlpha = .8; x.stroke(); x.globalAlpha = 1;
-  x.clip();
-
-  // betting spots along the lower arc + dealer spot on top — purely decorative
-  x.strokeStyle = "rgba(255,255,255,.12)"; x.lineWidth = 1.5;
-  x.font = "600 " + Math.round(h*0.018) + "px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
-  x.fillStyle = "rgba(255,255,255,.16)";
-
-  // compute seat anchor points along the bottom arc and store for the overlay
-  pkSeatXY = seatAnchors(cx, w, h, tableTop, tableBot, topRx, botRx);
-  pkDealerXY = {x:cx, y:tableTop + (tableBot-tableTop)*0.10};
-  // community row sits just below centre
-  pkCommXY = [];
-  const commY = midY + (tableBot-tableTop)*0.02;
-  const commSpread = Math.min(w*0.62, 5*42);
-  for(let i=0;i<5;i++){ pkCommXY.push({x: cx - commSpread/2 + commSpread*(i/4), y: commY}); }
-
-  // draw faint ellipses where players sit
-  pkSeatXY.forEach(p=>{ x.beginPath(); x.ellipse(p.x, p.y+30, 30, 12, 0, 0, Math.PI*2); x.stroke(); });
-
-  // watermark
-  x.save(); x.globalAlpha = .06; x.fillStyle = gold;
-  x.font = "700 " + Math.round(h*0.05) + "px 'Cinzel',serif";
-  x.fillText("APPNEST", cx, midY + (tableBot-tableTop)*0.16); x.restore();
-
-  x.restore();
-}
-function mix(hex, other, t){
-  const p = h=>{ h=h.replace('#',''); if(h.length===3)h=h.split('').map(c=>c+c).join(''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; };
-  const a=p(hex), b=p(other);
-  const c=a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-  return "rgb("+c[0]+","+c[1]+","+c[2]+")";
-}
-function seatAnchors(cx, w, h, tableTop, tableBot, topRx, botRx){
-  // place up to 4 seats along the lower arc, centred, with the human in the middle-front
-  const n = pkSeats.length;
-  const arcY = tableBot - (tableBot-tableTop)*0.24;
-  // keep the row narrower than the table's bottom width so edge cards stay on felt
-  const spread = Math.min(w*0.58, n*78);
-  const pts = [];
-  for(let i=0;i<n;i++){
-    const t = n===1 ? 0.5 : i/(n-1);
-    const px = cx - spread/2 + spread*t;
-    // curve the row: ends sit a little higher than the centre
-    const py = arcY - Math.sin(Math.PI*t) * (tableBot-tableTop)*0.05 + (tableBot-tableTop)*0.01;
-    pts.push({x:px, y:py});
-  }
-  return pts;
-}
-
-function renderPoker(hideAll){
-  const overlay = $("pk-overlay"); if(!overlay) return;
-  const stage = $("pk-stage");
-  const w = stage.clientWidth, h = stage.clientHeight;
-  overlay.innerHTML = "";
-  const showDown = pkState === "showdown";
-
-  // dealer cards
-  if(pkDealerXY){
-    const cw = 46;
-    pkDealer.forEach((c,i)=>{
-      const el = tmpCard(c, hideAll && !showDown, true);
-      el.style.left = (pkDealerXY.x + (i-0.5)*cw*0.95) + "px";
-      el.style.top = pkDealerXY.y + "px";
-      overlay.appendChild(el);
-    });
-    // dealer label
-    overlay.appendChild(nameTag(pkDealerXY.x, pkDealerXY.y - 40, {name:T("dealer_seat"), chips:null, status:"", statusCls:"", me:false}));
-  }
-  // community cards
-  pkCommunity.forEach((c,i)=>{
-    if(!pkCommXY[i]) return;
-    const el = tmpCard(c, false, false);
-    el.style.left = pkCommXY[i].x + "px";
-    el.style.top = pkCommXY[i].y + "px";
-    overlay.appendChild(el);
-  });
-  // players
-  pkSeats.forEach((s,idx)=>{
-    const p = pkSeatXY[idx]; if(!p) return;
-    const showCards = s.me || showDown;
-    const cw = 34;
-    if(s.cards.length){
-      s.cards.forEach((c,i)=>{
-        const el = tmpCard(c, !showCards, false);
-        el.style.left = (p.x + (i-0.5)*cw*0.9) + "px";
-        el.style.top = (p.y - 6) + "px";
-        if(s.folded) el.style.opacity = ".4";
-        overlay.appendChild(el);
-      });
-    }
-    // your-turn highlight ring
-    if(s.me && pkState === "flop"){
-      const ring = document.createElement("div");
-      ring.className = "pk-turn";
-      ring.style.left = p.x + "px"; ring.style.top = (p.y + 4) + "px";
-      ring.style.width = "84px"; ring.style.height = "74px";
-      overlay.appendChild(ring);
-    }
-    overlay.appendChild(nameTag(p.x, p.y + 40, s));
-  });
-
-  // "your turn" hint at the bottom
-  if(pkState === "flop"){
-    const hint = document.createElement("div");
-    hint.className = "your-turn-hint";
-    hint.innerHTML = '<span>'+esc(T("pk_call_q"))+'</span>';
-    overlay.appendChild(hint);
-  }
-}
-function tmpCard(card, faceDown, big){
-  const wrap = document.createElement("div");
-  wrap.innerHTML = cardHTML(card, faceDown);
-  const el = wrap.firstChild;
-  el.classList.add("pcard");
-  if(big) el.classList.add("big");
-  return el;
-}
-function nameTag(x, y, s){
-  const d = document.createElement("div");
-  d.className = "pk-nametag" + (s.me?" me":"") + (s.folded?" folded":"");
-  if(s.me) d.setAttribute("data-you", T("you"));
-  d.style.left = x + "px"; d.style.top = y + "px";
-  d.innerHTML = '<div class="nm">'+esc(s.name)+'</div>'+
-    (s.chips!=null ? '<div class="ch">'+fmt(s.chips)+'</div>' : '')+
-    '<div class="st '+(s.statusCls||"")+'">'+esc(s.status||"")+'</div>';
-  return d;
-}
-
-$("pk-deal").onclick = ()=>{
-  // if we just finished a hand, this button means "next hand" — rotate the table first
-  if(pkAwaitingNext){
-    pkAwaitingNext = false;
-    refillSeats();
-    enterPoker();
-    return;
-  }
-  if(S.chips < pkAnte*2){ toast(S.chips < pkAnte ? T("t_toolow") : lt("keep")); checkBroke(); return; }
-  ac();
-  // player pays ante
-  addChips(-pkAnte); S.stats.hands++; wager(pkAnte); save();
-  pkSeats[0].chips = S.chips;
-  // bots ante up
-  pkSeats.forEach(s=>{ if(s.bot){ s.chips -= pkAnte; s.betTotal = pkAnte; } else s.betTotal = pkAnte;
-    s.cards = []; s.folded = false; s.called = false; s.status = ""; s.statusCls=""; });
-
-  pkDeck = freshDeck();
-  pkDealer = [pkDeck.pop(), pkDeck.pop()];
-  pkSeats.forEach(s=>{ s.cards = [pkDeck.pop(), pkDeck.pop()]; sfxCard(); });
-  pkCommunity = [pkDeck.pop(), pkDeck.pop(), pkDeck.pop()];   // the flop
-  pkState = "flop";
-  $("pk-deal-row").classList.add("hidden");
-  $("pk-betbar").classList.add("hidden");
-  $("pk-play-row").classList.remove("hidden");
-  $("pk-fold").textContent = T("pk_fold");
-  $("pk-call").textContent = T("ante_call") + " (" + fmt(pkAnte) + ")";
-  $("pk-call").disabled = S.chips < pkAnte;
-  // bots decide now (call or fold) based on their 2 cards + flop
-  pkSeats.forEach(s=>{ if(s.bot) botDecide(s); });
-  renderPoker(true);
-};
-function botDecide(s){
-  // simple: evaluate current 5 (hole+flop), call with anything a pair or better,
-  // or a decent high card; fold weak junk. Add a little randomness.
-  const score = bestOf7([...s.cards, ...pkCommunity]);
-  const strong = score[0] >= 1 || (score[0] === 0 && score[1] >= 12);
-  if(strong || randomFloat() < 0.25){ s.called = true; s.chips -= pkAnte; s.betTotal += pkAnte; }
-  else { s.folded = true; s.status = T("pk_fold_msg"); s.statusCls = "lose"; }
-}
-
-$("pk-fold").onclick = ()=>{
-  if(pkState !== "flop") return;
-  pkSeats[0].folded = true; pkSeats[0].status = T("pk_fold_msg"); pkSeats[0].statusCls = "lose";
-  finishPoker();
-};
-$("pk-call").onclick = ()=>{
-  if(pkState !== "flop") return;
-  if(S.chips < pkAnte){ toast(T("t_toolow")); return; }
-  addChips(-pkAnte); wager(pkAnte); pkSeats[0].chips = S.chips; pkSeats[0].called = true; pkSeats[0].betTotal += pkAnte;
-  finishPoker();
-};
-
-function finishPoker(){
-  pkState = "showdown";
-  $("pk-play-row").classList.add("hidden");
-  // deal turn + river
-  pkCommunity.push(pkDeck.pop(), pkDeck.pop());
-  const dealerScore = bestOf7([...pkDealer, ...pkCommunity]);
-  const dealerQualifies = dealerScore[0] >= 1;   // dealer needs a pair to qualify
-
-  // ante bonus paytable — pays on the ante for strong hands, win or lose
-  // (category index: 4 straight,5 flush,6 full house,7 quads,8 straight/royal flush)
-  const BONUS = {4:1, 5:2, 6:3, 7:10};
-
-  let myMsg = "", myCls = "";
-  pkSeats.forEach(s=>{
-    if(s.folded){ s.status = T("pk_fold_msg"); s.statusCls = "lose"; return; }
-    const sc = bestOf7([...s.cards, ...pkCommunity]);
-    const cmp = cmpScore(sc, dealerScore);
-    let ret = 0;                       // chips returned to the player (they staked s.betTotal)
-    if(cmp > 0){
-      ret = dealerQualifies ? (s.betTotal * 2) : (s.betTotal + pkAnte);  // win: even money on stake
-      s.status = handName(sc); s.statusCls = "win";
-    }else if(cmp === 0){
-      ret = s.betTotal;                // push: stake back
-      s.status = T("pk_push"); s.statusCls = "";
-    }else{
-      ret = 0;                         // lose the stake
-      s.status = handName(sc); s.statusCls = "lose";
-    }
-    // ante bonus for a strong hand, regardless of the dealer
-    const bonusMult = sc[0]===8 ? (sc[1]===14 ? 100 : 20) : (BONUS[sc[0]]||0);
-    if(bonusMult) ret += pkAnte * bonusMult;
-    s.chips += ret;
-
-    if(s.me){
-      const profit = ret - s.betTotal;
-      if(profit > 0){ myMsg = T("pk_win", {a:fmt(profit)}); myCls = "win"; }
-      else if(profit < 0){ myMsg = T("pk_lose"); myCls = "lose"; }
-      else { myMsg = T("pk_push"); myCls = "push"; }
-      S.chips = s.chips; if(S.chips > S.stats.peak) S.stats.peak = S.chips;
-      if(profit > 0){ S.stats.won += profit; if(profit > S.stats.biggest) S.stats.biggest = profit; }
-      recordOutcome("casinoHoldem", profit);
-      save();
-    }
-  });
-
-  const res = $("pk-result");
-  res.className = "result " + myCls;
-  res.textContent = (dealerQualifies ? "" : T("pk_dealer_nq") + " · ") + myMsg;
-  myCls === "win" ? sfxWin() : (myCls==="push"? sfxChip() : sfxLose());
-  renderPoker(false);
-  refreshChips();
-
-  // wait for the player: show a "next hand" button instead of auto-advancing.
-  // rotate the table (bots join/leave) only when they choose to continue.
-  const dealRow = $("pk-deal-row");
-  dealRow.classList.remove("hidden");
-  $("pk-betbar").classList.remove("hidden");
-  const deal = $("pk-deal");
-  deal.textContent = T("pk_next");
-  pkAwaitingNext = true;
-}
-</script>
+<script src="js/poker.js"></script>
 
 <script>
 "use strict";
@@ -2798,211 +2311,6 @@ function chuckResolve(){
   if(payout){addChips(payout);res.className="result win";res.textContent=c.win.replace("{n}",fmt(matches)).replace("{a}",fmt(profit));matches===3?sfxBigWin():sfxWin();}
   else{res.className="result lose";res.textContent=c.lose;sfxLose();}
   recordOutcome("chuckALuck",profit);chuckRolling=false;refreshChips();checkBroke();
-}
-</script>
-
-<script>
-"use strict";
-/* =========================================================================
-   GAME 13 — ULTIMATE TEXAS HOLD'EM (single player vs dealer, staged betting)
-   Ante + Blind (equal) + optional Trips bonus. Play bet: x4/x3 pre-flop,
-   x2 after flop, x1 after river, or fold. Uses bestOf7/handName from poker.
-   ========================================================================= */
-let utAnte = 50, utTrips = 0, utTripsOn = false;
-let utDeck = [], utPlayer = [], utDealer = [], utCommunity = [];
-let utPlayBet = 0, utStage = "bet";   // bet | pre | flop | river | done
-let utAwaitingNext = false;
-
-// Blind pays a paytable for straight+ (on top of even money); Trips pays on player's hand.
-function utBlindMultiplier(score){
-  if(score[0]===8) return score[1]===14 ? 500 : 50;
-  return ({4:1,5:1.5,6:3,7:10})[score[0]] || 0;
-}
-function utTripsMultiplier(score){
-  if(score[0]===8) return score[1]===14 ? 50 : 40;
-  return ({3:3,4:4,5:7,6:8,7:30})[score[0]] || 0;
-}
-
-const utMaxAnte=()=>Math.floor((S.chips-utTrips)/3/50)*50;   // ante + blind + at least a x1 play bet
-function enterUltimate(){
-  if(["pre","flop","river"].includes(utStage)) return;   // the hand waits for you
-  utAnte = Math.min(Math.max(50, utAnte), Math.max(50, utMaxAnte()));
-  $("ut-ante-amt").textContent = fmt(utAnte);
-  $("ut-trips-amt").textContent = fmt(utTrips);
-  utStage = "bet"; utPlayBet = 0; utAwaitingNext = false;
-  utPlayer = []; utDealer = []; utCommunity = [];
-  $("ut-dealer").innerHTML = ""; $("ut-player").innerHTML = ""; $("ut-community").innerHTML = "";
-  $("ut-dscore").textContent = ""; $("ut-pscore").textContent = "";
-  $("ut-result").className = "result"; $("ut-result").textContent = "";
-  $("ut-stage-msg").textContent = "";
-  $("ut-bets").innerHTML = "";
-  $("ut-setup").classList.remove("hidden");
-  $("ut-deal-row").classList.remove("hidden");
-  $("ut-deal").textContent = T("ut_deal");
-  ["ut-pre-row","ut-flop-row","ut-river-row"].forEach(id=>$(id).classList.add("hidden"));
-  checkBroke();
-}
-$("utb-minus").onclick = ()=>{ if(utStage!=="bet") return; utAnte = Math.max(50, utAnte-50); $("ut-ante-amt").textContent = fmt(utAnte); blip(600,.03); };
-$("utb-plus").onclick  = ()=>{ if(utStage!=="bet") return; utAnte = Math.max(50, Math.min(utMaxAnte(), utAnte+50)); $("ut-ante-amt").textContent = fmt(utAnte); blip(700,.03); };
-$("ut-trips-toggle").onclick = ()=>{
-  if(utStage!=="bet") return;
-  utTrips = utTrips ? 0 : utAnte;   // toggle trips = ante amount
-  $("ut-trips-amt").textContent = fmt(utTrips);
-  blip(700,.03);
-};
-
-function utRenderBets(){
-  const rows = [[T("ut_ante"),utAnte],[T("ut_blind"),utAnte]];
-  if(utTrips) rows.push([T("ut_trips"),utTrips]);
-  if(utPlayBet) rows.push([T("ut_play"),utPlayBet]);
-  $("ut-bets").innerHTML = rows.map(r=>'<div class="ut-chip">'+esc(r[0])+'<b>'+fmt(r[1])+'</b></div>').join("");
-}
-
-$("ut-deal").onclick = ()=>{
-  if(utAwaitingNext){ enterUltimate(); return; }
-  const upfront = utAnte*2 + utTrips;   // ante + blind + trips
-  if(S.chips < upfront + utAnte){ toast(S.chips < upfront ? T("t_toolow") : lt("keep")); checkBroke(); return; }
-  ac(); addChips(-upfront); S.stats.hands++; wager(upfront); save();
-  utDeck = freshDeck();
-  utPlayer = [utDeck.pop(), utDeck.pop()];
-  utDealer = [utDeck.pop(), utDeck.pop()];
-  utCommunity = [utDeck.pop(),utDeck.pop(),utDeck.pop(),utDeck.pop(),utDeck.pop()];  // pre-draw all 5
-  utPlayBet = 0; utStage = "pre";
-  // show player's 2 cards + dealer face-down
-  $("ut-player").innerHTML = utPlayer.map(c=>cardHTML(c,false)).join("");
-  $("ut-dealer").innerHTML = utDealer.map(c=>cardHTML(c,true)).join("");
-  $("ut-community").innerHTML = utCommunity.map(c=>cardHTML(c,true)).join("");
-  utRenderBets();
-  sfxCard();
-  $("ut-setup").classList.add("hidden");
-  $("ut-deal-row").classList.add("hidden");
-  $("ut-pre-row").classList.remove("hidden");
-  $("ut-stage-msg").textContent = T("ut_pre");
-};
-
-// pre-flop actions
-$("ut-bet4").onclick = ()=>{ if(utStage==="pre") utMakePlay(4); };
-$("ut-bet3").onclick = ()=>{ if(utStage==="pre") utMakePlay(3); };
-$("ut-check1").onclick = ()=>{ if(utStage==="pre") utAdvanceToFlop(); };
-// flop actions
-$("ut-bet2").onclick = ()=>{ if(utStage==="flop") utMakePlay(2); };
-$("ut-check2").onclick = ()=>{ if(utStage==="flop") utAdvanceToRiver(); };
-// river actions
-$("ut-bet1").onclick = ()=>{ if(utStage==="river") utMakePlay(1); };
-$("ut-fold").onclick = ()=>{ if(utStage==="river") utFold(); };
-
-function utMakePlay(mult){
-  const bet = utAnte * mult;
-  if(S.chips < bet){ toast(T("t_toolow")); return; }
-  addChips(-bet); utPlayBet = bet; wager(bet); save();
-  utRenderBets();
-  ["ut-pre-row","ut-flop-row","ut-river-row"].forEach(id=>$(id).classList.add("hidden"));
-  utShowdown();
-}
-function utAdvanceToFlop(){
-  utStage = "flop";
-  // reveal 3 community cards
-  $("ut-community").innerHTML =
-    utCommunity.map((c,i)=>cardHTML(c, i>=3)).join("");
-  sfxCard();
-  $("ut-pre-row").classList.add("hidden");
-  $("ut-flop-row").classList.remove("hidden");
-  $("ut-stage-msg").textContent = T("ut_flop");
-}
-function utAdvanceToRiver(){
-  utStage = "river";
-  // reveal all 5 community cards
-  $("ut-community").innerHTML = utCommunity.map(c=>cardHTML(c,false)).join("");
-  sfxCard();
-  $("ut-flop-row").classList.add("hidden");
-  $("ut-river-row").classList.remove("hidden");
-  $("ut-stage-msg").textContent = T("ut_turn");
-}
-function utFold(){
-  // player forfeits ante + blind (+ trips already resolved separately below)
-  utStage = "done";
-  $("ut-river-row").classList.add("hidden");
-  finishUltimate(true);
-}
-
-function utShowdown(){
-  utStage = "done";
-  finishUltimate(false);
-}
-
-function finishUltimate(folded){
-  // reveal everything
-  $("ut-dealer").innerHTML = utDealer.map(c=>cardHTML(c,false)).join("");
-  $("ut-community").innerHTML = utCommunity.map(c=>cardHTML(c,false)).join("");
-  const pScore = bestOf7([...utPlayer, ...utCommunity]);
-  const dScore = bestOf7([...utDealer, ...utCommunity]);
-  $("ut-pscore").textContent = handName(pScore);
-  $("ut-dscore").textContent = handName(dScore);
-
-  let ret = 0;   // total chips returned to player (stakes already deducted)
-  const msgs = [];
-
-  // ---- Trips bonus (pays on player's hand regardless of dealer / fold) ----
-  if(utTrips){
-    const tripsMult = utTripsMultiplier(pScore);
-    if(tripsMult){
-      const tripsWin = utTrips + utTrips * tripsMult;
-      ret += tripsWin;
-      msgs.push(T("ut_trips_win", {h:handName(pScore), a:fmt(tripsWin - utTrips)}));
-    }
-    // else trips lost
-  }
-
-  let mainMsg = "", cls = "";
-  if(folded){
-    // lose ante + blind + play (play is 0 since fold only before betting). Trips already handled.
-    cls = "lose"; mainMsg = T("ut_fold_msg");
-  }else{
-    const dealerQualifies = dScore[0] >= 1;   // dealer needs pair+
-    const cmp = cmpScore(pScore, dScore);
-    // ANTE: pushes if dealer doesn't qualify; else even money on win/loss
-    // BLIND: pays paytable on win (straight+), pushes on <straight win, loses on loss
-    // PLAY: always even money on win
-    if(cmp > 0){
-      // player wins
-      ret += utPlayBet * 2;                       // play pays 1:1
-      if(dealerQualifies){ ret += utAnte * 2; }   // ante pays 1:1
-      else { ret += utAnte; msgs.push(T("ut_dnq")); }  // ante pushes
-      // blind
-      let blindRet = utAnte;                       // stake back
-       const blindMult = utBlindMultiplier(pScore);
-       if(blindMult) blindRet += utAnte * blindMult;
-      ret += blindRet;
-      cls = "win"; mainMsg = T("ut_win", {a:""});
-    }else if(cmp === 0){
-      // tie: all push
-      ret += utPlayBet + utAnte + utAnte;
-      cls = "push"; mainMsg = T("ut_push");
-    }else{
-      // player loses ante + blind + play
-      cls = "lose"; mainMsg = T("ut_lose");
-    }
-  }
-
-  const upfront = utAnte*2 + utTrips;
-  const totalStaked = upfront + utPlayBet;
-  if(ret > 0) addChips(ret);
-  const profit = ret - totalStaked;
-
-  // finalize message with actual profit number
-  if(cls === "win") mainMsg = T("ut_win", {a:fmt(profit)});
-  const res = $("ut-result");
-  res.className = "result " + cls;
-  res.textContent = [mainMsg].concat(msgs).join(" · ");
-  $("ut-stage-msg").textContent = "";
-  cls === "win" ? sfxWin() : (cls === "push" ? sfxChip() : sfxLose());
-  recordOutcome("ultimate", profit);
-
-  // offer next hand
-  $("ut-deal-row").classList.remove("hidden");
-  $("ut-deal").textContent = T("ut_next");
-  utAwaitingNext = true;
-  refreshChips(); checkBroke();
 }
 </script>
 
@@ -4013,48 +3321,6 @@ function buildRewards(){
 <script>
 "use strict";
 /* =========================================================================
-   GAMES 21–23 — THREE CARD, CARIBBEAN STUD, PAI GOW POKER
-   ========================================================================= */
-function renderNewPokerLabels(){
-  const c=newPokerCopy();if($("tcp-deal"))$("tcp-deal").textContent=tcpState==="done"?c.next:c.deal;if($("cs-deal"))$("cs-deal").textContent=csState==="done"?c.next:c.deal;if($("pg-action"))$("pg-action").textContent=pgState==="ready"?c.deal:pgState==="split"?c.pgSet:c.next;
-}
-function threeScore(cards){
-  const vals=cards.map(c=>c.r===0?14:c.r+1).sort((a,b)=>b-a),flush=cards.every(c=>c.s===cards[0].s),uniq=[...new Set(vals)];
-  const straight=uniq.length===3&&((vals[0]-vals[2]===2)||(vals.join(",")==="14,3,2")),high=vals.join(",")==="14,3,2"?3:vals[0];
-  const counts={};vals.forEach(v=>counts[v]=(counts[v]||0)+1);const groups=Object.entries(counts).map(([v,n])=>({v:+v,n})).sort((a,b)=>b.n-a.n||b.v-a.v);
-  if(straight&&flush)return[5,high];if(groups[0].n===3)return[4,groups[0].v];if(straight)return[3,high];if(flush)return[2,...vals];if(groups[0].n===2)return[1,groups[0].v,groups[1].v];return[0,...vals];
-}
-const THREE_NAMES=["hr_hc","hr_pair","hr_flush","hr_straight","hr_trips","hr_sf"];
-function threeName(s){return T(THREE_NAMES[s[0]]);}
-function cardsInto(id,cards,hidden=0){$(id).innerHTML=cards.map((c,i)=>cardHTML(c,i<hidden)).join("");}
-
-let tcpBet=25,tcpDeck=[],tcpPlayer=[],tcpDealer=[],tcpState="ready";
-function enterThreeCard(){tcpBet=Math.min(Math.max(5,tcpBet),Math.max(5,S.chips));tcpState="ready";tcpPlayer=[];tcpDealer=[];cardsInto("tcp-player",[]);cardsInto("tcp-dealer",[]);$("tcp-result").textContent="";$("tcp-phand").textContent="";$("tcp-dhand").textContent="";$("tcp-bet").textContent=fmt(tcpBet);$("tcp-betbar").classList.remove("hidden");$("tcp-deal-row").classList.remove("hidden");$("tcp-play-row").classList.add("hidden");renderNewPokerLabels();checkBroke();}
-$("tcp-minus").onclick=()=>{tcpBet=Math.max(5,tcpBet-5);$("tcp-bet").textContent=fmt(tcpBet);};$("tcp-plus").onclick=()=>{tcpBet=Math.max(5,Math.min(Math.floor(S.chips/10)*5,tcpBet+5));$("tcp-bet").textContent=fmt(tcpBet);};
-$("tcp-deal").onclick=()=>{if(tcpState==="done"){enterThreeCard();return;}if(S.chips<tcpBet*2){toast(S.chips<tcpBet?T("t_toolow"):lt("keep"));return;}addChips(-tcpBet);wager(tcpBet);S.stats.hands++;tcpDeck=freshDeck();tcpPlayer=[tcpDeck.pop(),tcpDeck.pop(),tcpDeck.pop()];tcpDealer=[tcpDeck.pop(),tcpDeck.pop(),tcpDeck.pop()];tcpState="play";cardsInto("tcp-player",tcpPlayer);cardsInto("tcp-dealer",tcpDealer,3);$("tcp-phand").textContent=threeName(threeScore(tcpPlayer));$("tcp-betbar").classList.add("hidden");$("tcp-deal-row").classList.add("hidden");$("tcp-play-row").classList.remove("hidden");sfxCard();};
-$("tcp-fold").onclick=()=>{if(tcpState!=="play")return;tcpState="done";cardsInto("tcp-dealer",tcpDealer);$("tcp-dhand").textContent=threeName(threeScore(tcpDealer));$("tcp-result").className="result lose";$("tcp-result").textContent=newPokerCopy().folded;recordOutcome("threeCardPoker",-tcpBet);$("tcp-play-row").classList.add("hidden");$("tcp-deal-row").classList.remove("hidden");renderNewPokerLabels();sfxLose();};
-$("tcp-play").onclick=()=>{if(tcpState!=="play"||S.chips<tcpBet){toast(T("t_toolow"));return;}addChips(-tcpBet);wager(tcpBet);const ps=threeScore(tcpPlayer),ds=threeScore(tcpDealer),qual=ds[0]>0||ds[1]>=12,cmp=cmpScore(ps,ds),bonus=ps[0]===3?tcpBet:ps[0]===4?tcpBet*4:ps[0]===5?tcpBet*5:0;let payout=0,msg,cls;if(!qual){payout=tcpBet*3+bonus;msg=newPokerCopy().noqualify;cls="win";}else if(cmp>0){payout=tcpBet*4+bonus;msg=newPokerCopy().win.replace("{a}",fmt(payout-tcpBet*2));cls="win";}else if(cmp===0){payout=tcpBet*2+bonus;msg=newPokerCopy().push;cls="push";}else{payout=bonus;msg=newPokerCopy().lose;cls=bonus?"push":"lose";}if(payout)addChips(payout);const profit=payout-tcpBet*2;recordOutcome("threeCardPoker",profit);cardsInto("tcp-dealer",tcpDealer);$("tcp-dhand").textContent=threeName(ds)+(qual?" · "+newPokerCopy().qualify:" · "+newPokerCopy().noqualify);$("tcp-result").className="result "+cls;$("tcp-result").textContent=msg;tcpState="done";$("tcp-play-row").classList.add("hidden");$("tcp-deal-row").classList.remove("hidden");renderNewPokerLabels();profit>0?sfxWin():profit===0?sfxChip():sfxLose();};
-
-let csBet=25,csDeck=[],csPlayer=[],csDealer=[],csState="ready";
-function enterCaribbean(){csBet=Math.min(Math.max(5,csBet),Math.max(5,S.chips));csState="ready";csPlayer=[];csDealer=[];cardsInto("cs-player",[]);cardsInto("cs-dealer",[]);$("cs-result").textContent="";$("cs-phand").textContent="";$("cs-dhand").textContent="";$("cs-bet").textContent=fmt(csBet);$("cs-betbar").classList.remove("hidden");$("cs-deal-row").classList.remove("hidden");$("cs-play-row").classList.add("hidden");renderNewPokerLabels();checkBroke();}
-$("cs-minus").onclick=()=>{csBet=Math.max(5,csBet-5);$("cs-bet").textContent=fmt(csBet);};$("cs-plus").onclick=()=>{csBet=Math.max(5,Math.min(Math.floor(S.chips/15)*5,csBet+5));$("cs-bet").textContent=fmt(csBet);};
-$("cs-deal").onclick=()=>{if(csState==="done"){enterCaribbean();return;}if(S.chips<csBet*3){toast(S.chips<csBet?T("t_toolow"):lt("keep"));return;}addChips(-csBet);wager(csBet);S.stats.hands++;csDeck=freshDeck();csPlayer=Array.from({length:5},()=>csDeck.pop());csDealer=Array.from({length:5},()=>csDeck.pop());csState="play";cardsInto("cs-player",csPlayer);cardsInto("cs-dealer",csDealer,4);$("cs-phand").textContent=handName(eval5(csPlayer));$("cs-betbar").classList.add("hidden");$("cs-deal-row").classList.add("hidden");$("cs-play-row").classList.remove("hidden");sfxCard();};
-$("cs-fold").onclick=()=>{if(csState!=="play")return;csState="done";cardsInto("cs-dealer",csDealer);$("cs-dhand").textContent=handName(eval5(csDealer));$("cs-result").className="result lose";$("cs-result").textContent=newPokerCopy().folded;recordOutcome("caribbeanStud",-csBet);$("cs-play-row").classList.add("hidden");$("cs-deal-row").classList.remove("hidden");renderNewPokerLabels();sfxLose();};
-$("cs-call").onclick=()=>{if(csState!=="play"||S.chips<csBet*2){toast(T("t_toolow"));return;}addChips(-csBet*2);wager(csBet*2);const ps=eval5(csPlayer),ds=eval5(csDealer),qual=ds[0]>0||(ds[0]===0&&ds[1]===14&&ds[2]>=13),cmp=cmpScore(ps,ds),mult=ps[0]===8?(ps[1]===14?100:50):([1,1,2,3,4,5,7,20][ps[0]]||1);let payout=0,msg,cls;if(!qual){payout=csBet*4;msg=newPokerCopy().noqualify;cls="win";}else if(cmp>0){payout=csBet*2+csBet*2*(mult+1);msg=newPokerCopy().win.replace("{a}",fmt(payout-csBet*3));cls="win";}else if(cmp===0){payout=csBet*3;msg=newPokerCopy().push;cls="push";}else{msg=newPokerCopy().lose;cls="lose";}if(payout)addChips(payout);const profit=payout-csBet*3;recordOutcome("caribbeanStud",profit);cardsInto("cs-dealer",csDealer);$("cs-dhand").textContent=handName(ds)+(qual?" · "+newPokerCopy().qualify:" · "+newPokerCopy().noqualify);$("cs-result").className="result "+cls;$("cs-result").textContent=msg;csState="done";$("cs-play-row").classList.add("hidden");$("cs-deal-row").classList.remove("hidden");renderNewPokerLabels();profit>0?sfxWin():profit===0?sfxChip():sfxLose();};
-
-let pgBet=25,pgDeck=[],pgPlayer=[],pgDealer=[],pgLow=new Set(),pgState="ready";
-function pgTwoScore(cards){const v=cards.map(c=>c.r===0?14:c.r+1).sort((a,b)=>b-a);return v[0]===v[1]?[1,v[0]]:[0,...v];}
-function pgBestSplit(cards){let best=null;for(let a=0;a<6;a++)for(let b=a+1;b<7;b++){const low=[cards[a],cards[b]],high=cards.filter((_,i)=>i!==a&&i!==b),ls=pgTwoScore(low),hs=eval5(high);if(cmpScore(hs,ls)<0)continue;const x={ids:[a,b],low,high,ls,hs};if(!best||cmpScore(hs,best.hs)>0||(cmpScore(hs,best.hs)===0&&cmpScore(ls,best.ls)>0))best=x;}return best;}
-function renderPaiGow(){const c=newPokerCopy(),grid=$("pg-cards");grid.innerHTML="";pgPlayer.forEach((card,i)=>{const b=document.createElement("button");b.className="pg-card"+(pgLow.has(i)?" low":"");b.innerHTML=cardHTML(card,false);b.disabled=pgState!=="split";b.setAttribute("aria-pressed",String(pgLow.has(i)));b.onclick=()=>{if(pgLow.has(i))pgLow.delete(i);else if(pgLow.size<2)pgLow.add(i);renderPaiGow();};grid.appendChild(b);});let info=pgState==="split"?c.pgPick:"";if(pgState==="split"&&pgLow.size===2){const ids=[...pgLow],low=ids.map(i=>pgPlayer[i]),high=pgPlayer.filter((_,i)=>!pgLow.has(i)),ls=pgTwoScore(low),hs=eval5(high);info=c.pgLow+": "+(ls[0]?T("hr_pair"):T("hr_hc"))+" · "+c.pgHigh+": "+handName(hs)+(cmpScore(hs,ls)<0?" · "+c.pgFoul:"");}$("pg-info").textContent=info;$("pg-auto").disabled=pgState!=="split";renderNewPokerLabels();}
-function enterPaiGow(){pgBet=Math.min(Math.max(5,pgBet),Math.max(5,S.chips));pgState="ready";pgPlayer=[];pgDealer=[];pgLow.clear();$("pg-cards").innerHTML="";$("pg-dealer-low").innerHTML="";$("pg-dealer-high").innerHTML="";$("pg-low-info").textContent="";$("pg-high-info").textContent="";$("pg-result").textContent="";$("pg-bet").textContent=fmt(pgBet);$("pg-betbar").classList.remove("hidden");renderNewPokerLabels();checkBroke();}
-$("pg-minus").onclick=()=>{pgBet=Math.max(5,pgBet-5);$("pg-bet").textContent=fmt(pgBet);};$("pg-plus").onclick=()=>{pgBet=Math.min(S.chips,pgBet+5);$("pg-bet").textContent=fmt(pgBet);};
-$("pg-auto").onclick=()=>{if(pgState!=="split")return;const s=pgBestSplit(pgPlayer);pgLow=new Set(s.ids);renderPaiGow();};
-$("pg-action").onclick=()=>{const c=newPokerCopy();if(pgState==="done"){enterPaiGow();return;}if(pgState==="ready"){if(S.chips<pgBet){toast(T("t_toolow"));return;}addChips(-pgBet);wager(pgBet);S.stats.hands++;pgDeck=freshDeck();pgPlayer=Array.from({length:7},()=>pgDeck.pop());pgDealer=Array.from({length:7},()=>pgDeck.pop());pgLow.clear();pgState="split";$("pg-betbar").classList.add("hidden");renderPaiGow();sfxCard();return;}if(pgLow.size!==2){toast(c.pgNeed);return;}const ids=[...pgLow],plow=ids.map(i=>pgPlayer[i]),phigh=pgPlayer.filter((_,i)=>!pgLow.has(i)),pls=pgTwoScore(plow),phs=eval5(phigh);if(cmpScore(phs,pls)<0){toast(c.pgFoul);return;}const dealer=pgBestSplit(pgDealer),highWin=cmpScore(phs,dealer.hs)>0,lowWin=cmpScore(pls,dealer.ls)>0;cardsInto("pg-dealer-low",dealer.low);cardsInto("pg-dealer-high",dealer.high);$("pg-low-info").textContent=dealer.ls[0]?T("hr_pair"):T("hr_hc");$("pg-high-info").textContent=handName(dealer.hs);let payout=0,msg,cls;if(highWin&&lowWin){payout=Math.floor(pgBet*1.95);msg=c.pgWin.replace("{a}",fmt(payout-pgBet));cls="win";}else if(highWin||lowWin){payout=pgBet;msg=c.pgPush;cls="push";}else{msg=c.pgLose;cls="lose";}if(payout)addChips(payout);const profit=payout-pgBet;recordOutcome("paiGowPoker",profit);$("pg-result").className="result "+cls;$("pg-result").textContent=msg;pgState="done";renderPaiGow();profit>0?sfxWin():profit===0?sfxChip():sfxLose();};
-</script>
-
-<script>
-"use strict";
-/* =========================================================================
    GAME 19 — CASINO WAR
    ========================================================================= */
 let warBet=25,warDeck=[],warState="ready";
@@ -4092,76 +3358,6 @@ $("war-go").onclick=()=>{
   const win=warValue(player)>=warValue(dealer),c=warCopy();
   if(win){addChips(warBet*3);const msg=warValue(player)===warValue(dealer)?c.secondtie:c.warwin;warFinish(warBet,msg.replace("{a}",fmt(warBet)),"win");}
   else warFinish(-warBet*2,c.warlose,"lose");
-};
-</script>
-
-<script>
-"use strict";
-/* =========================================================================
-   GAME 18 — VIDEO POKER (full-pay 9/6 Jacks or Better)
-   One wager per hand. Payout multipliers include the returned stake.
-   ========================================================================= */
-const VP_PAY = [
-  {key:"royal",mult:800,label:"hr_rf"},{key:"straightFlush",mult:50,label:"hr_sf"},
-  {key:"quads",mult:25,label:"hr_quads"},{key:"fullHouse",mult:9,label:"hr_fh"},
-  {key:"flush",mult:6,label:"hr_flush"},{key:"straight",mult:4,label:"hr_straight"},
-  {key:"trips",mult:3,label:"hr_trips"},{key:"twoPair",mult:2,label:"hr_2pair"},
-  {key:"jacks",mult:1,label:"vp_jacks"}
-];
-let vpBet=25,vpDeck=[],vpHand=[],vpHeld=new Set(),vpState="ready";
-function vpCopy(){return VIDEO_POKER_I18N[S.lang]||VIDEO_POKER_I18N.en;}
-function vpHandResult(hand){
-  const ranks=hand.map(c=>c.r).sort((a,b)=>a-b), counts={};ranks.forEach(r=>counts[r]=(counts[r]||0)+1);
-  const groups=Object.values(counts).sort((a,b)=>b-a),flush=hand.every(c=>c.s===hand[0].s);
-  const unique=[...new Set(ranks)],wheel=unique.join(",")==="0,1,2,3,4",broadway=unique.join(",")==="0,9,10,11,12";
-  const straight=unique.length===5&&(wheel||broadway||unique[4]-unique[0]===4);
-  const royal=flush&&broadway;
-  let key="none",mult=0,label="";
-  if(royal){key="royal";mult=800;label="hr_rf";}
-  else if(straight&&flush){key="straightFlush";mult=50;label="hr_sf";}
-  else if(groups[0]===4){key="quads";mult=25;label="hr_quads";}
-  else if(groups[0]===3&&groups[1]===2){key="fullHouse";mult=9;label="hr_fh";}
-  else if(flush){key="flush";mult=6;label="hr_flush";}
-  else if(straight){key="straight";mult=4;label="hr_straight";}
-  else if(groups[0]===3){key="trips";mult=3;label="hr_trips";}
-  else if(groups[0]===2&&groups[1]===2){key="twoPair";mult=2;label="hr_2pair";}
-  else{
-    const pairRank=Number(Object.keys(counts).find(r=>counts[r]===2));
-    if(Number.isInteger(pairRank)&&(pairRank===0||pairRank>=10)){key="jacks";mult=1;label="vp_jacks";}
-  }
-  return {key,mult,name:label==="vp_jacks"?vpCopy().title:T(label)};
-}
-function vpPaytable(){
-  const c=vpCopy();$("vp-paytable").innerHTML=VP_PAY.map(p=>'<div class="vp-pay"><span>'+esc(p.label==="vp_jacks"?c.title:T(p.label))+'</span><b>'+p.mult+'×</b></div>').join("");
-}
-function renderVideoPoker(){
-  const c=vpCopy(),hand=$("vp-hand");if(!hand)return;
-  $("vp-screen-title").textContent=c.name;$("vp-machine-title").textContent=c.title;$("vp-help").textContent=c.help;$("vp-bet-label").textContent=c.bet;
-  hand.innerHTML="";
-  for(let i=0;i<5;i++){
-    const b=document.createElement("button");b.className="vp-card"+(vpHeld.has(i)?" held":"");b.dataset.hold=c.hold;
-    b.setAttribute("aria-pressed",String(vpHeld.has(i)));b.setAttribute("aria-label",c.hold+" "+(i+1));
-    b.innerHTML=vpHand[i]?cardHTML(vpHand[i],false):'<div class="pcard back"></div>';
-    b.disabled=vpState!=="dealt";b.onclick=()=>{vpHeld.has(i)?vpHeld.delete(i):vpHeld.add(i);sfxCard();renderVideoPoker();};hand.appendChild(b);
-  }
-  $("vp-bet").textContent=fmt(vpBet);$("vp-betbar").classList.toggle("hidden",vpState==="dealt");
-  $("vp-action").textContent=vpState==="ready"?c.deal:(vpState==="dealt"?c.draw:c.next);vpPaytable();
-}
-function enterVideoPoker(){if(vpState!=="dealt"){vpState="ready";vpHand=[];vpHeld.clear();$("vp-result").textContent="";}renderVideoPoker();checkBroke();}
-$("vpb-minus").onclick=()=>{vpBet=Math.max(5,vpBet-5);renderVideoPoker();blip(600,.03);};
-$("vpb-plus").onclick=()=>{vpBet=Math.min(S.chips,vpBet+5);renderVideoPoker();blip(700,.03);};
-$("vp-action").onclick=()=>{
-  if(vpState==="done"){vpState="ready";vpHand=[];vpHeld.clear();$("vp-result").textContent="";renderVideoPoker();return;}
-  if(vpState==="ready"){
-    if(S.chips<vpBet){toast(T("t_toolow"));checkBroke();return;}
-    addChips(-vpBet);wager(vpBet);S.stats.hands++;vpDeck=freshDeck();vpHand=Array.from({length:5},()=>vpDeck.pop());vpHeld.clear();vpState="dealt";
-    $("vp-result").textContent="";sfxCard();renderVideoPoker();return;
-  }
-  for(let i=0;i<5;i++)if(!vpHeld.has(i))vpHand[i]=vpDeck.pop();
-  const result=vpHandResult(vpHand),payout=vpBet*result.mult,profit=payout-vpBet,res=$("vp-result");
-  if(payout){addChips(payout);res.className="result win";res.textContent=vpCopy().win.replace("{h}",result.name).replace("{a}",fmt(payout));payout>=vpBet*9?sfxBigWin():sfxWin();}
-  else{res.className="result lose";res.textContent=vpCopy().lose;sfxLose();}
-  recordOutcome("videoPoker",profit);vpState="done";vpHeld.clear();renderVideoPoker();refreshChips();checkBroke();
 };
 </script>
 

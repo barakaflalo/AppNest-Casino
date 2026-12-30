@@ -36,7 +36,7 @@ applyTheme = function(){ applyThemeBase(); if(isGame(current)) document.body.dat
 /* ---- interrupted rounds: a stake is held until the round is settled ----
    Blackjack is saved card by card (S.bjRound); every other game is refunded. */
 const wagerBase = wager, recordBase = recordOutcome;
-wager = function(n){ if(isGame(current) && current!=="bj") S.pending[current]=(S.pending[current]||0)+n; wagerBase(n); };
+wager = function(n){ if(isGame(current) && current!=="bj" && !SAVED_HANDS.includes(current)) S.pending[current]=(S.pending[current]||0)+n; wagerBase(n); };
 recordOutcome = function(g,p){ delete S.pending[current]; recordBase(g,p); };
 function settlePending(){
   const sum = Object.values(S.pending).reduce((a,b)=>a+b,0);
@@ -79,10 +79,6 @@ const goBase = go;
 go = function(name){
   disarmExit();
   const was=current;
-  if(["threecard","caribbean","paigow"].includes(current)&&name!==current){
-    const st=current==="threecard"?tcpState:current==="caribbean"?csState:pgState;
-    if(st==="play"||st==="split"){ toast(lt("finish")); return; }
-  }
   goBase(name);
   if(current!==was){ applyTheme(); document.body.classList.toggle("in-live",current==="bj"||current==="roul"); }
 };
