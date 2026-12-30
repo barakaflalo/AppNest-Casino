@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "AppNest Casino · קזינו",
+  "short_name": "Casino",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e0706",
+  "theme_color": "#0e0706",
+  "description": "קזינו חברתי לשעשוע עם ז׳יטונים וירטואליים בלבד",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "he",
+  "dir": "rtl",
+  "categories": [
+    "games"
+  ]
+}

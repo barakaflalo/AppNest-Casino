@@ -1,6 +1,6 @@
 /* AppNest Casino 3.2 — poker room */
 #s-card .lv-tbl{--ar:1.155;--w:min(110%,calc((100dvh - 190px)*.86))}
-#cd-dlr{width:37cqw;bottom:calc(100% - 5cqw);z-index:0}
+#cd-dlr{width:32cqw;bottom:calc(100% - 4.5cqw);z-index:0}
 #cd-bubble{left:64cqw;bottom:calc(100% + 5cqw);transform-origin:0 100%;border-bottom-left-radius:3px;max-width:29cqw}
 #s-card .lhand .pcard,.bot .pcard{width:var(--cw);height:calc(var(--cw)*1.4);font-size:calc(var(--cw)*.26);border-radius:calc(var(--cw)*.09)}
 #s-card .lhand .pcard .mid,.bot .pcard .mid{font-size:calc(var(--cw)*.6)}
@@ -31,7 +31,7 @@
 #s-card .lv-result{top:auto;bottom:-1.5%;transform:translate(-50%,0) scale(.6);z-index:6;display:grid;gap:2px;justify-items:center;padding:8px 18px;max-width:92cqw}#s-card .lv-result small{font-size:12px;font-weight:600;opacity:.9;white-space:normal;text-align:center}
 /* other players */
 .bot{position:absolute;z-index:3;width:21cqw;display:grid;justify-items:center;transform:translateX(-50%)}.b0{left:13%;top:55%}.b1{left:87%;top:55%}.b2{left:12%;top:-9%}
-.bf{width:13.5cqw;height:13.5cqw;border-radius:50%;overflow:hidden;border:2px solid #d3a94c;background:radial-gradient(circle at 50% 30%,#6b4a38,#24140f);box-shadow:0 4px 9px rgba(0,0,0,.5)}.bf svg{display:block;width:128%;margin:-3% 0 0 -14%}.bf .mx{display:none}.bf .idle{display:block}.bot.win .bf .idle{display:none}.bot.win .bf .happy{display:block}
+.bf{width:15cqw;height:15cqw;border-radius:50%;overflow:hidden;border:2px solid #d3a94c;background:radial-gradient(circle at 50% 30%,#6b4a38,#24140f);box-shadow:0 4px 9px rgba(0,0,0,.5)}.bf img{display:block;width:100%;height:100%}.bf .mx{display:none}.bf .idle{display:block}.bot.win .bf .idle{display:none}.bot.win .bf .happy{display:block}
 .bc{--cw:7.8cqw;display:flex;margin-top:-3.6cqw;gap:.5cqw;direction:ltr}.bot .pcard{margin:0;border:1px solid #d8ccb0;box-shadow:0 2px 5px #0007}.bot .pcard .br,.bot .pcard .mid{display:none}.bot .pcard .tl{position:static;font-size:calc(var(--cw)*.5);font-weight:800;line-height:1}.bot .pcard{display:grid;place-items:center}.bot .pcard.back{border:1.5px solid #fbf6e9}
 .bn{margin-top:2px;padding:1px 8px;border-radius:8px;background:rgba(12,8,8,.8);text-align:center;line-height:1.15;font-size:10.5px;color:#e8d8b4}.bn b{display:block;font-size:11px;color:#fff}.bn span{font-variant-numeric:tabular-nums}
 .bn em{display:block;font-style:normal;font-weight:700;white-space:nowrap;color:#f1ddb0}.bot.win .bn{background:linear-gradient(#ffe39a,#c8932a)}.bot.win .bn *{color:#2a1804}.bot.lose em{color:#ffb7a8}.bot.fold .bf,.bot.fold .bc{opacity:.45}
@@ -61,3 +61,4 @@ body.in-cards .toast{bottom:calc(var(--safe-b) + 172px);padding-block:7px}
 #s-card .lv-result.show{transform:translate(-50%,0)}#s-card[data-phase=done] .cbets{display:none}#s-card #cd-hint span{max-width:74%}#s-card[data-g=paigow] #cd-hint span{max-width:100%;font-size:12.5px}
 .vcab .cab-meter{left:16%;right:16%}.vcab .cab-meter span:only-child{font-size:max(11px,3.15cqw)}
 .vp-c i.long{font-size:max(8.5px,2.55cqw)}
+@media (orientation:portrait) and (max-height:700px){#s-card .lv-tbl{bottom:-10px}}

@@ -128,25 +128,19 @@ cd.paigow={dealer:"lin",stat:"paiGowPoker",need:1,min:10,chips:[10,25,100,500,10
 const pgMine=r=>({ls:pgTwoScore(r.low.map(i=>r.p[i])),hs:eval5(r.p.filter((_,i)=>!r.low.includes(i)))});
 const CARD_IDS=Object.keys(cd), SAVED_HANDS=[...CARD_IDS,"videopoker"];
 
-/* ---- more dealers, and faces for the players at the hold'em table ---- */
-Object.assign(DEALERS,{
- maya:{skin:["#e8b48a","#b97a50"],hair:["#1c1416","#060405"],vest:["#1d3a78","#0b1a3c"],tie:"#d9b24a",lip:"#a8343f",female:true},
- adam:{skin:["#a9704a","#74452a"],hair:["#1d1512","#080505"],vest:["#0d5a5c","#04292b"],tie:"#e6c254",lip:"#7a3a30",female:false},
- lin:{skin:["#fbdcbd","#e0a982"],hair:["#8a4526","#4d2010"],vest:["#4c1d66","#220a32"],tie:"#e6c254",lip:"#c04a5a",female:true}
-});
-const PK_FACES={Vera:[1,"#c98a3a","#8a5a1c",0],Marco:[0,"#2a1a12","#120a06",1],Sasha:[1,"#a63d22","#6b2110",0],Nadia:[1,"#1a1214","#060404",1],Leo:[0,"#b07a34","#6e4818",0],Rin:[1,"#26202c","#0c0a10",0],Omar:[0,"#141010","#050303",2],Bea:[1,"#5a3320","#2c160b",0],Kai:[0,"#3a2a20","#1a100a",0],Tariq:[0,"#1c1412","#080504",1],Mia:[1,"#e0b85a","#a87c28",0],Yon:[0,"#777374","#454142",0]};
-const PK_SKIN=[["#f8d3b2","#dd9f78"],["#dda476","#ae7248"],["#8f5b3b","#5f3822"]],PK_VEST=[["#7a2a34","#3c1016"],["#25506e","#0e2636"],["#3d6b3a","#183416"],["#6b4a8a","#301c44"]];
-const PK_NAMES=Object.keys(PK_FACES);
-PK_NAMES.forEach((n,i)=>{ const f=PK_FACES[n]; DEALERS["p"+n]={skin:PK_SKIN[f[3]],hair:[f[1],f[2]],vest:PK_VEST[i%4],tie:"#d9c49a",lip:f[3]===2?"#6d352c":"#b04a4c",female:!!f[0]}; });
+/* ---- the players at the hold'em table, from the AppNest cast ---- */
+const PK_CAST={Ruti:3,Beni:2,Shimon:11,Vera:10,Marco:8,Leo:4,Nadia:5}, PK_NAMES=Object.keys(PK_CAST);
+const PK_LOCAL={he:{Ruti:"רותי",Beni:"בני",Shimon:"שמעון",Vera:"ורה",Marco:"מרקו",Leo:"ליאו",Nadia:"נדיה"},ru:{Ruti:"Рути",Beni:"Бени",Shimon:"Шимон",Vera:"Вера",Marco:"Марко",Leo:"Лео",Nadia:"Надя"},ar:{Ruti:"روتي",Beni:"بيني",Shimon:"شمعون",Vera:"فيرا",Marco:"ماركو",Leo:"ليو",Nadia:"نادية"}};
+const pkName=n=>(PK_LOCAL[S.lang]||{})[n]||n, pkFace=n=>PK_CAST[n]||[1,6,7,9,12][n.length%5];
 for(const l in LT) ["maya","adam","lin"].forEach(k=>LT[l][k]=(PT[l]||PT.en)[k]);
 
 /* players come and go between hands, as before */
 let pkSeats=[]; const PK_MAX_BOTS=3;
-function makeBot(){ const used=pkSeats.map(s=>s.name),pool=PK_NAMES.filter(n=>!used.includes(n)); return {name:pool[randomInt(pool.length)],chips:800+randomInt(2200)}; }
+function makeBot(){ const used=pkSeats.map(s=>s.name),pool=PK_NAMES.filter(n=>!used.includes(n)&&PK_CAST[n]!==S.avatar); return {name:pool[randomInt(pool.length)],chips:800+randomInt(2200)}; }
 function refillSeats(ante){
   if(!pkSeats.length){ const n=1+randomInt(PK_MAX_BOTS); pkSeats=[]; for(let i=0;i<n;i++) pkSeats.push(makeBot()); return; }
-  for(let i=pkSeats.length-1;i>=0;i--) if(pkSeats[i].chips<ante*2){ if(pkSeats[i].chips<50) toast(T("leaves",{n:pkSeats[i].name})); else { pkSeats[i].chips+=ante*(4+randomInt(8)); continue; } pkSeats.splice(i,1); }
-  if(pkSeats.length<PK_MAX_BOTS&&randomFloat()<.7){ const b=makeBot(); pkSeats.push(b); toast(T("joins",{n:b.name})); }
+  for(let i=pkSeats.length-1;i>=0;i--) if(pkSeats[i].chips<ante*2){ if(pkSeats[i].chips<50) toast(T("leaves",{n:pkName(pkSeats[i].name)})); else { pkSeats[i].chips+=ante*(4+randomInt(8)); continue; } pkSeats.splice(i,1); }
+  if(pkSeats.length<PK_MAX_BOTS&&randomFloat()<.7){ const b=makeBot(); pkSeats.push(b); toast(T("joins",{n:pkName(b.name)})); }
 }
 
 /* ---- table state ---- */
@@ -181,9 +175,9 @@ function cdLabels(){
 function cdBots(){
   const box=$("cd-bots"); if(current!=="poker"){ box.innerHTML=""; return; }
   const list=(cdR&&cdR.seats?cdR.seats.filter(s=>!s.me):pkSeats).slice(0,3);
-  box.innerHTML=list.map((s,i)=>'<div class="bot b'+i+(s.folded?" fold":"")+(s.cls?" "+s.cls:"")+'"><div class="bf">'+dealerSVG("p"+s.name)+'</div>'+
+  box.innerHTML=list.map((s,i)=>'<div class="bot b'+i+(s.folded?" fold":"")+(s.cls?" "+s.cls:"")+'"><div class="bf"><img alt="" src="'+avSrc(pkFace(s.name),/win/.test(s.cls)?"happy":/lose/.test(s.cls)?"upset":"")+'"></div>'+
     (s.cards&&s.cards.length?'<div class="bc">'+s.cards.map(c=>'<div class="lcard">'+cardHTML(c,!cdShown.d||s.folded)+'</div>').join("")+'</div>':"")+
-    '<div class="bn"><b>'+esc(s.name)+'</b>'+(s.status?'<em dir="auto">'+esc(s.status)+'</em>':'<span>'+fmt(s.chips)+'</span>')+'</div></div>').join("");
+    '<div class="bn"><b>'+esc(pkName(s.name))+'</b>'+(s.status?'<em dir="auto">'+esc(s.status)+'</em>':'<span>'+fmt(s.chips)+'</span>')+'</div></div>').join("");
 }
 function cdPaint(){
   if(!CARD_IDS.includes(current)) return;

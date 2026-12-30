@@ -139,47 +139,11 @@ function coinRain(power=1){
   })(last);
 }
 
-/* ---- dealers (drawn in code, so they weigh nothing and never fail to load) ---- */
-const DEALERS={
- noa:{skin:["#f6cfae","#dc9f78"],hair:["#4a2718","#22100a"],vest:["#2a2327","#0f0c0e"],tie:"#b3202c",lip:"#b8434a",female:true},
- victor:{skin:["#eec09a","#c98a60"],hair:["#4d4a4a","#262424"],vest:["#7c1e2b","#3d0c14"],tie:"#151214",lip:"#a7604f",female:false}
-};
-function dealerSVG(id){
-  const d=DEALERS[id],u="d"+id,f=d.female;
-  const eye=(x)=>'<g class="eye"><path d="M'+(x-9)+' 80 Q'+x+' '+(f?71.5:73.5)+' '+(x+9)+' 80 Q'+x+' '+(f?87:86)+' '+(x-9)+' 80Z" fill="#fffaf3"/><circle cx="'+x+'" cy="79.6" r="'+(f?5.1:4.5)+'" fill="'+(f?"#5b3216":"#3e5663")+'"/><circle cx="'+x+'" cy="79.6" r="2.4" fill="#120a06"/><circle cx="'+(x+1.8)+'" cy="77.6" r="1.4" fill="#fff"/><path d="M'+(x-9.6)+' 80.4 Q'+x+' '+(f?69.8:72.4)+' '+(x+9.6)+' 80.4" fill="none" stroke="#24120b" stroke-width="'+(f?2.5:1.8)+'" stroke-linecap="round"/>'+(f?'<path d="M'+(x+(x<100?-9:9))+' 80 l'+(x<100?-3.4:3.4)+' -3.2" stroke="#24120b" stroke-width="1.8" stroke-linecap="round"/>':'')+'</g>';
-  const brow=(x,s)=>'<path class="brow" d="M'+(x-9)+' '+(f?66.5+s:66+s)+' Q'+x+' '+(f?61:61.5)+' '+(x+9)+' '+(f?66.5-s:66-s)+'" fill="none" stroke="'+d.hair[1]+'" stroke-width="'+(f?2.3:4)+'" stroke-linecap="round"/>';
-  return '<svg viewBox="0 0 200 215" aria-hidden="true"><defs>'+
-   '<linearGradient id="'+u+'s" x1=".2" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="'+d.skin[0]+'"/><stop offset="1" stop-color="'+d.skin[1]+'"/></linearGradient>'+
-   '<linearGradient id="'+u+'h" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="'+d.hair[0]+'"/><stop offset="1" stop-color="'+d.hair[1]+'"/></linearGradient>'+
-   '<linearGradient id="'+u+'v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+d.vest[0]+'"/><stop offset="1" stop-color="'+d.vest[1]+'"/></linearGradient>'+
-   '<linearGradient id="'+u+'w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#c9bfb0"/></linearGradient></defs>'+
-   '<g class="body">'+
-   (f?'<circle cx="100" cy="20" r="17" fill="url(#'+u+'h)"/><path d="M90 12 Q100 6 110 13" stroke="#7a4a30" stroke-width="2" fill="none" opacity=".6"/><path d="M60 82 C52 30 82 24 100 24 C118 24 148 30 140 82 C142 104 134 116 128 120 L72 120 C66 116 58 104 60 82Z" fill="url(#'+u+'h)"/>':'')+
-   '<path d="'+(f?"M22 215 C24 170 48 152 84 141 L116 141 C152 152 176 170 178 215Z":"M8 215 C10 168 40 150 80 140 L120 140 C160 150 190 168 192 215Z")+'" fill="url(#'+u+'w)"/>'+
-   '<path d="M'+(f?86:82)+' 108 L'+(f?86:82)+' 143 Q100 158 '+(f?114:118)+' 143 L'+(f?114:118)+' 108Z" fill="'+d.skin[1]+'"/><path d="M'+(f?86:82)+' 118 Q100 136 '+(f?114:118)+' 118 L'+(f?114:118)+' 124 Q100 142 '+(f?86:82)+' 124Z" fill="#7a3f22" opacity=".35"/>'+
-   '<path d="'+(f?"M50 215 L58 160 C66 152 74 148 80 145 L100 192 L120 145 C126 148 134 152 142 160 L150 215Z":"M40 215 L48 160 C58 151 68 146 76 143 L100 192 L124 143 C132 146 142 151 152 160 L160 215Z")+'" fill="url(#'+u+'v)"/>'+
-   '<path d="M'+(f?80:76)+' 144 L100 192 L'+(f?120:124)+' 144" fill="none" stroke="#d4af37" stroke-width="1.6" opacity=".85"/><circle cx="100" cy="203" r="2.4" fill="#e6c254"/>'+
-   '<path d="M'+(f?83:79)+' 140 L100 156 L92 167Z" fill="#fff"/><path d="M'+(f?117:121)+' 140 L100 156 L108 167Z" fill="#e8dfd2"/>'+
-   '<path d="M100 156 L82 147 Q79 156 82 166Z M100 156 L118 147 Q121 156 118 166Z" fill="'+d.tie+'"/><rect x="96" y="151" width="8" height="10" rx="2.5" fill="'+d.tie+'" stroke="#0004"/>'+
-   '<rect x="'+(f?122:128)+'" y="176" width="20" height="7" rx="2" fill="#e6c254"/>'+
-   '</g><g class="head">'+
-   '<ellipse cx="'+(f?66:63)+'" cy="84" rx="6" ry="10" fill="'+d.skin[1]+'"/><ellipse cx="'+(f?134:137)+'" cy="84" rx="6" ry="10" fill="'+d.skin[1]+'"/>'+
-   (f?'<circle cx="65" cy="97" r="2.8" fill="#f0cf69"/><circle cx="135" cy="97" r="2.8" fill="#f0cf69"/>':'')+
-   '<path d="'+(f?"M66 74 C66 40 134 40 134 74 C134 102 119 125 100 125 C81 125 66 102 66 74Z":"M63 72 C63 38 137 38 137 72 C138 98 128 116 114 124 Q100 130 86 124 C72 116 62 98 63 72Z")+'" fill="url(#'+u+'s)"/>'+
-   '<ellipse cx="77" cy="96" rx="8" ry="5" fill="#e0655a" opacity="'+(f?".26":".13")+'"/><ellipse cx="123" cy="96" rx="8" ry="5" fill="#e0655a" opacity="'+(f?".26":".13")+'"/>'+
-   eye(83)+eye(117)+brow(83,1.4)+brow(117,-1.4)+
-   '<path d="M99 80 Q'+(f?95:93)+' 95 '+(f?96:94)+' 97 Q100 100.5 '+(f?104:106)+' 97" fill="none" stroke="#a8623f" stroke-width="1.7" stroke-linecap="round" opacity=".75"/>'+
-   (f?'':'<path d="M72 98 C74 118 86 127 100 127 C114 127 126 118 128 98 C124 104 119 104 114 102 Q100 97 86 102 C81 104 76 104 72 98Z" fill="url(#'+u+'h)" opacity=".93"/>')+
-   '<g class="mx idle"><path d="M89 109 Q100 '+(f?116.5:114)+' 111 109" fill="none" stroke="'+d.lip+'" stroke-width="'+(f?3.4:2.8)+'" stroke-linecap="round"/></g>'+
-   '<g class="mx happy"><path d="M86 106.5 Q100 109 114 106.5 Q111 120 100 120 Q89 120 86 106.5Z" fill="#6d1620"/><path d="M88 107.4 Q100 109.8 112 107.4 L110.6 111.4 Q100 113.4 89.4 111.4Z" fill="#fff"/><path d="M86 106.5 Q100 109 114 106.5" fill="none" stroke="'+d.lip+'" stroke-width="2.2" stroke-linecap="round"/></g>'+
-   '<g class="mx wow"><ellipse cx="100" cy="112" rx="6.4" ry="7.4" fill="#6d1620"/><ellipse cx="100" cy="112" rx="6.4" ry="7.4" fill="none" stroke="'+d.lip+'" stroke-width="2.4"/></g>'+
-   '<g class="mx sad"><path d="M90 114 Q100 107.5 110 114" fill="none" stroke="'+d.lip+'" stroke-width="3" stroke-linecap="round"/></g>'+
-   (f?'<path d="M64 82 C60 44 80 34 104 35 C126 36 140 48 136 82 C134 66 128 56 116 51 C104 60 80 60 72 64 C67 68 65 74 64 82Z" fill="url(#'+u+'h)"/><path d="M76 50 Q92 40 112 43" stroke="#8a5637" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>'
-     :'<path d="M61 80 C56 40 74 27 102 27 C130 27 143 42 139 80 C137 70 134 62 131 57 C122 50 112 52 98 50 C86 48 76 50 70 57 C65 64 63 71 61 80Z" fill="url(#'+u+'h)"/><path d="M74 42 Q94 32 118 38" stroke="#8b8786" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round"/>')+
-   '</g></svg>';
-}
+/* ---- the AppNest cast: the same twelve people in every AppNest game ---- */
+const DEALERS={noa:"01",victor:"06",maya:"12",adam:"09",lin:"07"};
+const avSrc=(n,m)=>"cast/av-"+String(n).padStart(2,"0")+(m?"-"+m:"")+".webp";
 const talkers={};
-function mountDealer(el,id){ el.innerHTML=dealerSVG(id); el.dataset.who=id; el.classList.add("dlr"); mood(el,"idle"); }
+function mountDealer(el,id){ el.innerHTML='<div class="ph">'+["","-happy","-upset"].map((m,i)=>'<img alt="" class="m'+i+'" src="cast/dl-'+DEALERS[id]+m+'.webp">').join("")+'</div>'; el.dataset.who=id; el.classList.add("dlr"); mood(el,"idle"); }
 function mood(el,m,ms){ if(!el) return; clearTimeout(el._mt); el.dataset.mood=m; if(ms) el._mt=setTimeout(()=>{el.dataset.mood="idle";},ms); }
 function say(bubble,set,key,ms=2600){
   const el=$(bubble); if(!el) return; clearTimeout(talkers[bubble]);

@@ -1,7 +1,7 @@
 /* AppNest Casino 3.3 — card and dice tables */
 #s-felt .lv-tbl{--ar:1.1483;--w:min(110%,calc((100dvh - 190px)*.86))}
 #s-felt .topbar h2{font-size:15.5px;line-height:1.12;max-width:27vw;flex:0 1 auto;margin-inline-end:auto}
-#ft-dlr{width:37cqw;bottom:calc(100% - 5cqw);z-index:0}
+#ft-dlr{width:31.5cqw;bottom:calc(100% - 4.5cqw);z-index:0}
 #ft-bubble{left:64cqw;bottom:calc(100% + 1.5cqw);transform-origin:0 100%;border-bottom-left-radius:3px;max-width:29cqw}
 #s-felt .lv-dock{gap:6px;min-height:178px}body.in-felt .toast{bottom:calc(var(--safe-b) + 172px);padding-block:7px}
 #ft-play .lbtn{min-height:62px;font-size:16.5px}#ft-play small{display:block;font-size:12.5px;opacity:.9}
@@ -36,3 +36,4 @@
 @media (orientation:landscape) and (max-height:520px){#s-felt{flex-direction:row!important}#s-felt .lv-stage{flex:1.5;height:100%}#s-felt .lv-tbl{--w:min(100%,calc((100dvh - 104px)*1.1483))}#ft-dlr{width:25cqw}#ft-bubble{bottom:calc(100% - 4cqw);left:62cqw}#s-felt .lv-dock{flex:1;max-width:330px;justify-content:center;padding-top:58px}#s-felt .topbar h2{visibility:hidden}body.in-felt .toast{bottom:14px}#ft-betdock .brow_{flex-wrap:wrap}#ft-go{order:-1;flex:1 0 100%!important}#ft-tray{gap:5px}#ft-tray .tchip{width:46px;height:46px}}
 @media (min-height:760px) and (orientation:portrait){#s-felt .lv-dock{min-height:192px;padding-bottom:calc(var(--safe-b) + 24px)}#s-felt .lv-tbl{--w:min(112%,calc((100dvh - 240px)*.86))}}
 @media(prefers-reduced-motion:reduce){.fz.won{animation:none}}
+@media (orientation:portrait){#s-felt .lv-tbl{bottom:-24px}}@media (orientation:portrait) and (max-height:600px){#s-felt .lv-tbl{--w:min(110%,calc((100dvh - 214px)*.86))}#ft-dlr{width:29cqw}}

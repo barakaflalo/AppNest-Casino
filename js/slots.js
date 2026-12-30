@@ -163,15 +163,15 @@ function slTease(grid,upto){
   const top=SG.pays.filter(p=>p[0]!==SG.wild).slice(-(SG.id==="slots"?3:2)).map(p=>p[0]);
   return upto>=(SG.cols===3?2:3)&&SG.lines.some(l=>{ const q=l.slice(0,upto).map((r,c)=>grid[c][r]),t=q.find(s=>s!==SG.wild)||SG.wild; return (top.includes(t)||t===SG.wild)&&q.every(s=>s===t||s===SG.wild); });
 }
-function slSpin(auto){
+function slSpin(auto,free){
   if(slBusy){ if(!auto){ stopAllAutoSpins(); slHurry(); } return; }
   if(!auto) stopAllAutoSpins();
-  const bet=slBetOf(); if(S.chips<bet){ stopAllAutoSpins(); toast(T("t_toolow")); checkBroke(); return; }
-  slQuiet(); ac(); addChips(-bet); S.stats.spins++; wager(bet);
+  const bet=free?slFreeBet():slBetOf(); if(!free&&S.chips<bet){ stopAllAutoSpins(); toast(T("t_toolow")); checkBroke(); return; }
+  slQuiet(); ac(); S.stats.spins++; if(free) S.free--; else { addChips(-bet); wager(bet); }
   const grid=slGrid(SG),res=SG.eval(grid,bet),old=slBoards[SG.skin];
   /* the spin is already decided: if the page closes now, exactly its win is paid next time */
   if(res.payout) S.pending[current]=res.payout; else delete S.pending[current]; S.pendingSpin=!!res.payout; save();
-  slBusy=true; slBoards[SG.skin]=grid; slRun={bet,res,anims:[],left:SG.cols,tick:0}; slPaint(); refreshChips(); slMeter(slt("bet"),bet); haptic(18);
+  slBusy=true; slBoards[SG.skin]=grid; slRun={bet,free:!!free,res,anims:[],left:SG.cols,tick:0}; slPaint(); refreshChips(); slMeter(free?xt("freet"):slt("bet"),bet); haptic(18);
   if(prefersReducedMotion()){ slSettle(); return; }
   const run=slRun; let total=0,extra=0;
   run.tick=setInterval(()=>tone(520+Math.random()*90,.018,"square",.012),68);
@@ -188,9 +188,9 @@ function slSpin(auto){
 function slHurry(){ if(!slRun||slRun.fast) return; slRun.fast=true; slRun.anims.forEach((a,i)=>{ if(a.playState==="running") a.updatePlaybackRate(5-i*.4); }); }
 function slSettle(){ if(!slRun) return; slRun.anims.forEach(a=>{ a.onfinish=null; a.cancel(); }); for(let c=0;c<SG.cols;c++) slRest(c); slEnd(); }
 function slEnd(){
-  const {bet,res,tick}=slRun; clearInterval(tick); slRun=null; slBusy=false; S.pendingSpin=false;
+  const {bet,res,tick,free}=slRun; clearInterval(tick); slRun=null; slBusy=false; S.pendingSpin=false;
   if(res.payout) addChips(res.payout);
-  recordOutcome(SG.stat,res.payout-bet);
+  recordOutcome(SG.stat,res.payout-(free?0:bet));
   if(res.payout){ const m=res.payout/bet; slShow(res); slMeter(slt(m<1?"ret":"win"),res.payout,m<1?"":"win"); countTo2($("sl-amt"),res.payout,m>=10?1300:450);
     if(m>=10){ slBig(res.payout,m); sfxBigWin(); } else if(m>=1){ sfxWin(); haptic(30); } else sfxChip(); }
   else slMeter(slt("none"));
