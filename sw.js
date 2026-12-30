@@ -1,9 +1,11 @@
 /* AppNest Casino — offline cache. Bump V with every release. */
-const V="casino-3.0.0";
-const SHELL=["./","css/tables.css","js/core.js","js/tables.js","lib/three.min.js","POKER%203D.html","privacy_policy.html","manifest.webmanifest",
+const V="casino-3.1.0";
+const SHELL=["./","css/tables.css","js/core.js","js/tables.js","js/slots.js","css/slots.css","lib/three.min.js","POKER%203D.html","privacy_policy.html","manifest.webmanifest",
  "fonts/suez-one-hebrew-400-normal.woff2","fonts/suez-one-latin-400-normal.woff2","fonts/cinzel-latin-700-normal.woff2",
  "img/room.webp","img/bj_table.webp","img/frame.webp","img/wheel_bowl.webp","img/wheel_rotor.webp",
- "img/chip10.webp","img/chip25.webp","img/chip100.webp","img/chip500.webp","img/chip1000.webp","img/icon-192.png","img/icon-512.png"];
+ "img/chip10.webp","img/chip25.webp","img/chip100.webp","img/chip500.webp","img/chip1000.webp","img/icon-192.png","img/icon-512.png",
+ ...["classic","egypt","inca","asia","luxe","fruits","neon","treasure"].flatMap(k=>["img/bg_"+k+".webp","img/cab_"+k+".webp","img/sl_"+k+".webp"]),
+ ...["slots","slots5","fruits","neon","treasure"].map(k=>"img/th_"+k+".webp")];
 const isHTML=r=>(r.headers.get("content-type")||"").includes("text/html");
 /* Cloudflare redirects /index.html to /; a redirected answer must be rebuilt before it can serve a page */
 const clean=async r=>r.redirected?new Response(await r.blob(),{status:r.status,statusText:r.statusText,headers:r.headers}):r;

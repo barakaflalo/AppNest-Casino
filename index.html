@@ -256,26 +256,13 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border
 .crash-history .ch.low{color:#ff8a7a}.crash-history .ch.mid{color:var(--gold-soft)}.crash-history .ch.high{color:var(--ok)}
 
 /* ===== three slot cabinets 1.9 ===== */
-.slotlab-cabinet{--lab:#e8ba45;max-width:820px;margin:0 auto;padding:22px;border:2px solid var(--lab);border-radius:25px;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--lab) 25%,#16131d),#09090d 67%);box-shadow:0 0 44px -22px var(--lab),inset 0 0 35px rgba(0,0,0,.6)}.slotlab-marquee{text-align:center;font:900 clamp(22px,5vw,38px) var(--ff-disp);color:var(--lab);text-shadow:0 0 18px color-mix(in srgb,var(--lab) 70%,transparent);margin-bottom:14px}.slotlab-grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:6px;padding:12px;border:2px solid color-mix(in srgb,var(--lab) 70%,#fff);border-radius:17px;background:#08090d}.slotlab-cell{display:grid;place-items:center;aspect-ratio:1/1;border-radius:11px;background:linear-gradient(145deg,#fffdf5,#d9d4c8);font-size:clamp(28px,7vw,51px);box-shadow:inset 0 -5px 8px rgba(0,0,0,.15);transition:.16s}.slotlab-cell.win{outline:3px solid var(--lab);transform:scale(1.05);filter:drop-shadow(0 0 10px var(--lab))}.slotlab-pay{text-align:center;color:var(--muted);font-size:11px;line-height:1.65;margin-top:11px}.slotlab-lines{text-align:center;color:var(--lab);font-size:11px;margin-top:6px}.slotlab-cabinet[data-machine="fruits"]{--lab:#f3b53f}.slotlab-cabinet[data-machine="neon"]{--lab:#20ddff}.slotlab-cabinet[data-machine="treasure"]{--lab:#d7a638}@media(max-width:560px){.slotlab-cabinet{padding:13px;border-radius:18px}.slotlab-grid{gap:3px;padding:7px}.slotlab-cell{border-radius:7px}}
 
 /* ===== 5-reel slots ===== */
-.theme-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
 .theme-tab{flex:none;padding:9px 13px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg2);
   font-size:13px;font-weight:600;white-space:nowrap;transition:transform .1s;display:flex;align-items:center;gap:5px}
-.theme-tab:active{transform:scale(.94)}
-.theme-tab.sel{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .reels5-frame{border-radius:16px;padding:12px;margin-bottom:12px;border:2px solid var(--s5-accent,var(--gold));
   background:var(--s5-bg,linear-gradient(160deg,var(--surface),var(--bg2)));position:relative;overflow:hidden;
   box-shadow:inset 0 0 40px -10px rgba(0,0,0,.6)}
-.reels5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;position:relative}
-.reel5{display:flex;flex-direction:column;gap:5px;overflow:hidden}
-.s5cell{aspect-ratio:1/1;display:grid;place-items:center;font-size:min(9vw,38px);border-radius:9px;
-  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);transition:transform .1s}
-.s5cell.win{background:color-mix(in srgb,var(--s5-accent,var(--gold)) 30%,transparent);
-  border-color:var(--s5-accent,var(--gold));animation:s5pop .5s cubic-bezier(.2,1.4,.4,1);z-index:2}
-@keyframes s5pop{0%{transform:scale(.85)}55%{transform:scale(1.15)}100%{transform:scale(1)}}
-.s5cell.spinning{animation:s5blur .3s linear infinite}
-@keyframes s5blur{0%{opacity:.5;transform:translateY(-4px)}50%{opacity:1}100%{opacity:.5;transform:translateY(4px)}}
 .reels5-frame .s5-title{position:absolute;top:6px;inset-inline:0;text-align:center;font-family:var(--ff-disp);
   font-size:12px;letter-spacing:.2em;color:var(--s5-accent,var(--gold));opacity:.5;text-transform:uppercase;pointer-events:none}
 
@@ -440,10 +427,6 @@ input:focus{border-color:var(--gold);outline:none}
 #s-slots .felt{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 58%,var(--line));
   background:radial-gradient(circle at 50% 15%,color-mix(in srgb,var(--gold) 14%,var(--felt)),var(--felt) 54%,color-mix(in srgb,#000 36%,var(--felt)));
   box-shadow:inset 0 1px rgba(255,255,255,.09),0 18px 50px -32px var(--gold)}
-#s-slots .felt::before{content:"APPNEST";position:absolute;inset-inline:0;top:11px;text-align:center;font:700 10px var(--ff-disp);letter-spacing:.38em;color:color-mix(in srgb,var(--gold) 65%,transparent)}
-#s-slots .reels{padding:26px 12px 12px;border-radius:18px;background:linear-gradient(145deg,#35270f,#17130b 50%,#3b2c12);border:1px solid var(--gold-dim);box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 12px 26px rgba(0,0,0,.3)}
-#s-slots .reel{background:linear-gradient(#f8f5e9,#ded7c2);border-color:#a88b3e;box-shadow:inset 0 8px 18px rgba(0,0,0,.13),inset 0 -8px 18px rgba(0,0,0,.13)}
-#s-slots .payline{height:3px;box-shadow:0 0 12px 2px var(--gold)}
 
 .scratch-card{border-radius:24px;border:2px solid var(--gold);background:linear-gradient(145deg,color-mix(in srgb,var(--gold) 20%,var(--surface)),var(--bg2));
   box-shadow:0 22px 48px -30px var(--gold),inset 0 0 0 5px color-mix(in srgb,var(--gold) 8%,transparent)}
@@ -569,11 +552,6 @@ input:focus{border-color:var(--gold);outline:none}
 @media(max-width:430px){#s-bj .felt{min-height:300px;padding-inline:14px}#s-dragon .dt-side .hand .pcard{width:54px;height:79px}#s-dragon .dt-side .hand .pcard .mid{font-size:28px}#s-sicbo .sicbo-grid{grid-template-columns:repeat(2,1fr)}#s-roul .roul-table{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){#s-sicbo .die.rolling,#s-chuck .die.rolling,#s-craps .die.rolling{animation:none}}
 /* ===== Arcade & fast games polish 1.2.1 ===== */
-#s-slots5 .reels5-frame{padding:30px 14px 15px;border-width:1px;border-radius:22px;box-shadow:inset 0 0 0 5px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12),0 22px 50px -34px var(--s5-accent,var(--gold))}
-#s-slots5 .reels5-frame::after{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--s5-accent,var(--gold)) 32%,transparent);border-radius:15px;pointer-events:none}
-#s-slots5 .s5cell{border-radius:11px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(0,0,0,.34));box-shadow:inset 0 1px rgba(255,255,255,.1),0 4px 9px rgba(0,0,0,.2)}
-#s-slots5 .theme-tabs{padding:3px 2px 7px;scrollbar-width:none}
-#s-slots5 .theme-tab{border-radius:999px;background:linear-gradient(145deg,var(--surface),var(--bg2));box-shadow:0 6px 14px -11px #000}
 
 #s-plinko .plinko-stage{border-radius:24px;overflow:hidden;border:1px solid color-mix(in srgb,#7b8cff 55%,var(--line));background:radial-gradient(circle at 50% 0,rgba(122,99,255,.22),transparent 48%),linear-gradient(180deg,#10162b,#080b17);box-shadow:inset 0 0 0 5px rgba(0,0,0,.28),0 22px 52px -36px #7186ff}
 #s-plinko .plinko-stage::before{content:"PLINKO";position:absolute;z-index:1;inset-inline:0;top:14px;text-align:center;font:700 10px var(--ff-disp);letter-spacing:.38em;color:rgba(201,207,255,.55);pointer-events:none}
@@ -597,7 +575,7 @@ input:focus{border-color:var(--gold);outline:none}
 #s-wheel .wheel-pointer{top:-9px;font-size:31px;text-shadow:0 3px 0 #16120a;filter:drop-shadow(0 4px 5px rgba(0,0,0,.65))}
 #s-wheel #wheel-result{min-height:34px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
 @media(max-width:430px){#s-keno .gwrap{padding:10px}#s-keno .keno-grid{gap:3px;padding:6px}#s-keno .keno-cell{border-radius:6px}#s-plinko .plinko-stage{border-radius:18px}#s-wheel .wheel-stage{max-width:292px}}
-@media(prefers-reduced-motion:reduce){#s-plinko .plinko-slot.flash,#s-keno .keno-cell.hit,#s-slots5 .s5cell.win{animation:none}}
+@media(prefers-reduced-motion:reduce){#s-plinko .plinko-slot.flash,#s-keno .keno-cell.hit{animation:none}}
 /* ===== Mobile stabilization 1.9.1 ===== */
 #s-poker .pk-stage{padding:7px;border:1px solid #d7b45a;border-radius:28px;background:linear-gradient(145deg,#5c3711,#181008 22%,#090806 78%,#6b4518);box-shadow:inset 0 0 0 4px rgba(0,0,0,.5),0 24px 54px -36px #d7b45a}
 #s-poker .pk-stage::before{content:"CASINO HOLD'EM";position:absolute;z-index:3;top:12px;inset-inline:0;text-align:center;font:800 9px var(--ff-disp);letter-spacing:.24em;color:rgba(248,215,133,.68);pointer-events:none}
@@ -633,45 +611,11 @@ input:focus{border-color:var(--gold);outline:none}
 #s-poker3d .poker3d-shell::before{content:"APPNEST VIP POKER ROOM";position:absolute;z-index:4;top:8px;left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:rgba(5,5,5,.78);border:1px solid rgba(225,188,98,.42);color:#e1bc62;font:800 8px var(--ff-disp);letter-spacing:.16em;pointer-events:none;white-space:nowrap}
 @media(max-width:480px){#s-ultimate .ut-table{min-height:320px;padding:34px 8px 12px}#s-videopoker .vp-machine{padding-top:43px}#s-threecard .np-table,#s-caribbean .np-table,#s-paigow .np-table{padding-top:39px}#s-threecard .np-table::before,#s-caribbean .np-table::before,#s-paigow .np-table::before{top:11px;font-size:8px}.poker3d-shell::before{display:none}}
 
-#s-slots .felt{padding-top:19px;background:radial-gradient(circle at 50% 0,rgba(211,54,45,.25),transparent 42%),linear-gradient(155deg,#41120f,#190b0a 68%);border-color:#b77a27;box-shadow:inset 0 0 0 5px rgba(0,0,0,.28),0 22px 52px -38px #d34f37}
-#s-slots .felt::before{content:"★  LUCKY 777  ★";top:8px;color:#ffd36e;text-shadow:0 0 12px #e34c2f;font-size:11px}
-#s-slots .reels{margin-top:15px;padding:19px 12px 12px;background:linear-gradient(145deg,#d5a94c,#49300f 18%,#171008 55%,#845c1d);border:2px solid #f1c65d;box-shadow:inset 0 0 0 4px #1b1208,0 12px 30px rgba(0,0,0,.5)}
-#s-slots .reel{position:relative;border-width:2px;background:linear-gradient(90deg,#cfc6ae,#fffdf4 18%,#fff 50%,#eee7d6 82%,#beb49e);box-shadow:inset 8px 0 15px rgba(0,0,0,.12),inset -8px 0 15px rgba(0,0,0,.12)}
-#s-slots .reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 22%,transparent 76%,rgba(0,0,0,.22))}
-#s-slots #slots-result{border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,211,110,.22);padding:6px 10px}
-#s-slots .paytable .pt{background:linear-gradient(145deg,rgba(255,211,110,.1),rgba(0,0,0,.2));border:1px solid rgba(255,211,110,.16)}
 
-#s-slots5 .reels5-frame{background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--s5-accent) 23%,transparent),transparent 48%),var(--s5-bg);border:2px solid var(--s5-accent);box-shadow:inset 0 0 0 6px rgba(0,0,0,.34),0 0 32px -12px var(--s5-accent),0 24px 48px -36px #000}
-#s-slots5 .reels5-frame::before{content:"FIVE REELS · FIVE LINES";position:absolute;z-index:2;top:8px;inset-inline:0;text-align:center;font:800 9px var(--ff-disp);letter-spacing:.2em;color:var(--s5-accent);text-shadow:0 0 10px var(--s5-accent)}
-#s-slots5 .reels5-frame[data-theme="egypt"]{--s5-panel:#d6a02d;background-color:#241607}
-#s-slots5 .reels5-frame[data-theme="inca"]{--s5-panel:#e16b31;background-color:#241109}
-#s-slots5 .reels5-frame[data-theme="asia"]{--s5-panel:#e24d4d;background-color:#260808}
-#s-slots5 .reels5-frame[data-theme="luxe"]{--s5-panel:#d8bd75;background-color:#151515}
-#s-slots5 .s5cell{border:1px solid color-mix(in srgb,var(--s5-accent) 28%,transparent);background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.13),rgba(0,0,0,.38));text-shadow:0 3px 8px rgba(0,0,0,.55)}
-#s-slots5 #slots5-result{padding:6px;border-radius:999px;background:color-mix(in srgb,var(--s5-accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--s5-accent) 25%,var(--line))}
 
-.slotlab-cabinet{position:relative;isolation:isolate;overflow:hidden;border-width:3px;box-shadow:inset 0 0 0 6px rgba(0,0,0,.35),inset 0 0 45px rgba(0,0,0,.52),0 25px 55px -36px var(--lab)}
-.slotlab-cabinet::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none}
-.slotlab-cabinet::after{position:absolute;top:9px;inset-inline-end:12px;font-size:19px;filter:drop-shadow(0 3px 5px #000)}
-.slotlab-marquee{padding:9px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lab) 58%,transparent);background:rgba(0,0,0,.28);letter-spacing:.04em}
-.slotlab-grid{box-shadow:inset 0 0 24px rgba(0,0,0,.72),0 10px 24px rgba(0,0,0,.4)}
-.slotlab-cabinet[data-machine="fruits"]{--lab:#ffd15a;background:linear-gradient(155deg,#8f1e24,#3a090d 72%);border-color:#ffcc55}
-.slotlab-cabinet[data-machine="fruits"]::before{background:radial-gradient(circle at 15% 15%,rgba(255,212,83,.24),transparent 28%),repeating-linear-gradient(135deg,transparent 0 24px,rgba(255,255,255,.018) 25px 27px)}
-.slotlab-cabinet[data-machine="fruits"]::after{content:"🍒"}
-.slotlab-cabinet[data-machine="fruits"] .slotlab-cell{background:linear-gradient(145deg,#fff9dc,#ead7a1);color:#39110d}
-.slotlab-cabinet[data-machine="neon"]{--lab:#28e7ff;background:radial-gradient(circle at 50% 0,#302064,#090713 68%);border-color:#28e7ff;box-shadow:inset 0 0 0 6px #080612,inset 0 0 42px #8e3cff44,0 0 34px -8px #28e7ff}
-.slotlab-cabinet[data-machine="neon"]::before{background:linear-gradient(rgba(40,231,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(40,231,255,.055) 1px,transparent 1px);background-size:22px 22px;transform:perspective(260px) rotateX(14deg);transform-origin:bottom}
-.slotlab-cabinet[data-machine="neon"]::after{content:"⚡"}
-.slotlab-cabinet[data-machine="neon"] .slotlab-marquee{color:#fff;text-shadow:0 0 8px #28e7ff,0 0 22px #b539ff;border-color:#28e7ff;box-shadow:0 0 16px #28e7ff55}
-.slotlab-cabinet[data-machine="neon"] .slotlab-cell{background:linear-gradient(145deg,#15172b,#070815);color:#fff;border:1px solid #28e7ff55;text-shadow:0 0 12px #28e7ff;box-shadow:inset 0 0 16px #6845ff33}
-.slotlab-cabinet[data-machine="treasure"]{--lab:#efc35b;background:radial-gradient(circle at 50% 0,#62441c,#1d1207 68%);border-color:#d5a43a}
-.slotlab-cabinet[data-machine="treasure"]::before{background:repeating-linear-gradient(90deg,transparent 0 72px,rgba(255,208,103,.035) 73px 75px),radial-gradient(circle at 20% 90%,rgba(255,196,65,.18),transparent 32%)}
-.slotlab-cabinet[data-machine="treasure"]::after{content:"🔐"}
-.slotlab-cabinet[data-machine="treasure"] .slotlab-marquee{background:linear-gradient(145deg,#49320f,#140d05);box-shadow:inset 0 0 0 2px #1b1104,0 7px 18px rgba(0,0,0,.42)}
-.slotlab-cabinet[data-machine="treasure"] .slotlab-cell{background:linear-gradient(145deg,#fff2c4,#c99d45);color:#281604;border:1px solid #ffe7a0;box-shadow:inset 0 -6px 10px rgba(76,38,0,.2)}
-@media(max-width:480px){#s-slots .reels{padding-inline:7px}.slotlab-cabinet::after{font-size:15px;top:7px}.slotlab-marquee{padding:7px 34px;font-size:clamp(18px,6vw,27px)}#s-slots5 .reels5-frame::before{font-size:7px}}
+@media(max-width:480px){.slotlab-marquee{padding:7px 34px;font-size:clamp(18px,6vw,27px)}#s-slots5 .reels5-frame::before{font-size:7px}}
 
-#roul-table,#keno-grid,.reels5,.slotlab-grid,.dice-row,.np-hand,.pg-hand,.roulette-grid{direction:ltr}
+#roul-table,#keno-grid,.dice-row,.np-hand,.pg-hand,.roulette-grid{direction:ltr}
 
 /* ===== Table & dice visual identity 2.5.0 ===== */
 #s-bj .felt{border:2px solid #d9b65c;background:radial-gradient(ellipse at 50% 42%,#177253,#084531 64%,#052b20);box-shadow:inset 0 0 0 6px rgba(0,0,0,.28),0 22px 50px -38px #d9b65c}
@@ -765,11 +709,11 @@ input:focus{border-color:var(--gold);outline:none}
   #s-threecard .np-table,#s-caribbean .np-table{padding:9px}.np-zone{padding:7px 4px}.np-hand{min-height:84px}.np-hand .pcard{width:50px;height:74px}
   #s-paigow .np-table{padding:8px}.pg-box{padding:7px}.pg-split{gap:6px;margin-top:7px}
   #s-roul .roul-table{padding:10px 6px;border-radius:15px}.roul-grid{min-width:0!important}
-  #s-plinko .plinko-wrap{max-height:54vh}.slotlab-cabinet{max-width:100%}
+  #s-plinko .plinko-wrap{max-height:54vh}
 }
 .game-help-btn{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-dim);background:var(--surface);color:var(--gold);font:900 17px var(--ff-body)}.game-help-btn:active{transform:scale(.94)}.help-box{max-width:560px;text-align:start}.help-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.help-icon{font-size:34px}.help-box h3{margin:0;font:800 23px var(--ff-disp);color:var(--gold)}.help-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}.help-list li{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);line-height:1.55;font-size:13px}.help-list li::before{content:"✓";color:var(--gold);font-weight:900;margin-inline-end:8px}.help-close{width:100%;margin-top:15px;min-height:46px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font-weight:800}@media(max-width:480px){.game-help-btn{width:36px;height:36px;flex-basis:36px}.help-box{max-height:82dvh;overflow:auto;padding:17px}.help-box h3{font-size:19px}.help-list li{font-size:12px;padding:9px 10px}}
 </style>
-<link rel="stylesheet" href="css/tables.css">
+<link rel="stylesheet" href="css/tables.css"><link rel="stylesheet" href="css/slots.css">
 <style id="abx-css">
 .abx-grp{border:1px solid var(--line);border-radius:var(--r,16px);overflow:hidden;margin-top:12px;background:var(--surface)}
 .abx-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--txt);font:inherit;text-align:start;cursor:pointer}
@@ -819,34 +763,24 @@ input:focus{border-color:var(--gold);outline:none}
 </section>
 
 <!-- ===== SLOTS ===== -->
-<section class="screen" id="s-slots">
+<section class="screen lv" id="s-slot">
+  <div id="sl-bg"></div>
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="t-slots"></h2><div class="bal" id="slots-bal">0</div></div>
-  <div class="gwrap">
-    <div class="felt">
-      <div class="reels">
-        <div class="reel"><div class="strip" id="reel0"></div></div>
-        <div class="reel"><div class="strip" id="reel1"></div></div>
-        <div class="reel"><div class="strip" id="reel2"></div></div>
-        <div class="payline"></div>
-      </div>
-      <div class="result" id="slots-result"></div>
-      <div class="slot-info" id="t-slots-info"></div>
-    </div>
-    <div class="betbar">
-      <div class="betrow"><button class="cbtn" id="sb-minus">−</button>
-        <div><div class="lbl" id="t-bet"></div><div class="amt" id="slots-bet">10</div></div>
-        <button class="cbtn" id="sb-plus">+</button></div>
-    </div>
-    <div class="act-row">
-      <button class="abtn go" id="slots-spin" style="font-family:var(--ff-disp);font-size:18px;letter-spacing:.05em"></button>
-      <button class="abtn" id="slots-auto" aria-pressed="false"></button>
-    </div>
-    <div class="paytable" id="slots-paytable"></div>
+    <h2 id="slot-title"></h2><div class="bal" id="slot-bal">0</div></div>
+  <div class="sl-main">
+    <div class="sl-tabs" id="sl-tabs"></div>
+    <div class="cabwrap"><div class="cab" dir="ltr">
+      <div class="cab-win" id="sl-win"><div class="reels_" id="sl-reels"></div><svg id="sl-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="sl-tag" id="sl-tag"></div></div>
+      <img class="cab-img" id="sl-cab" alt=""><div class="blb a"></div><div class="blb b"></div>
+      <div class="cab-sign" id="sl-sign"></div><div class="cab-meter" id="sl-meter" aria-live="polite"></div>
+      <div class="sl-big" id="sl-big"></div>
+    </div></div>
   </div>
-</section>
-
-<!-- ===== POKER 3D — embedded room ===== -->
+  <div class="lv-dock sl-dock">
+    <div class="sl-bet"><button id="sl-minus" aria-label="−">−</button><div><small id="sl-bet-l"></small><b id="sl-bet">0</b></div><button id="sl-plus" aria-label="+">+</button></div>
+    <div class="brow_"><button class="lbtn sm" id="sl-info"><span></span></button><button class="lbtn main" id="sl-spin"><span></span></button><button class="lbtn sm" id="sl-auto" aria-pressed="false"><span></span></button></div>
+  </div>
+</section><!-- ===== POKER 3D — embedded room ===== -->
 <section class="screen" id="s-poker3d">
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
     <h2 id="poker3d-title">Poker 3D</h2><div class="bal">♠️</div></div>
@@ -974,37 +908,7 @@ input:focus{border-color:var(--gold);outline:none}
 
 
 <!-- ===== 5-REEL SLOTS ===== -->
-<section class="screen" id="s-slots5">
-  <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="t-slots5"></h2><div class="bal" id="slots5-bal">0</div></div>
-  <div class="gwrap">
-    <div class="theme-tabs" id="slots5-themes"></div>
-    <div class="reels5-frame" id="slots5-frame">
-      <div class="reels5" id="slots5-reels"></div>
-    </div>
-    <div class="result" id="slots5-result"></div>
-    <div class="slot-info" id="slots5-paytable"></div>
-    <div class="betbar">
-      <div class="betrow"><button class="cbtn" id="s5b-minus">−</button>
-        <div><div class="lbl" id="t-bet4"></div><div class="amt" id="slots5-bet">50</div></div>
-        <button class="cbtn" id="s5b-plus">+</button></div>
-      <div style="text-align:center;margin-top:6px;font-size:12px;color:var(--muted)">
-        <span id="t-lines"></span>: <b id="slots5-lines" style="color:var(--gold)">5</b></div>
-    </div>
-    <div class="act-row">
-      <button class="abtn go" id="slots5-spin" style="font-family:var(--ff-disp);font-size:18px;letter-spacing:.05em"></button>
-      <button class="abtn" id="slots5-auto" aria-pressed="false"></button>
-    </div>
-  </div>
-</section>
-
-
-
 <!-- ===== THREE NEW SLOT MACHINES — shared screen ===== -->
-<section class="screen" id="s-slotlab"><div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button><h2 id="slotlab-title"></h2><div class="bal" id="slotlab-bal">0</div></div>
- <div class="gwrap"><div class="slotlab-cabinet" id="slotlab-cabinet"><div class="slotlab-marquee" id="slotlab-marquee"></div><div class="slotlab-grid" id="slotlab-grid"></div><div class="result" id="slotlab-result"></div><div class="slotlab-lines" id="slotlab-lines"></div><div class="slotlab-pay" id="slotlab-pay"></div></div>
- <div class="betbar"><div class="betrow"><button class="cbtn" id="slotlabb-minus">−</button><div><div class="lbl" id="slotlab-bet-label"></div><div class="amt" id="slotlab-bet">25</div></div><button class="cbtn" id="slotlabb-plus">+</button></div></div><div class="act-row"><button class="abtn go" id="slotlab-spin"></button><button class="abtn" id="slotlab-auto" aria-pressed="false"></button></div></div></section>
-
 <!-- ===== MINES ===== -->
 <section class="screen" id="s-mines">
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
@@ -1343,7 +1247,7 @@ input:focus{border-color:var(--gold);outline:none}
     <div class="abx-grp"><div class="abx-row abx-static"><span class="abx-ic">📦</span><span class="abx-tx"><b data-abx="ver"></b><small id="abx-ver"></small></span></div><div class="abx-row abx-static"><span class="abx-ic">👨‍💻</span><span class="abx-tx"><b data-abx="dev"></b><small>Barak Aflalo</small></span></div><div class="abx-row abx-static"><span class="abx-ic">📱</span><span class="abx-tx"><b data-abx="plat"></b><small>PWA · HTML5</small></span></div><div class="abx-row abx-static"><span class="abx-ic">🔒</span><span class="abx-tx"><b data-abx="store_l"></b><small id="abx-storage"></small></span></div><div class="abx-row abx-static"><span class="abx-ic">©️</span><span class="abx-tx"><b data-abx="lic"></b><small>© AppNest 2026</small></span></div></div>
     <div class="abx-grp"><button class="abx-row" data-abx-act="shop"><span class="abx-ic">🏪</span><span class="abx-tx"><b data-abx="shop"></b></span><span class="abx-arr">‹</span></button><button class="abx-row" id="b-share"><span class="abx-ic">📤</span><span class="abx-tx"><b id="t-share"></b></span><span class="abx-arr">‹</span></button><button class="abx-row" data-abx-act="mail"><span class="abx-ic">✉️</span><span class="abx-tx"><b data-abx="fb"></b><small>appnest55@gmail.com</small></span><span class="abx-arr">‹</span></button><button class="abx-row" data-abx-act="priv"><span class="abx-ic">🛡️</span><span class="abx-tx"><b data-abx="priv"></b></span><span class="abx-arr">‹</span></button><button class="abx-row" data-abx-act="guide"><span class="abx-ic">📖</span><span class="abx-tx"><b data-abx="guide"></b></span><span class="abx-arr">‹</span></button></div>
     <div class="abx-note" id="abx-disc"></div>
-    <div class="abx-note" dir="ltr">Fonts: Suez One, Cinzel (SIL OFL 1.1) · 3D: three.js (MIT)</div>
+    <div class="abx-note" dir="ltr">Fonts: Suez One, Cinzel (SIL OFL 1.1) · 3D: three.js (MIT) · Slot animals: Microsoft Fluent Emoji (MIT)</div>
   </div>
 </section>
 
@@ -1363,6 +1267,7 @@ input:focus{border-color:var(--gold);outline:none}
   <div class="big">🪙</div><h3 id="broke-title"></h3><p id="broke-desc"></p>
   <button class="btn" id="broke-ok" style="margin:0;border-color:var(--gold);color:var(--gold)"><span></span></button>
 </div></div>
+<div class="ov" id="ov-pay"><div class="ov-box paybox"><h3 id="sl-pay-t"></h3><p id="sl-pay-s"></p><div id="sl-pay-b"></div><button class="help-close" id="sl-pay-x"></button></div></div>
 <div class="ov" id="ov-game-help"><div class="ov-box help-box"><div class="help-head"><div class="help-icon" id="game-help-icon">🎮</div><h3 id="game-help-title"></h3></div><ul class="help-list" id="game-help-list"></ul><button class="help-close" id="game-help-close"></button></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -1371,7 +1276,7 @@ input:focus{border-color:var(--gold);outline:none}
    AppNest Casino — v3.0.0
    Lobby + Slots + Blackjack + Roulette, shared virtual chips.
    ========================================================================= */
-const VERSION = "3.0.0";
+const VERSION = "3.1.0";
 
 const LANG = {
 he:{ dir:"rtl", name:"עברית",
@@ -1586,9 +1491,6 @@ const SLOT_LAB_I18N={
  ar:{fruits:["فواكه الحظ","فواكه كلاسيكية · 5 خطوط"],neon:["سبعات النيون","سبعات مضيئة · 10 خطوط"],treasure:["خزنة الكنز","ذهب وجواهر وWild · 10 خطوط"],bet:"الرهان الكلي",spin:"أدر",lines:"{n} خطوط فوز",win:"{n} خطوط · ربحت +{a}",lose:"لا فوز",wild:"⭐ بديل عن أي رمز"}
 };
 function slotLabCopy(){return SLOT_LAB_I18N[S.lang]||SLOT_LAB_I18N.en;}
-const AUTO_SPIN_I18N={he:{single:"סיבוב יחיד",auto:"סיבוב אוטומטי",stop:"עצור אוטומטי"},en:{single:"Single spin",auto:"Auto spin",stop:"Stop auto"},ru:{single:"Один спин",auto:"Автоспин",stop:"Стоп авто"},es:{single:"Giro único",auto:"Giro automático",stop:"Detener auto"},ar:{single:"دورة واحدة",auto:"دوران تلقائي",stop:"إيقاف التلقائي"}};
-function autoSpinCopy(){return AUTO_SPIN_I18N[S.lang]||AUTO_SPIN_I18N.en;}
-function paintAutoButton(id,on){const b=$(id);if(!b)return;const c=autoSpinCopy();b.textContent=on?c.stop:c.auto;b.classList.toggle("auto-on",on);b.setAttribute("aria-pressed",String(on));}
 const GAME_HELP={
  he:{
   slots:["בחר הימור ולחץ סובב.","שלושה סמלים זהים משלמים לפי הטבלה; שני סמלים זהים מחזירים 75% מההימור."],slots5:["בחר ערכת סמלים והימור כולל לחמישה קווים.","זכייה נספרת משמאל לימין; Wild מחליף סמלים אחרים."],fruits:["מכונה קלאסית 3×3 עם חמישה קווים.","שלושה סמלים תואמים משמאל לימין זוכים; ⭐ הוא Wild."],neon:["מכונת 5×3 עם עשרה קווי זכייה.","שלושה סמלים או יותר משמאל לימין משלמים; 7️⃣ ו-⭐ הם הסמלים החזקים."],treasure:["בחר הימור כולל לעשרה קווים.","שלושה סמלי אוצר או יותר משמאל לימין זוכים; ⭐ מחליף כל סמל."],
@@ -1616,7 +1518,7 @@ const DEFAULTS = {
   daily:{last:"", streak:0},           // last claim date (YYYY-MM-DD) + consecutive-day streak
   vipXP:0,                             // grows with every wager; drives the VIP level
   ach:{},                             // unlocked achievement ids -> true
-  pending:{}, bjRound:null, talk:true, haptic:true,
+  pending:{}, bjRound:null, talk:true, haptic:true, s5theme:"egypt", slotBets:{}, pendingSpin:false,
   poker3d:{played:0,won:0,bestHand:-1,biggestPot:0,peak:START_CHIPS,migrated:false}
 };
 let S = JSON.parse(JSON.stringify(DEFAULTS));
@@ -1637,6 +1539,8 @@ function normalizeState(input, strict=false){
   out.seenTutorial = !!input.seenTutorial;
   out.vipXP = finiteNumber(input.vipXP, 0, 0);
   out.talk = input.talk !== false; out.haptic = input.haptic !== false;
+  out.s5theme = ["egypt","inca","asia","luxe"].includes(input.s5theme)?input.s5theme:"egypt"; out.pendingSpin = input.pendingSpin===true;
+  out.slotBets={}; for(const k of ["slots","slots5","fruits","neon","treasure"]){ const v=input.slotBets&&input.slotBets[k]; if(Number.isInteger(v)&&v>=10&&v<=1e7) out.slotBets[k]=v; }
   const pend = input.pending && typeof input.pending === "object" ? input.pending : {};
   Object.keys(pend).slice(0,40).forEach(k=>{ const v=finiteNumber(pend[k],0,0); if(v>0 && /^[a-z0-9]+$/.test(k)) out.pending[k]=v; });
   const br=input.bjRound,okCards=a=>Array.isArray(a)&&a.every(c=>c&&Number.isInteger(c.r)&&c.r>=0&&c.r<13&&Number.isInteger(c.s)&&c.s>=0&&c.s<4);
@@ -1727,7 +1631,7 @@ function recordOutcome(game, profit){
 function refreshChips(){
   const t = "💰 " + fmt(S.chips);
   const hc = $("home-chips"); if(hc) hc.textContent = t;
-  ["slots-bal","bj-bal","roul-bal","poker-bal","threecard-bal","caribbean-bal","paigow-bal","videopoker-bal","scratch-bal","slots5-bal","slotlab-bal","mines-bal","plinko-bal","crash-bal","ultimate-bal","baccarat-bal","dragon-bal","war-bal","sicbo-bal","chuck-bal","keno-bal","wheel-bal","craps-bal"].forEach(id=>{ const e = $(id); if(e) e.textContent = fmt(S.chips); });
+  ["slot-bal","bj-bal","roul-bal","poker-bal","threecard-bal","caribbean-bal","paigow-bal","videopoker-bal","scratch-bal","mines-bal","plinko-bal","crash-bal","ultimate-bal","baccarat-bal","dragon-bal","war-bal","sicbo-bal","chuck-bal","keno-bal","wheel-bal","craps-bal"].forEach(id=>{ const e = $(id); if(e) e.textContent = fmt(S.chips); });
   if(S.chips < 1 && current !== "home") checkBroke();
   if(typeof refreshVipHome === "function") refreshVipHome();
 }
@@ -1783,7 +1687,7 @@ function buttonize(el, label){
 function applyAccessibility(){
   $("toast").setAttribute("role","status"); $("toast").setAttribute("aria-live","polite");
   document.querySelectorAll('[id$="-result"]').forEach(el=>{ el.setAttribute("role","status"); el.setAttribute("aria-live","polite"); el.setAttribute("aria-atomic","true"); });
-  [["ov-ask","ask-title"],["ov-tut","tut-title"],["ov-broke","broke-title"],["ov-game-help","game-help-title"],["ov-wheel",null]].forEach(([id,title])=>{
+  [["ov-ask","ask-title"],["ov-tut","tut-title"],["ov-broke","broke-title"],["ov-game-help","game-help-title"],["ov-wheel",null],["ov-pay","sl-pay-t"]].forEach(([id,title])=>{
     const el=$(id); if(!el) return; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); if(title) el.setAttribute("aria-labelledby",title);
     const sync=()=>el.setAttribute("aria-hidden",String(!el.classList.contains("on"))); sync();
     if(!el.dataset.ariaWatch){ el.dataset.ariaWatch="1"; new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:["class"]}); }
@@ -1799,7 +1703,7 @@ function applyLang(){
   const set = (id,v)=>{ const e = $(id); if(e) e.textContent = v; };
   set("t-tagline",T("tagline"));
   set("t-stats",T("stats")); set("t-settings",T("settings")); set("t-about",T("about"));
-  set("t-slots",T("slots")); set("t-bj",T("bj")); set("t-roul",T("roul")); set("t-poker",T("poker"));
+  set("t-bj",T("bj")); set("t-roul",T("roul")); set("t-poker",T("poker"));
   const vpCopy=VIDEO_POKER_I18N[S.lang]||VIDEO_POKER_I18N.en;
   set("vp-screen-title",vpCopy.name);set("vp-machine-title",vpCopy.title);set("vp-help",vpCopy.help);set("vp-bet-label",vpCopy.bet);
   if(typeof vpState!=="undefined") renderVideoPoker();
@@ -1810,8 +1714,6 @@ function applyLang(){
   if(typeof tcpState!=="undefined")renderNewPokerLabels();
   set("t-scratch",T("scratch")); set("t-bet3",T("bet"));
   set("scratch-buy",T("scratch_buy")); set("scratch-reveal",T("scratch_reveal"));
-  set("t-slots5",T("slots5")); set("t-bet4",T("bet")); set("t-lines",T("lines")); set("slots5-spin",autoSpinCopy().single); paintAutoButton("slots5-auto",typeof s5Auto!=="undefined"&&s5Auto);
-  if(typeof slotLabActive!=="undefined"&&slotLabActive)renderSlotLab();
   set("t-mines",T("mines")); set("t-bet5",T("bet")); set("t-mines-count",T("m_mines_n"));
   set("mines-start",T("m_start"));
   set("t-plinko",T("plinko")); set("t-bet6",T("bet")); set("t-pl-risk",T("pl_risk")); set("plinko-drop",T("pl_drop"));
@@ -1833,8 +1735,8 @@ function applyLang(){
   set("t-wheel",T("wheel")); set("t-bet12",T("bet")); if(typeof wofButtonLabel==="function")wofButtonLabel();else set("wheel-spin",T("wh_spin"));
   set("t-craps",T("craps")); set("t-bet13",T("bet")); set("craps-roll",T("cr_roll"));
   set("t-ante",T("ante"));
-  set("t-bet",T("bet")); set("t-bet2",T("bet")); set("t-slots-info",T("slots_info"));
-  set("slots-spin",autoSpinCopy().single); paintAutoButton("slots-auto",typeof slotsAuto!=="undefined"&&slotsAuto); paintAutoButton("slotlab-auto",typeof slotLabAuto!=="undefined"&&slotLabAuto); set("bj-deal",T("deal"));
+  set("t-bet",T("bet")); set("t-bet2",T("bet"));
+  set("bj-deal",T("deal"));
   set("bj-hit",T("hit")); set("bj-stand",T("stand")); set("bj-double",T("double"));
   set("t-dealer",T("dealer")); set("t-you",T("you"));
   set("t-chip-size",T("chip_size")); set("t-total-bet",T("total_bet"));
@@ -1850,7 +1752,7 @@ function applyLang(){
   set("t-share",T("share"));
   set("home-ver","v"+VERSION); set("about-ver","v"+VERSION);
   const nm = $("i-name"); if(nm) nm.placeholder = T("guest");
-  buildGames(); buildSettings(); buildStats(); buildPaytable(); applyAccessibility();
+  buildGames(); buildSettings(); buildStats(); applyAccessibility();
   if(typeof initGameHelp==="function")initGameHelp();
 }
 function applyTheme(){
@@ -1863,7 +1765,7 @@ function applyTheme(){
 }
 
 /* ================= NAVIGATION ================= */
-const SCREENS = {home:"s-home",zone:"s-zone",slots:"s-slots",bj:"s-bj",roul:"s-roul",poker:"s-poker",threecard:"s-threecard",caribbean:"s-caribbean",paigow:"s-paigow",videopoker:"s-videopoker",poker3d:"s-poker3d",scratch:"s-scratch",slots5:"s-slots5",fruits:"s-slotlab",neon:"s-slotlab",treasure:"s-slotlab",mines:"s-mines",plinko:"s-plinko",crash:"s-crash",ultimate:"s-ultimate",baccarat:"s-baccarat",dragon:"s-dragon",war:"s-war",sicbo:"s-sicbo",chuck:"s-chuck",keno:"s-keno",wheel:"s-wheel",craps:"s-craps",rewards:"s-rewards",stats:"s-stats",settings:"s-set",about:"s-about"};
+const SCREENS = {home:"s-home",zone:"s-zone",slots:"s-slot",bj:"s-bj",roul:"s-roul",poker:"s-poker",threecard:"s-threecard",caribbean:"s-caribbean",paigow:"s-paigow",videopoker:"s-videopoker",poker3d:"s-poker3d",scratch:"s-scratch",slots5:"s-slot",fruits:"s-slot",neon:"s-slot",treasure:"s-slot",mines:"s-mines",plinko:"s-plinko",crash:"s-crash",ultimate:"s-ultimate",baccarat:"s-baccarat",dragon:"s-dragon",war:"s-war",sicbo:"s-sicbo",chuck:"s-chuck",keno:"s-keno",wheel:"s-wheel",craps:"s-craps",rewards:"s-rewards",stats:"s-stats",settings:"s-set",about:"s-about"};
 let current = "home";
 function poker3dConfig(){ return {chips:S.chips,name:S.name,lang:S.lang,theme:S.theme,mode:S.mode,sound:S.sound,stats:S.poker3d}; }
 function syncPoker3DState(data){
@@ -1916,10 +1818,7 @@ function go(name){
     plinkoResolve(plinkoBall.targetSlot);
   }
   const shortRoundBusy =
-    (current === "slots" && typeof spinning !== "undefined" && spinning) ||
     (current === "roul" && typeof spinningWheel !== "undefined" && spinningWheel) ||
-    (current === "slots5" && typeof s5Spinning !== "undefined" && s5Spinning) ||
-    (["fruits","neon","treasure"].includes(current) && typeof slotLabSpinning !== "undefined" && slotLabSpinning) ||
     (current === "bj" && typeof bjState !== "undefined" && bjState === "dealer") ||
     (current === "sicbo" && typeof sicboRolling !== "undefined" && sicboRolling) ||
     (current === "chuck" && typeof chuckRolling !== "undefined" && chuckRolling) ||
@@ -1933,7 +1832,7 @@ function go(name){
   current = name;
   if(name==='poker3d' && p3 && !p3.dataset.live){poker3dReady=false;poker3dLoadState("loading");swapPoker3DFrame(true);}
   refreshChips();
-  if(name === "slots") enterSlots();
+  if(SCREENS[name] === "s-slot") enterSlot();
   if(name === "bj") enterBJ();
   if(name === "roul") enterRoulette();
   if(name === "poker") enterPoker();
@@ -1942,8 +1841,6 @@ function go(name){
   if(name === "paigow") enterPaiGow();
   if(name === "videopoker") enterVideoPoker();
   if(name === "scratch") enterScratch();
-  if(name === "slots5") enterSlots5();
-  if(["fruits","neon","treasure"].includes(name)) enterSlotLab(name);
   if(name === "mines") enterMines();
   if(name === "plinko") enterPlinko();
   if(name === "crash") enterCrash();
@@ -2196,100 +2093,6 @@ $("b-share").onclick = async ()=>{
 <script>
 "use strict";
 /* =========================================================================
-   GAME 1 — SLOTS
-   ========================================================================= */
-const SLOT_SYMBOLS = ["🍒","🍋","🔔","⭐","💎","7️⃣"];
-const SLOT_PAY = {"🍒":6, "🍋":10, "🔔":16, "⭐":30, "💎":70, "7️⃣":150};  // multiplier for 3-of-a-kind
-const SLOT_WEIGHTS = [30, 26, 20, 14, 8, 4];   // rarer = later = pays more
-let slotsBet = 10;
-
-function weightedSymbol(){
-  const total = SLOT_WEIGHTS.reduce((a,b)=>a+b,0);
-  let r = randomFloat() * total;
-  for(let i=0;i<SLOT_WEIGHTS.length;i++){ r -= SLOT_WEIGHTS[i]; if(r <= 0) return i; }
-  return SLOT_SYMBOLS.length - 1;
-}
-function buildPaytable(){
-  const pt = $("slots-paytable"); if(!pt) return;
-  pt.innerHTML = SLOT_SYMBOLS.map(s=>'<div class="pt"><span>'+s+s+s+'</span><b>×'+SLOT_PAY[s]+'</b></div>').join("");
-}
-function enterSlots(){
-  slotsBet = Math.min(Math.max(10, slotsBet), Math.max(10, S.chips));
-  $("slots-bet").textContent = fmt(slotsBet);
-  $("slots-result").textContent = "";
-  ["reel0","reel1","reel2"].forEach((id,i)=> buildStrip($(id), i));
-  checkBroke();
-}
-function buildStrip(strip, finalIdx){
-  strip.innerHTML = "";
-  const seq = [];
-  for(let k=0;k<24;k++) seq.push(SLOT_SYMBOLS[Math.floor(Math.random()*SLOT_SYMBOLS.length)]);
-  seq.push(SLOT_SYMBOLS[finalIdx===undefined?0:finalIdx]);
-  seq.forEach(s=>{ const d = document.createElement("div"); d.className = "sym"; d.textContent = s; strip.appendChild(d); });
-  strip.style.transform = "translateY(0)";
-}
-$("sb-minus").onclick = ()=>{ stopSlotsAuto(); if(spinning)return; slotsBet = Math.max(10, slotsBet - 10); $("slots-bet").textContent = fmt(slotsBet); blip(600,.03); };
-$("sb-plus").onclick  = ()=>{ stopSlotsAuto(); if(spinning)return; slotsBet = Math.min(S.chips, slotsBet + 10); $("slots-bet").textContent = fmt(slotsBet); blip(700,.03); };
-
-let spinning = false, slotsAuto=false, slotsAutoTimer=0;
-function stopSlotsAuto(){slotsAuto=false;clearTimeout(slotsAutoTimer);paintAutoButton("slots-auto",false);}
-function queueSlotsAuto(){clearTimeout(slotsAutoTimer);if(!slotsAuto)return;slotsAutoTimer=setTimeout(()=>{if(slotsAuto&&current==="slots"&&!spinning)startSlotsSpin(true);},650);}
-function startSlotsSpin(fromAuto=false){
-  if(spinning) return;
-  if(!fromAuto)stopSlotsAuto();
-  if(S.chips < slotsBet){ stopSlotsAuto(); toast(T("t_toolow")); checkBroke(); return; }
-  spinning = true; ac();
-  addChips(-slotsBet); S.stats.spins++; wager(slotsBet); save();
-  $("slots-result").textContent = "";
-  $("slots-spin").disabled = true;
-
-  const results = [weightedSymbol(), weightedSymbol(), weightedSymbol()];
-  const reels = ["reel0","reel1","reel2"].map(id=>$(id));
-  reels.forEach((strip,i)=>{
-    buildStrip(strip, results[i]);
-    const symH = 110, count = strip.children.length;
-    const targetY = -(count - 1) * symH;   // land on last symbol (index = results[i])
-    strip.style.transition = "none";
-    strip.style.transform = "translateY(0)";
-    void strip.offsetHeight;
-    strip.style.transition = "transform " + (1.1 + i*0.35) + "s cubic-bezier(.15,.6,.25,1)";
-    strip.style.transform = "translateY(" + targetY + "px)";
-  });
-  // ticking sound during spin
-  let ticks = 0; const ti = setInterval(()=>{ sfxTick(); if(++ticks > 18) clearInterval(ti); }, 90);
-
-  setTimeout(()=>{
-    clearInterval(ti);
-    resolveSlots(results);
-    spinning = false; $("slots-spin").disabled = false; queueSlotsAuto();
-  }, motionMs(1900,60));
-}
-$("slots-spin").onclick=()=>startSlotsSpin(false);
-$("slots-auto").onclick=()=>{if(slotsAuto){stopSlotsAuto();return;}slotsAuto=true;paintAutoButton("slots-auto",true);if(!spinning)startSlotsSpin(true);};
-function resolveSlots(r){
-  const res = $("slots-result");
-  const sym = SLOT_SYMBOLS[r[0]];
-  let profit = -slotsBet;
-  if(r[0] === r[1] && r[1] === r[2]){
-    const win = slotsBet * SLOT_PAY[sym];
-    addChips(win); profit = win - slotsBet;
-    res.className = "result win"; res.textContent = T("win", {a:fmt(win)});
-    win >= slotsBet * 25 ? sfxBigWin() : sfxWin();
-  }else if(r[0] === r[1] || r[1] === r[2] || r[0] === r[2]){
-    // two-of-a-kind returns 75% of the bet; overall theoretical RTP ≈ 92.78%.
-    const win = Math.floor(slotsBet * 0.75);
-    addChips(win); profit = win - slotsBet;
-    res.className = "result push"; res.textContent = "+" + fmt(win);
-    sfxChip();
-  }else{
-    res.className = "result lose"; res.textContent = T("lose");
-    sfxLose();
-  }
-  recordOutcome("slots", profit);
-  refreshChips(); checkBroke();
-}
-
-/* =========================================================================
    CARD HELPERS (shared by blackjack)
    ========================================================================= */
 const SUITS = ["♠","♥","♦","♣"], RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
@@ -2310,6 +2113,7 @@ function cardHTML(card, faceDown){
 </script>
 <script src="js/core.js"></script>
 <script src="js/tables.js"></script>
+<script src="js/slots.js"></script>
 
 <script>
 "use strict";
@@ -3893,227 +3697,6 @@ function renderCrashHistory(){
 <script>
 "use strict";
 /* =========================================================================
-   GAME 6 — 5-REEL SLOTS (themed, 5 paylines, wild symbol)
-   Vegas-style: 5 reels x 3 rows. Left-to-right matches on 5 paylines.
-   ========================================================================= */
-
-/* Each theme: ordered symbols (low → high value), the wild, and accent colours.
-   pay = multiplier for 5-in-a-row; 3 and 4 pay fractions of that. */
-const S5_THEMES = {
-  egypt: {
-    key:"egypt", tab:"🏺", accent:"#e0b23c", bg:"linear-gradient(160deg,#3a2c12,#1a1305)",
-    symbols:[
-      {e:"🐫", pay:5}, {e:"🪲", pay:8}, {e:"👁️", pay:12}, {e:"🏺", pay:18},
-      {e:"🐍", pay:30}, {e:"👑", pay:60}, {e:"🔺", pay:100}
-    ],
-    wild:{e:"🧿", pay:250}
-  },
-  inca: {
-    key:"inca", tab:"🗿", accent:"#e08a3c", bg:"linear-gradient(160deg,#3a2412,#1a0f05)",
-    symbols:[
-      {e:"🌿", pay:5}, {e:"🦙", pay:8}, {e:"🏹", pay:12}, {e:"🗿", pay:18},
-      {e:"🐆", pay:30}, {e:"☀️", pay:60}, {e:"💰", pay:100}
-    ],
-    wild:{e:"🎭", pay:250}
-  },
-  asia: {
-    key:"asia", tab:"🐉", accent:"#e04c4c", bg:"linear-gradient(160deg,#3a1212,#1a0505)",
-    symbols:[
-      {e:"🏮", pay:5}, {e:"🎋", pay:8}, {e:"☯️", pay:12}, {e:"🀄", pay:18},
-      {e:"🐯", pay:30}, {e:"🪙", pay:60}, {e:"🐉", pay:100}
-    ],
-    wild:{e:"🧧", pay:250}
-  },
-  luxe: {
-    key:"luxe", tab:"💎", accent:"#d4af37", bg:"linear-gradient(160deg,#26210f,#12100a)",
-    symbols:[
-      {e:"🍒", pay:5}, {e:"🍋", pay:8}, {e:"🔔", pay:12}, {e:"⭐", pay:18},
-      {e:"🅱️", pay:30}, {e:"7️⃣", pay:60}, {e:"💎", pay:100}
-    ],
-    wild:{e:"👑", pay:250}
-  }
-};
-const S5_ORDER = ["egypt","inca","asia","luxe"];
-// rarer symbols (higher index) appear less often; wild is rarest
-const S5_WEIGHTS = [30, 24, 18, 13, 9, 5, 3];   // per symbol index 0..6
-const S5_WILD_WEIGHT = 2;
-// 5 paylines over a 3-row x 5-reel grid (row index per reel)
-const S5_LINES = [
-  [1,1,1,1,1],   // middle
-  [0,0,0,0,0],   // top
-  [2,2,2,2,2],   // bottom
-  [0,1,2,1,0],   // V
-  [2,1,0,1,2]    // ^
-];
-let slots5Bet = 50;
-let s5Theme = "egypt";
-let s5Grid = [];       // [reel][row] -> symbol object
-let s5Spinning = false, s5Auto=false, s5AutoTimer=0;
-function stopS5Auto(){s5Auto=false;clearTimeout(s5AutoTimer);paintAutoButton("slots5-auto",false);}
-function queueS5Auto(){clearTimeout(s5AutoTimer);if(!s5Auto)return;s5AutoTimer=setTimeout(()=>{if(s5Auto&&current==="slots5"&&!s5Spinning)startS5Spin(true);},650);}
-
-function s5Pool(theme){
-  // build a weighted pool of symbol objects incl. the wild
-  const t = S5_THEMES[theme], pool = [];
-  t.symbols.forEach((sym,i)=>{ for(let k=0;k<S5_WEIGHTS[i];k++) pool.push(sym); });
-  for(let k=0;k<S5_WILD_WEIGHT;k++) pool.push(t.wild);
-  return pool;
-}
-function s5RandCell(pool){ return pool[randomInt(pool.length)]; }
-
-function enterSlots5(){
-  slots5Bet = Math.min(Math.max(50, slots5Bet), Math.max(50, S.chips));
-  $("slots5-bet").textContent = fmt(slots5Bet);
-  $("slots5-lines").textContent = S5_LINES.length;
-  $("slots5-result").textContent = "";
-  buildS5Themes();
-  applyS5Theme();
-  if(!s5Grid.length) s5Idle();
-  renderS5();
-  buildS5Paytable();
-  checkBroke();
-}
-function s5Idle(){
-  const pool = s5Pool(s5Theme);
-  s5Grid = [];
-  for(let r=0;r<5;r++){ const col=[]; for(let row=0;row<3;row++) col.push(s5RandCell(pool)); s5Grid.push(col); }
-}
-function buildS5Themes(){
-  const box = $("slots5-themes"); box.innerHTML = "";
-  S5_ORDER.forEach(key=>{
-    const t = S5_THEMES[key];
-    const b = document.createElement("button");
-    b.className = "theme-tab" + (s5Theme===key?" sel":"");
-    b.innerHTML = t.tab + " " + esc(T("th_"+key));
-    b.onclick = ()=>{ stopS5Auto(); if(s5Spinning) return; s5Theme = key; applyS5Theme(); buildS5Themes(); s5Idle(); renderS5(); buildS5Paytable(); blip(720,.03); };
-    box.appendChild(b);
-  });
-}
-function applyS5Theme(){
-  const t = S5_THEMES[s5Theme];
-  const frame = $("slots5-frame");
-  if(frame){ frame.dataset.theme=s5Theme; frame.style.setProperty("--s5-accent", t.accent); frame.style.setProperty("--s5-bg", t.bg); }
-}
-function renderS5(spinningReels){
-  const reels = $("slots5-reels"); reels.innerHTML = "";
-  for(let r=0;r<5;r++){
-    const reel = document.createElement("div"); reel.className = "reel5";
-    for(let row=0;row<3;row++){
-      const cell = document.createElement("div");
-      cell.className = "s5cell" + (spinningReels ? " spinning" : "");
-      cell.dataset.r = r; cell.dataset.row = row;
-      cell.textContent = s5Grid[r][row].e;
-      reel.appendChild(cell);
-    }
-    reels.appendChild(reel);
-  }
-}
-function buildS5Paytable(){
-  const t = S5_THEMES[s5Theme];
-  const top = t.symbols[t.symbols.length-1];
-  $("slots5-paytable").textContent = t.wild.e + " " + T("wild_sym") + " ×" + t.wild.pay + "  ·  " + top.e + " ×" + top.pay;
-}
-
-$("s5b-minus").onclick = ()=>{ stopS5Auto(); if(s5Spinning)return; slots5Bet = Math.max(50, slots5Bet - 50); $("slots5-bet").textContent = fmt(slots5Bet); blip(600,.03); };
-$("s5b-plus").onclick  = ()=>{ stopS5Auto(); if(s5Spinning)return; slots5Bet = Math.min(S.chips, slots5Bet + 50); $("slots5-bet").textContent = fmt(slots5Bet); blip(700,.03); };
-
-function s5EvalLine(line, theme){
-  // line: array of row indices per reel. Returns {sym, count, pay} for the best
-  // left-aligned run (wild substitutes for any symbol).
-  const t = S5_THEMES[theme], wild = t.wild.e;
-  const seq = line.map((row,reel)=> s5Grid[reel][row]);
-  // determine the "target" symbol = first non-wild, or wild if all wild
-  let target = null;
-  for(const sym of seq){ if(sym.e !== wild){ target = sym; break; } }
-  if(!target) target = t.wild;   // all wilds
-  let count = 0;
-  for(const sym of seq){ if(sym.e === target.e || sym.e === wild) count++; else break; }
-  if(count < 3) return null;
-  // payout: 3=0.25x, 4=0.5x, 5=1x of the symbol's pay
-  const frac = count===5 ? 1 : count===4 ? 0.5 : 0.25;
-  const basePay = target.e === wild ? t.wild.pay : target.pay;
-  return {count, pay: Math.round(basePay * frac), sym:target.e};
-}
-
-function startS5Spin(fromAuto=false){
-  if(s5Spinning) return;
-  if(!fromAuto)stopS5Auto();
-  if(S.chips < slots5Bet){ stopS5Auto(); toast(T("t_toolow")); checkBroke(); return; }
-  ac();
-  addChips(-slots5Bet); S.stats.spins++; wager(slots5Bet); save();
-  s5Spinning = true; $("slots5-spin").disabled = true;
-  $("slots5-result").textContent = "";
-  renderS5(true);   // show spinning animation
-
-  // ticking sound
-  let ticks = 0; const ti = setInterval(()=>{ sfxTick(); if(++ticks>16) clearInterval(ti); }, 90);
-
-  // roll the final grid
-  const pool = s5Pool(s5Theme);
-  const finalGrid = [];
-  for(let r=0;r<5;r++){ const col=[]; for(let row=0;row<3;row++) col.push(s5RandCell(pool)); finalGrid.push(col); }
-
-  // stop reels left-to-right
-  const stops = [700, 900, 1100, 1300, 1550];
-  s5Grid = finalGrid;
-  if(prefersReducedMotion()){ clearInterval(ti); renderS5(false); resolveSlots5(); return; }
-  stops.forEach((delay,reelIdx)=>{
-    setTimeout(()=>{
-      // reveal this reel (remove spinning from its 3 cells)
-      const reels = $("slots5-reels");
-      if(reels && reels.children[reelIdx]){
-        [...reels.children[reelIdx].children].forEach((cell,row)=>{
-          cell.classList.remove("spinning");
-          cell.textContent = s5Grid[reelIdx][row].e;
-        });
-      }
-      sfxCard();
-      if(reelIdx === 4){ clearInterval(ti); setTimeout(resolveSlots5, 250); }
-    }, delay);
-  });
-}
-$("slots5-spin").onclick=()=>startS5Spin(false);
-$("slots5-auto").onclick=()=>{if(s5Auto){stopS5Auto();return;}s5Auto=true;paintAutoButton("slots5-auto",true);if(!s5Spinning)startS5Spin(true);};
-
-function resolveSlots5(){
-  let totalWin = 0, winningCells = [], linesHit = 0;
-  S5_LINES.forEach(line=>{
-    const r = s5EvalLine(line, s5Theme);
-    if(r){
-      totalWin += slots5Bet * r.pay / 0.81;  // scaled so overall RTP ≈ 92.02%
-      linesHit++;
-      for(let reel=0; reel<r.count; reel++) winningCells.push([reel, line[reel]]);
-    }
-  });
-  totalWin = Math.round(totalWin);
-
-  const res = $("slots5-result");
-  if(totalWin > 0){
-    addChips(totalWin);
-    recordOutcome("slots5", totalWin - slots5Bet);
-    res.className = "result win";
-    res.textContent = T("win_lines", {n:linesHit, a:fmt(totalWin)});
-    // highlight winning cells
-    const reels = $("slots5-reels");
-    winningCells.forEach(([reel,row])=>{
-      const cell = reels.children[reel] && reels.children[reel].children[row];
-      if(cell) cell.classList.add("win");
-    });
-    totalWin >= slots5Bet*10 ? sfxBigWin() : sfxWin();
-  }else{
-    recordOutcome("slots5", -slots5Bet);
-    res.className = "result lose";
-    res.textContent = T("lose");
-    sfxLose();
-  }
-  s5Spinning = false; $("slots5-spin").disabled = false;
-  refreshChips(); checkBroke(); queueS5Auto();
-}
-</script>
-
-<script>
-"use strict";
-/* =========================================================================
    GAME 5 — SCRATCH CARD (scratch tiles, match 3 to win)
    ========================================================================= */
 const SC_SYMBOLS = ["🍒","🔔","⭐","💎","7️⃣","👑"];
@@ -4430,35 +4013,6 @@ function buildRewards(){
 <script>
 "use strict";
 /* =========================================================================
-   GAMES 24–26 — THREE DISTINCT SLOT CABINETS, ONE AUDITABLE ENGINE
-   ========================================================================= */
-const SLOT_LAB_LINES={3:[[0,0,0],[1,1,1],[2,2,2],[0,1,2],[2,1,0]],5:[[0,0,0,0,0],[1,1,1,1,1],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,0,0],[2,2,1,2,2],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0]]};
-const SLOT_LAB={
- fruits:{cols:3,lines:5,min:25,stat:"luckyFruits",pool:["🍒","🍒","🍒","🍋","🍋","🍋","🍊","🍊","🍇","🍇","🔔","7️⃣","⭐"],pay:{"🍒":[5],"🍋":[6],"🍊":[8],"🍇":[10],"🔔":[15],"7️⃣":[25],"⭐":[40]}},
- neon:{cols:5,lines:10,min:50,stat:"neonSevens",pool:["💠","💠","💠","⚡","⚡","⚡","🔷","🔷","💎","💎","7️⃣","⭐"],pay:{"💠":[4,8,18],"⚡":[5,10,25],"🔷":[6,12,35],"💎":[8,18,60],"7️⃣":[12,30,100],"⭐":[20,70,200]}},
- treasure:{cols:5,lines:10,min:50,stat:"treasureVault",pool:["🪙","🪙","🪙","🏺","🏺","🏺","🗝️","🗝️","💰","💰","👑","💎","⭐"],pay:{"🪙":[4,8,20],"🏺":[5,10,25],"🗝️":[6,14,40],"💰":[8,20,70],"👑":[12,35,120],"💎":[15,50,180],"⭐":[25,90,250]}}
-};
-let slotLabActive="",slotLabSpinning=false,slotLabAuto=false,slotLabAutoTimer=0,slotLabBets={fruits:25,neon:50,treasure:50},slotLabBoards={};
-function stopSlotLabAuto(){slotLabAuto=false;clearTimeout(slotLabAutoTimer);paintAutoButton("slotlab-auto",false);}
-function queueSlotLabAuto(){clearTimeout(slotLabAutoTimer);if(!slotLabAuto)return;slotLabAutoTimer=setTimeout(()=>{if(slotLabAuto&&["fruits","neon","treasure"].includes(current)&&!slotLabSpinning)startSlotLabSpin(true);},650);}
-function stopAllAutoSpins(){stopSlotsAuto();stopS5Auto();stopSlotLabAuto();}
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAllAutoSpins();});
-window.addEventListener("pagehide",stopAllAutoSpins);
-function slotLabRandom(cfg){return Array.from({length:cfg.cols*3},()=>cfg.pool[randomInt(cfg.pool.length)]);}
-function slotLabEvaluate(cfg,board){let total=0,wins=0,hit=new Set(),lineBet=slotLabBets[slotLabActive]/cfg.lines;SLOT_LAB_LINES[cfg.cols].forEach(rows=>{const syms=rows.map((r,c)=>board[r*cfg.cols+c]),candidates=[...new Set(syms.filter(s=>s!=="⭐"))];if(!candidates.length)candidates.push("⭐");let best=0,bestCount=0;for(const sym of candidates){let count=0;for(const s of syms){if(s===sym||s==="⭐")count++;else break;}if(count>=3){const table=cfg.pay[sym]||cfg.pay["⭐"],idx=Math.min(count,5)-3,m=table[Math.min(idx,table.length-1)]||0;if(m>best){best=m;bestCount=count;}}}if(best){wins++;total+=Math.floor(lineBet*best);for(let c=0;c<bestCount;c++)hit.add(rows[c]*cfg.cols+c);}});return{payout:total,wins,hit};}
-function renderSlotLab(board=slotLabBoards[slotLabActive],hit=new Set()){
-  if(!slotLabActive)return;const cfg=SLOT_LAB[slotLabActive],c=slotLabCopy(),copy=c[slotLabActive],grid=$("slotlab-grid");$("slotlab-title").textContent=copy[0];$("slotlab-marquee").textContent=copy[0];$("slotlab-cabinet").dataset.machine=slotLabActive;grid.style.setProperty("--cols",cfg.cols);grid.innerHTML="";(board||slotLabRandom(cfg)).forEach((s,i)=>{const d=document.createElement("div");d.className="slotlab-cell"+(hit.has(i)?" win":"");d.textContent=s;grid.appendChild(d);});$("slotlab-bet-label").textContent=c.bet;$("slotlab-bet").textContent=fmt(slotLabBets[slotLabActive]);$("slotlab-spin").textContent=autoSpinCopy().single;paintAutoButton("slotlab-auto",slotLabAuto);$("slotlab-lines").textContent=c.lines.replace("{n}",fmt(cfg.lines));$("slotlab-pay").textContent=c.wild;}
-function enterSlotLab(id){if(slotLabActive&&slotLabActive!==id)stopSlotLabAuto();slotLabActive=id;const cfg=SLOT_LAB[id];slotLabBets[id]=Math.min(Math.max(cfg.min,slotLabBets[id]),Math.max(cfg.min,S.chips));if(!slotLabBoards[id])slotLabBoards[id]=slotLabRandom(cfg);$("slotlab-result").className="result";$("slotlab-result").textContent="";renderSlotLab();checkBroke();}
-$("slotlabb-minus").onclick=()=>{stopSlotLabAuto();if(slotLabSpinning)return;const cfg=SLOT_LAB[slotLabActive];slotLabBets[slotLabActive]=Math.max(cfg.min,slotLabBets[slotLabActive]-cfg.min);renderSlotLab();};
-$("slotlabb-plus").onclick=()=>{stopSlotLabAuto();if(slotLabSpinning)return;const cfg=SLOT_LAB[slotLabActive];slotLabBets[slotLabActive]=Math.min(S.chips,slotLabBets[slotLabActive]+cfg.min);renderSlotLab();};
-function startSlotLabSpin(fromAuto=false){if(slotLabSpinning)return;if(!fromAuto)stopSlotLabAuto();const machine=slotLabActive,cfg=SLOT_LAB[machine],bet=slotLabBets[machine];if(S.chips<bet){stopSlotLabAuto();toast(T("t_toolow"));checkBroke();return;}addChips(-bet);wager(bet);S.stats.spins++;slotLabSpinning=true;let ticks=0;const finish=()=>{const board=slotLabRandom(cfg),out=slotLabEvaluate(cfg,board),profit=out.payout-bet,res=$("slotlab-result");slotLabBoards[machine]=board;if(out.payout){addChips(out.payout);res.className="result win";res.textContent=slotLabCopy().win.replace("{n}",fmt(out.wins)).replace("{a}",fmt(out.payout));out.payout>=bet*10?sfxBigWin():sfxWin();}else{res.className="result lose";res.textContent=slotLabCopy().lose;sfxLose();}renderSlotLab(board,out.hit);recordOutcome(cfg.stat,profit);slotLabSpinning=false;refreshChips();checkBroke();queueSlotLabAuto();};if(prefersReducedMotion()){finish();return;}const timer=setInterval(()=>{renderSlotLab(slotLabRandom(cfg));sfxTick();if(++ticks>8){clearInterval(timer);finish();}},85);}
-$("slotlab-spin").onclick=()=>startSlotLabSpin(false);
-$("slotlab-auto").onclick=()=>{if(slotLabAuto){stopSlotLabAuto();return;}slotLabAuto=true;paintAutoButton("slotlab-auto",true);if(!slotLabSpinning)startSlotLabSpin(true);};
-</script>
-
-<script>
-"use strict";
-/* =========================================================================
    GAMES 21–23 — THREE CARD, CARIBBEAN STUD, PAI GOW POKER
    ========================================================================= */
 function renderNewPokerLabels(){
@@ -4618,8 +4172,7 @@ function initPWA(){
 }
 (function boot(){
   load(); settlePending();
-  applyTheme(); applyLang(); buildGames(); buildSettings(); buildStats(); buildPaytable();
-  refreshChips(); initPWA();
+  applyTheme(); applyLang(); buildGames(); buildSettings(); buildStats();   refreshChips(); initPWA();
   refreshRecoveryButton(); syncHistory();
   refreshVipHome();
   checkAchievements();

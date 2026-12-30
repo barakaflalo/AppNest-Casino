@@ -40,8 +40,8 @@ wager = function(n){ if(isGame(current) && current!=="bj") S.pending[current]=(S
 recordOutcome = function(g,p){ delete S.pending[current]; recordBase(g,p); };
 function settlePending(){
   const sum = Object.values(S.pending).reduce((a,b)=>a+b,0);
-  S.pending = {};
-  if(sum>0){ S.chips += sum; save(); setTimeout(()=>toast(lt("refund",{a:fmt(sum)})),900); }
+  S.pending = {}; const spin=S.pendingSpin; S.pendingSpin=false;
+  if(sum>0){ S.chips += sum; save(); setTimeout(()=>toast(spin?slt("back",{a:fmt(sum)}):lt("refund",{a:fmt(sum)})),900); }
 }
 
 /* ---- phone back button: one step at a time, never throws you out ---- */
