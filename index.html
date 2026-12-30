@@ -713,7 +713,7 @@ input:focus{border-color:var(--gold);outline:none}
 }
 .game-help-btn{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-dim);background:var(--surface);color:var(--gold);font:900 17px var(--ff-body)}.game-help-btn:active{transform:scale(.94)}.help-box{max-width:560px;text-align:start}.help-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.help-icon{font-size:34px}.help-box h3{margin:0;font:800 23px var(--ff-disp);color:var(--gold)}.help-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}.help-list li{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);line-height:1.55;font-size:13px}.help-list li::before{content:"✓";color:var(--gold);font-weight:900;margin-inline-end:8px}.help-close{width:100%;margin-top:15px;min-height:46px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font-weight:800}@media(max-width:480px){.game-help-btn{width:36px;height:36px;flex-basis:36px}.help-box{max-height:82dvh;overflow:auto;padding:17px}.help-box h3{font-size:19px}.help-list li{font-size:12px;padding:9px 10px}}
 </style>
-<link rel="stylesheet" href="css/tables.css"><link rel="stylesheet" href="css/slots.css"><link rel="stylesheet" href="css/poker.css">
+<link rel="stylesheet" href="css/tables.css"><link rel="stylesheet" href="css/slots.css"><link rel="stylesheet" href="css/poker.css"><link rel="stylesheet" href="css/felt.css">
 <style id="abx-css">
 .abx-grp{border:1px solid var(--line);border-radius:var(--r,16px);overflow:hidden;margin-top:12px;background:var(--surface)}
 .abx-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--txt);font:inherit;text-align:start;cursor:pointer}
@@ -970,110 +970,31 @@ input:focus{border-color:var(--gold);outline:none}
 
 <!-- ===== ULTIMATE TEXAS HOLD'EM ===== -->
 <!-- ===== BACCARAT ===== -->
-<section class="screen" id="s-baccarat">
+<section class="screen lv" id="s-felt">
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="t-baccarat"></h2><div class="bal" id="baccarat-bal">0</div></div>
-  <div class="gwrap">
-    <div class="felt">
-      <div class="seat-label"><span id="t-bac-player"></span> <b id="bac-pscore"></b></div>
-      <div class="hand small" id="bac-player-hand"></div>
-      <div style="height:10px"></div>
-      <div class="seat-label"><span id="t-bac-banker"></span> <b id="bac-bscore"></b></div>
-      <div class="hand small" id="bac-banker-hand"></div>
-      <div class="result" id="bac-result"></div>
-    </div>
-    <div class="betbar">
-      <div class="betrow"><button class="cbtn" id="bacb-minus">−</button>
-        <div><div class="lbl" id="t-bet8"></div><div class="amt" id="baccarat-bet">50</div></div>
-        <button class="cbtn" id="bacb-plus">+</button></div>
-    </div>
-    <div class="act-row">
-      <button class="abtn go" id="bac-player-btn"></button>
-      <button class="abtn" id="bac-tie-btn"></button>
-      <button class="abtn go" id="bac-banker-btn"></button>
-    </div>
+    <h2 id="ft-title"></h2><div class="bal" id="felt-bal">0</div></div>
+  <div class="lv-stage"><div class="lv-tbl" id="ft-tbl">
+    <div id="ft-dlr"></div><img class="surface" id="ft-img" alt="">
+    <div class="lv-name" id="ft-name"></div><div class="lv-bubble" id="ft-bubble" aria-hidden="true"></div>
+    <div class="ft-hist" id="ft-hist" aria-hidden="true"></div>
+    <div class="ft-side" id="ft-na" dir="auto"></div><div class="ft-side" id="ft-nb" dir="auto"></div>
+    <div class="lhand" id="ft-a"></div><div class="lhand" id="ft-b"></div>
+    <div class="ft-points" id="ft-points"></div><div class="ft-dice" id="ft-dice"></div>
+    <div class="ft-zones" id="ft-zones"></div>
+    <div class="lv-result" id="ft-res" aria-live="polite"></div>
+  </div></div>
+  <div class="lv-dock">
+    <div class="chint" id="ft-hint" dir="auto"></div>
+    <div id="ft-betdock"><div class="tray" id="ft-tray"></div>
+      <div class="brow_"><button class="lbtn sm" id="ft-clear"></button><button class="lbtn sm" id="ft-undo"></button><button class="lbtn sm" id="ft-x2"></button><button class="lbtn main" id="ft-go"></button></div></div>
+    <div id="ft-play" class="hidden"></div>
   </div>
 </section>
-
 <!-- ===== DRAGON TIGER ===== -->
-<section class="screen" id="s-dragon">
-  <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="t-dragon"></h2><div class="bal" id="dragon-bal">0</div></div>
-  <div class="gwrap">
-    <div class="felt">
-      <div class="dt-row">
-        <div class="dt-side"><div class="seat-label" id="t-dt-dragon"></div><div class="hand" id="dt-dragon-hand"></div></div>
-        <div class="dt-vs">VS</div>
-        <div class="dt-side"><div class="seat-label" id="t-dt-tiger"></div><div class="hand" id="dt-tiger-hand"></div></div>
-      </div>
-      <div class="result" id="dt-result"></div>
-    </div>
-    <div class="betbar">
-      <div class="betrow"><button class="cbtn" id="dtb-minus">−</button>
-        <div><div class="lbl" id="t-bet9"></div><div class="amt" id="dragon-bet">50</div></div>
-        <button class="cbtn" id="dtb-plus">+</button></div>
-    </div>
-    <div class="act-row">
-      <button class="abtn go" id="dt-dragon-btn"></button>
-      <button class="abtn" id="dt-tie-btn"></button>
-      <button class="abtn go" id="dt-tiger-btn"></button>
-    </div>
-  </div>
-</section>
-
 <!-- ===== SIC BO ===== -->
 <!-- ===== CASINO WAR ===== -->
-<section class="screen" id="s-war">
-  <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="war-title">Casino War</h2><div class="bal" id="war-bal">0</div></div>
-  <div class="gwrap">
-    <div class="felt"><div class="war-table">
-      <div class="war-side"><div class="seat-label" id="war-you-label"></div><div class="hand" id="war-player"></div></div>
-      <div class="war-vs">VS</div>
-      <div class="war-side"><div class="seat-label" id="war-dealer-label"></div><div class="hand" id="war-dealer"></div></div>
-    </div><div class="result" id="war-result"></div><div class="war-rule" id="war-rule"></div></div>
-    <div class="betbar" id="war-betbar"><div class="betrow"><button class="cbtn" id="warb-minus">−</button>
-      <div><div class="lbl" id="war-bet-label"></div><div class="amt" id="war-bet">25</div></div><button class="cbtn" id="warb-plus">+</button></div></div>
-    <div class="act-row" id="war-deal-row"><button class="abtn go" id="war-deal"></button></div>
-    <div class="act-row hidden" id="war-tie-row"><button class="abtn no" id="war-surrender"></button><button class="abtn go" id="war-go"></button></div>
-  </div>
-</section>
-
 <!-- ===== SIC BO ===== -->
-<section class="screen" id="s-sicbo">
-  <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="t-sicbo"></h2><div class="bal" id="sicbo-bal">0</div></div>
-  <div class="gwrap">
-    <div class="felt">
-      <div class="dice-row" id="sicbo-dice"></div>
-      <div class="result" id="sicbo-result"></div>
-    </div>
-    <div class="betbar">
-      <div class="betrow"><button class="cbtn" id="sbb-minus">−</button>
-        <div><div class="lbl" id="t-bet10"></div><div class="amt" id="sicbo-bet">50</div></div>
-        <button class="cbtn" id="sbb-plus">+</button></div>
-      <div class="sicbo-grid" id="sicbo-grid"></div>
-    </div>
-    <div class="act-row">
-      <button class="abtn no" id="sicbo-clear"></button>
-      <button class="abtn go" id="sicbo-roll" style="font-family:var(--ff-disp)"></button>
-    </div>
-  </div>
-</section>
-
 <!-- ===== CHUCK-A-LUCK ===== -->
-<section class="screen" id="s-chuck">
-  <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="chuck-title">Chuck-a-Luck</h2><div class="bal" id="chuck-bal">0</div></div>
-  <div class="gwrap"><div class="felt"><div class="dice-row" id="chuck-dice"></div><div class="result" id="chuck-result"></div></div>
-    <div class="betbar"><div class="betrow"><button class="cbtn" id="chuckb-minus">−</button><div><div class="lbl" id="chuck-bet-label"></div><div class="amt" id="chuck-bet">25</div></div><button class="cbtn" id="chuckb-plus">+</button></div>
-      <div class="chuck-picks" id="chuck-picks"></div><div class="chuck-note" id="chuck-note"></div></div>
-    <div class="act-row"><button class="abtn go" id="chuck-roll"></button></div>
-  </div>
-</section>
-
-
-
 <!-- ===== KENO ===== -->
 <section class="screen" id="s-keno">
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
@@ -1117,28 +1038,6 @@ input:focus{border-color:var(--gold);outline:none}
 </section>
 
 <!-- ===== CRAPS ===== -->
-<section class="screen" id="s-craps">
-  <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button>
-    <h2 id="t-craps"></h2><div class="bal" id="craps-bal">0</div></div>
-  <div class="gwrap">
-    <div class="felt">
-      <div class="dice-row" id="craps-dice"></div>
-      <div class="craps-point" id="craps-point"></div>
-      <div class="result" id="craps-result"></div>
-    </div>
-    <div class="betbar">
-      <div class="betrow"><button class="cbtn" id="crb2-minus">−</button>
-        <div><div class="lbl" id="t-bet13"></div><div class="amt" id="craps-bet">50</div></div>
-        <button class="cbtn" id="crb2-plus">+</button></div>
-    </div>
-    <div class="act-row">
-      <button class="abtn go" id="craps-roll" style="font-family:var(--ff-disp);font-size:17px"></button>
-    </div>
-  </div>
-</section>
-
-
-
 <!-- ===== STATS ===== -->
 <section class="screen" id="s-stats">
   <div class="topbar"><button class="back" data-go="home"><span class="arr">←</span></button><h2 id="t-stats2"></h2></div>
@@ -1226,7 +1125,7 @@ input:focus{border-color:var(--gold);outline:none}
    AppNest Casino — v3.0.0
    Lobby + Slots + Blackjack + Roulette, shared virtual chips.
    ========================================================================= */
-const VERSION = "3.2.0";
+const VERSION = "3.3.0";
 
 const LANG = {
 he:{ dir:"rtl", name:"עברית",
@@ -1468,7 +1367,7 @@ const DEFAULTS = {
   daily:{last:"", streak:0},           // last claim date (YYYY-MM-DD) + consecutive-day streak
   vipXP:0,                             // grows with every wager; drives the VIP level
   ach:{},                             // unlocked achievement ids -> true
-  pending:{}, bjRound:null, talk:true, haptic:true, s5theme:"egypt", slotBets:{}, pendingSpin:false, cardBets:{}, rounds:{},
+  pending:{}, bjRound:null, talk:true, haptic:true, s5theme:"egypt", slotBets:{}, pendingSpin:false, cardBets:{}, tabBets:{}, rounds:{},
   poker3d:{played:0,won:0,bestHand:-1,biggestPot:0,peak:START_CHIPS,migrated:false}
 };
 let S = JSON.parse(JSON.stringify(DEFAULTS));
@@ -1506,6 +1405,10 @@ function normalizeState(input, strict=false){
     if(k==="poker"&&!(Array.isArray(r.seats)&&r.seats.length<=4&&r.seats[0]&&r.seats[0].me&&r.seats.every(s=>okCards(s.cards)&&s.cards.length===2&&Number.isFinite(s.chips)&&(s.me||(/^[A-Z][a-z]{1,6}$/.test(s.name)&&nn(s.bet)))))) continue;
     out.rounds[k]=r; }
   const vr=rs.videopoker; if(vr&&nn(vr.bet)&&vr.bet&&okCards(vr.hand)&&vr.hand.length===5&&okCards(vr.next)&&vr.next.length===5&&idx(vr.held,5,5)) out.rounds.videopoker=vr;
+  const ZN={baccarat:["player","tie","banker"],dragon:["dragon","tie","tiger"],war:["war"],sicbo:["small","triple","big"],chuck:["1","2","3","4","5","6"],craps:["pass"]},tb=input.tabBets&&typeof input.tabBets==="object"?input.tabBets:{};
+  out.tabBets={}; for(const g in ZN){ const b=tb[g]; if(!b||typeof b!=="object") continue; out.tabBets[g]={}; ZN[g].forEach(z=>{ if(nn(b[z])&&b[z]&&b[z]<=1e8) out.tabBets[g][z]=b[z]; }); }
+  const cw=rs.war,cc=rs.craps; if(cw&&nn(cw.bet)&&cw.bet&&okCards([cw.a,cw.b])&&okCards(cw.next)&&cw.next.length===2) out.rounds.war=cw;
+  if(cc&&nn(cc.bet)&&cc.bet&&[4,5,6,8,9,10].includes(cc.point)) out.rounds.craps=cc;
   const p3 = input.poker3d && typeof input.poker3d === "object" ? input.poker3d : {};
   out.poker3d = {
     played:finiteNumber(p3.played,0,0), won:finiteNumber(p3.won,0,0),
@@ -1591,7 +1494,7 @@ function recordOutcome(game, profit){
 function refreshChips(){
   const t = "💰 " + fmt(S.chips);
   const hc = $("home-chips"); if(hc) hc.textContent = t;
-  ["slot-bal","bj-bal","roul-bal","card-bal","videopoker-bal","scratch-bal","mines-bal","plinko-bal","crash-bal","baccarat-bal","dragon-bal","war-bal","sicbo-bal","chuck-bal","keno-bal","wheel-bal","craps-bal"].forEach(id=>{ const e = $(id); if(e) e.textContent = fmt(S.chips); });
+  ["slot-bal","bj-bal","roul-bal","card-bal","videopoker-bal","scratch-bal","mines-bal","plinko-bal","crash-bal","felt-bal","keno-bal","wheel-bal"].forEach(id=>{ const e = $(id); if(e) e.textContent = fmt(S.chips); });
   if(S.chips < 1 && current !== "home") checkBroke();
   if(typeof refreshVipHome === "function") refreshVipHome();
 }
@@ -1671,18 +1574,8 @@ function applyLang(){
   set("mines-start",T("m_start"));
   set("t-plinko",T("plinko")); set("t-bet6",T("bet")); set("t-pl-risk",T("pl_risk")); set("plinko-drop",T("pl_drop"));
   set("t-crash",T("crash")); set("t-bet7",T("bet")); set("crash-bet-btn",T("cr_bet"));
-  set("t-baccarat",T("baccarat")); set("t-bet8",T("bet")); set("t-bac-player",T("bac_player")); set("t-bac-banker",T("bac_banker"));
-  set("bac-player-btn",T("bac_player")); set("bac-banker-btn",T("bac_banker")); set("bac-tie-btn",T("bac_tie"));
-  set("t-dragon",T("dragon")); set("t-bet9",T("bet")); set("t-dt-dragon",T("dt_dragon")); set("t-dt-tiger",T("dt_tiger"));
-  set("dt-dragon-btn",T("dt_dragon")); set("dt-tiger-btn",T("dt_tiger")); set("dt-tie-btn",T("dt_tie"));
-  const warCopy=WAR_I18N[S.lang]||WAR_I18N.en;set("war-title",warCopy.name);set("war-you-label",T("you"));set("war-dealer-label",T("dealer"));set("war-rule",warCopy.rule);set("war-bet-label",T("bet"));set("war-surrender",warCopy.surrender);set("war-go",warCopy.war);
-  if(typeof warState!=="undefined")renderWarControls();
-  set("t-sicbo",T("sicbo")); set("t-bet10",T("bet")); set("sicbo-roll",T("sb_roll")); set("sicbo-clear",T("clear"));
-  const chuckCopy=CHUCK_I18N[S.lang]||CHUCK_I18N.en;set("chuck-title",chuckCopy.name);set("chuck-bet-label",T("bet"));set("chuck-note",chuckCopy.note);set("chuck-roll",chuckCopy.roll);
-  if(typeof chuckPick!=="undefined")buildChuckPicks();
   set("t-keno",T("keno")); set("t-bet11",T("bet")); set("keno-draw",T("kn_draw")); set("keno-clear",T("kn_clear")); set("keno-auto",T("kn_auto"));
   set("t-wheel",T("wheel")); set("t-bet12",T("bet")); if(typeof wofButtonLabel==="function")wofButtonLabel();else set("wheel-spin",T("wh_spin"));
-  set("t-craps",T("craps")); set("t-bet13",T("bet")); set("craps-roll",T("cr_roll"));
   set("t-ante",T("ante"));
   set("t-bet",T("bet")); set("t-bet2",T("bet"));
   set("bj-deal",T("deal"));
@@ -1714,7 +1607,7 @@ function applyTheme(){
 }
 
 /* ================= NAVIGATION ================= */
-const SCREENS = {home:"s-home",zone:"s-zone",slots:"s-slot",bj:"s-bj",roul:"s-roul",poker:"s-card",threecard:"s-card",caribbean:"s-card",paigow:"s-card",videopoker:"s-videopoker",poker3d:"s-poker3d",scratch:"s-scratch",slots5:"s-slot",fruits:"s-slot",neon:"s-slot",treasure:"s-slot",mines:"s-mines",plinko:"s-plinko",crash:"s-crash",ultimate:"s-card",baccarat:"s-baccarat",dragon:"s-dragon",war:"s-war",sicbo:"s-sicbo",chuck:"s-chuck",keno:"s-keno",wheel:"s-wheel",craps:"s-craps",rewards:"s-rewards",stats:"s-stats",settings:"s-set",about:"s-about"};
+const SCREENS = {home:"s-home",zone:"s-zone",slots:"s-slot",bj:"s-bj",roul:"s-roul",poker:"s-card",threecard:"s-card",caribbean:"s-card",paigow:"s-card",videopoker:"s-videopoker",poker3d:"s-poker3d",scratch:"s-scratch",slots5:"s-slot",fruits:"s-slot",neon:"s-slot",treasure:"s-slot",mines:"s-mines",plinko:"s-plinko",crash:"s-crash",ultimate:"s-card",baccarat:"s-felt",dragon:"s-felt",war:"s-felt",sicbo:"s-felt",chuck:"s-felt",keno:"s-keno",wheel:"s-wheel",craps:"s-felt",rewards:"s-rewards",stats:"s-stats",settings:"s-set",about:"s-about"};
 let current = "home";
 function poker3dConfig(){ return {chips:S.chips,name:S.name,lang:S.lang,theme:S.theme,mode:S.mode,sound:S.sound,stats:S.poker3d}; }
 function syncPoker3DState(data){
@@ -1768,10 +1661,7 @@ function go(name){
   }
   const shortRoundBusy =
     (current === "roul" && typeof spinningWheel !== "undefined" && spinningWheel) ||
-    (current === "bj" && typeof bjState !== "undefined" && bjState === "dealer") ||
-    (current === "sicbo" && typeof sicboRolling !== "undefined" && sicboRolling) ||
-    (current === "chuck" && typeof chuckRolling !== "undefined" && chuckRolling) ||
-    (current === "craps" && typeof crapsRolling !== "undefined" && crapsRolling);
+    (current === "bj" && typeof bjState !== "undefined" && bjState === "dealer");
   if(shortRoundBusy){ toast(T("spinning")); return; }
   document.querySelectorAll(".screen").forEach(s=>{ s.classList.remove("on"); s.setAttribute("aria-hidden","true"); });
   $(SCREENS[name]).classList.add("on"); $(SCREENS[name]).setAttribute("aria-hidden","false");
@@ -1787,14 +1677,9 @@ function go(name){
   if(name === "mines") enterMines();
   if(name === "plinko") enterPlinko();
   if(name === "crash") enterCrash();
-  if(name === "baccarat") enterBaccarat();
-  if(name === "dragon") enterDragon();
-  if(name === "war") enterWar();
-  if(name === "sicbo") enterSicbo();
-  if(name === "chuck") enterChuck();
+  if(SCREENS[name] === "s-felt") enterFelt();
   if(name === "keno") enterKeno();
   if(name === "wheel") enterWof();
-  if(name === "craps") enterCraps();
   if(name === "stats") buildStats();
   if(name === "rewards") buildRewards();
   if(name !== "home" && name !== "zone" && name !== "stats" && name !== "settings" && name !== "about") S.stats.games++;
@@ -2057,262 +1942,7 @@ function cardHTML(card, faceDown){
 <script src="js/tables.js"></script>
 <script src="js/slots.js"></script>
 <script src="js/poker.js"></script>
-
-<script>
-"use strict";
-/* =========================================================================
-   GAMES 10-12 — BACCARAT · DRAGON TIGER · SIC BO
-   (reuse SUITS/RANKS/freshDeck/cardHTML from the blackjack block)
-   ========================================================================= */
-
-/* ---------- BACCARAT ---------- */
-let baccaratBet = 50;
-function bacCardValue(card){ // baccarat: A=1, 2-9 face, 10/J/Q/K=0
-  const r = card.r;               // 0=A,1..8=2..9,9=10,10=J,11=Q,12=K
-  if(r === 0) return 1;
-  if(r >= 9) return 0;
-  return r + 1;
-}
-function bacTotal(hand){ return hand.reduce((a,c)=>a+bacCardValue(c),0) % 10; }
-function enterBaccarat(){
-  baccaratBet = Math.min(Math.max(50, baccaratBet), Math.max(50, S.chips));
-  $("baccarat-bet").textContent = fmt(baccaratBet);
-  $("bac-player-hand").innerHTML = ""; $("bac-banker-hand").innerHTML = "";
-  $("bac-pscore").textContent = ""; $("bac-bscore").textContent = "";
-  $("bac-result").className = "result"; $("bac-result").textContent = T("bac_pick");
-  checkBroke();
-}
-$("bacb-minus").onclick = ()=>{ baccaratBet = Math.max(50, baccaratBet-50); $("baccarat-bet").textContent = fmt(baccaratBet); blip(600,.03); };
-$("bacb-plus").onclick  = ()=>{ baccaratBet = Math.min(S.chips, baccaratBet+50); $("baccarat-bet").textContent = fmt(baccaratBet); blip(700,.03); };
-
-function baccaratPlay(betOn){   // betOn: "player" | "banker" | "tie"
-  if(S.chips < baccaratBet){ toast(T("t_toolow")); checkBroke(); return; }
-  ac(); addChips(-baccaratBet); S.stats.hands++; wager(baccaratBet); save();
-  const deck = freshDeck();
-  const player = [deck.pop(), deck.pop()];
-  const banker = [deck.pop(), deck.pop()];
-  // natural check
-  let pt = bacTotal(player), bt = bacTotal(banker);
-  const natural = pt >= 8 || bt >= 8;
-  if(!natural){
-    // player draws on 0-5, stands on 6-7
-    let playerThird = null;
-    if(pt <= 5){ playerThird = deck.pop(); player.push(playerThird); pt = bacTotal(player); }
-    // banker drawing rules
-    const bDraw = ()=>{
-      if(playerThird === null){ return bt <= 5; }
-      const p3 = bacCardValue(playerThird);
-      if(bt <= 2) return true;
-      if(bt === 3) return p3 !== 8;
-      if(bt === 4) return p3 >= 2 && p3 <= 7;
-      if(bt === 5) return p3 >= 4 && p3 <= 7;
-      if(bt === 6) return p3 === 6 || p3 === 7;
-      return false;
-    };
-    if(bDraw()){ banker.push(deck.pop()); bt = bacTotal(banker); }
-  }
-  // render
-  $("bac-player-hand").innerHTML = player.map(c=>cardHTML(c,false)).join("");
-  $("bac-banker-hand").innerHTML = banker.map(c=>cardHTML(c,false)).join("");
-  $("bac-pscore").textContent = pt; $("bac-bscore").textContent = bt;
-  sfxCard();
-  // determine winner
-  let winner = pt > bt ? "player" : bt > pt ? "banker" : "tie";
-  let payout = 0, profit;
-  const res = $("bac-result");
-  if(betOn === winner){
-    if(winner === "player") payout = baccaratBet * 2;             // 1:1
-    else if(winner === "banker") payout = Math.floor(baccaratBet * 1.95); // 1:1 minus 5% commission
-    else payout = baccaratBet * 9;                                // tie 8:1 (+stake)
-    addChips(payout); profit = payout - baccaratBet;
-    res.className = "result win";
-    res.textContent = winner==="player"?T("bac_pwin",{a:fmt(profit)}):winner==="banker"?T("bac_bwin",{a:fmt(profit)}):T("bac_twin",{a:fmt(profit)});
-    profit >= baccaratBet*3 ? sfxBigWin() : sfxWin();
-  }else if(winner === "tie" && betOn !== "tie"){
-    // bet on player/banker but it's a tie -> push (stake back)
-    addChips(baccaratBet); profit = 0;
-    res.className = "result push"; res.textContent = T("bac_tie");
-    sfxChip();
-  }else{
-    profit = -baccaratBet;
-    res.className = "result lose"; res.textContent = T("bac_lose");
-    sfxLose();
-  }
-  recordOutcome("baccarat", profit);
-  refreshChips(); checkBroke();
-}
-$("bac-player-btn").onclick = ()=>baccaratPlay("player");
-$("bac-banker-btn").onclick = ()=>baccaratPlay("banker");
-$("bac-tie-btn").onclick    = ()=>baccaratPlay("tie");
-
-/* ---------- DRAGON TIGER ---------- */
-let dragonBet = 50;
-function enterDragon(){
-  dragonBet = Math.min(Math.max(50, dragonBet), Math.max(50, S.chips));
-  $("dragon-bet").textContent = fmt(dragonBet);
-  $("dt-dragon-hand").innerHTML = ""; $("dt-tiger-hand").innerHTML = "";
-  $("dt-result").className = "result"; $("dt-result").textContent = T("dt_pick");
-  checkBroke();
-}
-$("dtb-minus").onclick = ()=>{ dragonBet = Math.max(50, dragonBet-50); $("dragon-bet").textContent = fmt(dragonBet); blip(600,.03); };
-$("dtb-plus").onclick  = ()=>{ dragonBet = Math.min(S.chips, dragonBet+50); $("dragon-bet").textContent = fmt(dragonBet); blip(700,.03); };
-
-function dragonPlay(betOn){   // "dragon" | "tiger" | "tie"
-  if(S.chips < dragonBet){ toast(T("t_toolow")); checkBroke(); return; }
-  ac(); addChips(-dragonBet); S.stats.hands++; wager(dragonBet); save();
-  const deck = freshDeck();
-  const dragon = deck.pop(), tiger = deck.pop();
-  // rank value: A low (0) .. K high (12), straight card comparison
-  const dv = dragon.r, tv = tiger.r;
-  $("dt-dragon-hand").innerHTML = cardHTML(dragon,false);
-  $("dt-tiger-hand").innerHTML = cardHTML(tiger,false);
-  sfxCard();
-  let winner = dv > tv ? "dragon" : tv > dv ? "tiger" : "tie";
-  let payout = 0, profit;
-  const res = $("dt-result");
-  if(betOn === winner){
-    if(winner === "tie") payout = dragonBet * 12;   // tie 11:1
-    else payout = dragonBet * 2;                    // 1:1
-    addChips(payout); profit = payout - dragonBet;
-    res.className = "result win";
-    res.textContent = winner==="dragon"?T("dt_dwin",{a:fmt(profit)}):winner==="tiger"?T("dt_twin",{a:fmt(profit)}):T("dt_tiewin",{a:fmt(profit)});
-    profit >= dragonBet*3 ? sfxBigWin() : sfxWin();
-  }else if(winner === "tie" && betOn !== "tie"){
-    // on a tie, player/tiger bets lose half in real DT; we keep it simple: push
-    addChips(Math.floor(dragonBet/2)); profit = -Math.floor(dragonBet/2);
-    res.className = "result push"; res.textContent = T("dt_tie");
-    sfxChip();
-  }else{
-    profit = -dragonBet;
-    res.className = "result lose"; res.textContent = T("dt_lose");
-    sfxLose();
-  }
-  recordOutcome("dragonTiger", profit);
-  refreshChips(); checkBroke();
-}
-$("dt-dragon-btn").onclick = ()=>dragonPlay("dragon");
-$("dt-tiger-btn").onclick  = ()=>dragonPlay("tiger");
-$("dt-tie-btn").onclick    = ()=>dragonPlay("tie");
-
-/* ---------- SIC BO (3 dice) ---------- */
-let sicboBet = 50, sicboBets = {}, sicboRolling = false;   // key -> staked amount
-const SICBO_BETS = [
-  {key:"small", pay:1, test:t=>t>=4 && t<=10 && !sbTriple},
-  {key:"big",   pay:1, test:t=>t>=11 && t<=17 && !sbTriple},
-  {key:"triple",pay:30, test:(t,d)=>d[0]===d[1] && d[1]===d[2]}
-];
-let sbTriple = false, sbLastDice = [1,1,1];
-function enterSicbo(){
-  sicboBet = Math.min(Math.max(50, sicboBet), Math.max(50, S.chips));
-  $("sicbo-bet").textContent = fmt(sicboBet);
-  sicboBets = {};
-  renderSicboDice(sbLastDice, false);
-  $("sicbo-result").className = "result"; $("sicbo-result").textContent = T("sb_pick");
-  buildSicboGrid();
-  checkBroke();
-}
-$("sbb-minus").onclick = ()=>{ sicboBet = Math.max(50, sicboBet-50); $("sicbo-bet").textContent = fmt(sicboBet); blip(600,.03); };
-$("sbb-plus").onclick  = ()=>{ sicboBet = Math.min(S.chips, sicboBet+50); $("sicbo-bet").textContent = fmt(sicboBet); blip(700,.03); };
-const DIE_FACES = ["","⚀","⚁","⚂","⚃","⚄","⚅"];
-function renderSicboDice(dice, rolling){
-  $("sicbo-dice").innerHTML = dice.map(d=>'<div class="die'+(rolling?" rolling":"")+'">'+DIE_FACES[d]+'</div>').join("");
-}
-function buildSicboGrid(){
-  const grid = $("sicbo-grid"); grid.innerHTML = "";
-  SICBO_BETS.forEach(b=>{
-    const cell = document.createElement("div");
-    cell.className = "sicbo-bet-cell" + (sicboBets[b.key]?" on":"");
-    cell.innerHTML = esc(T("sb_"+b.key)) + '<span class="odds">'+b.pay+':1</span>' +
-      (sicboBets[b.key]?'<span class="placed">'+fmt(sicboBets[b.key])+'</span>':'');
-    cell.onclick = ()=>{
-      if(S.chips < sicboBet){ toast(T("t_toolow")); return; }
-      sicboBets[b.key] = (sicboBets[b.key]||0) + sicboBet;
-      blip(700,.03); buildSicboGrid();
-    };
-    buttonize(cell, T("sb_"+b.key)+" · "+b.pay+":1"+(sicboBets[b.key]?" · "+fmt(sicboBets[b.key]):""));
-    cell.setAttribute("aria-pressed",String(!!sicboBets[b.key]));
-    grid.appendChild(cell);
-  });
-}
-$("sicbo-clear").onclick = ()=>{ sicboBets = {}; buildSicboGrid(); blip(500,.04); };
-$("sicbo-roll").onclick = ()=>{
-  const totalStake = Object.values(sicboBets).reduce((a,b)=>a+b,0);
-  if(totalStake === 0){ toast(T("sb_pick")); return; }
-  if(S.chips < totalStake){ toast(T("t_toolow")); return; }
-  ac(); addChips(-totalStake); S.stats.spins++; wager(totalStake); save();
-  sicboRolling = true;
-  // animate dice
-  renderSicboDice([1,1,1], true);
-  if(prefersReducedMotion()){ sicboResolve(totalStake); return; }
-  let ticks = 0;
-  const ti = setInterval(()=>{
-    renderSicboDice([1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)], true);
-    sfxTick();
-    if(++ticks > 10){ clearInterval(ti); sicboResolve(totalStake); }
-  }, 90);
-};
-function sicboResolve(totalStake){
-  const dice = [1+randomInt(6),1+randomInt(6),1+randomInt(6)];
-  sbLastDice = dice;
-  const total = dice[0]+dice[1]+dice[2];
-  sbTriple = dice[0]===dice[1] && dice[1]===dice[2];
-  renderSicboDice(dice, false);
-  let payout = 0;
-  SICBO_BETS.forEach(b=>{
-    const stake = sicboBets[b.key]; if(!stake) return;
-    if(b.test(total, dice)){ payout += stake * (b.pay + 1); }   // return stake + winnings
-  });
-  const profit = payout - totalStake;
-  const res = $("sicbo-result");
-  if(payout > 0){
-    addChips(payout);
-    res.className = "result win";
-    res.textContent = T("sb_result",{a:dice.join("-"),t:total}) + " · " + T("sb_won",{a:fmt(profit)});
-    profit >= totalStake*3 ? sfxBigWin() : sfxWin();
-  }else{
-    res.className = "result lose";
-    res.textContent = T("sb_result",{a:dice.join("-"),t:total}) + " · " + T("sb_lose");
-    sfxLose();
-  }
-  recordOutcome("sicbo", profit);
-  sicboRolling = false;
-  sicboBets = {}; buildSicboGrid();
-  refreshChips(); checkBroke();
-}
-</script>
-
-<script>
-"use strict";
-/* =========================================================================
-   GAME 20 — CHUCK-A-LUCK
-   Select one number. Three dice pay even money for each matching die.
-   Standard 1:1 / 2:1 / 3:1 profit schedule; theoretical house edge 7.87%.
-   ========================================================================= */
-let chuckBet=25,chuckPick=0,chuckRolling=false,chuckLastDice=[1,1,1];
-function chuckCopy(){return CHUCK_I18N[S.lang]||CHUCK_I18N.en;}
-function renderChuckDice(dice,rolling){$("chuck-dice").innerHTML=dice.map(d=>'<div class="die'+(rolling?' rolling':'')+'">'+DIE_FACES[d]+'</div>').join("");}
-function buildChuckPicks(){
-  const grid=$("chuck-picks");if(!grid)return;grid.innerHTML="";
-  for(let n=1;n<=6;n++){const b=document.createElement("button");b.className="chuck-pick"+(chuckPick===n?" on":"");b.textContent=n;b.setAttribute("aria-pressed",String(chuckPick===n));b.onclick=()=>{if(chuckRolling)return;chuckPick=n;buildChuckPicks();blip(650+n*35,.04);};grid.appendChild(b);}
-  $("chuck-note").textContent=chuckCopy().note;$("chuck-roll").textContent=chuckCopy().roll;
-}
-function enterChuck(){chuckBet=Math.min(Math.max(5,chuckBet),Math.max(5,S.chips));$("chuck-bet").textContent=fmt(chuckBet);renderChuckDice(chuckLastDice,false);buildChuckPicks();$("chuck-result").className="result";$("chuck-result").textContent=chuckCopy().pick;checkBroke();}
-$("chuckb-minus").onclick=()=>{if(chuckRolling)return;chuckBet=Math.max(5,chuckBet-5);$("chuck-bet").textContent=fmt(chuckBet);blip(600,.03);};
-$("chuckb-plus").onclick=()=>{if(chuckRolling)return;chuckBet=Math.min(S.chips,chuckBet+5);$("chuck-bet").textContent=fmt(chuckBet);blip(700,.03);};
-$("chuck-roll").onclick=()=>{
-  const c=chuckCopy();if(chuckRolling)return;if(!chuckPick){toast(c.choose);return;}if(S.chips<chuckBet){toast(T("t_toolow"));checkBroke();return;}
-  addChips(-chuckBet);wager(chuckBet);S.stats.spins++;chuckRolling=true;renderChuckDice([1,1,1],true);
-  if(prefersReducedMotion()){chuckResolve();return;}
-  let ticks=0;const timer=setInterval(()=>{renderChuckDice([1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)],true);sfxTick();if(++ticks>9){clearInterval(timer);chuckResolve();}},85);
-};
-function chuckResolve(){
-  const c=chuckCopy(),dice=[1+randomInt(6),1+randomInt(6),1+randomInt(6)];chuckLastDice=dice;renderChuckDice(dice,false);
-  const matches=dice.filter(d=>d===chuckPick).length,payout=matches?chuckBet*(matches+1):0,profit=payout-chuckBet,res=$("chuck-result");
-  if(payout){addChips(payout);res.className="result win";res.textContent=c.win.replace("{n}",fmt(matches)).replace("{a}",fmt(profit));matches===3?sfxBigWin():sfxWin();}
-  else{res.className="result lose";res.textContent=c.lose;sfxLose();}
-  recordOutcome("chuckALuck",profit);chuckRolling=false;refreshChips();checkBroke();
-}
-</script>
+<script src="js/felt.js"></script>
 
 <script>
 "use strict";
@@ -2506,86 +2136,6 @@ function wofResolve(seg){
   refreshChips(); checkBroke();
 }
 
-/* ---------- CRAPS (simplified Pass Line) ---------- */
-let crapsBet = 50, crapsPoint = 0, crapsState = "comeout", crapsRolling = false;
-function enterCraps(){
-  if(crapsState === "point"){
-    $("craps-bet").textContent = fmt(crapsBet);
-    $("craps-point").textContent = T("cr_point",{n:crapsPoint});
-    checkBroke();
-    return;
-  }
-  crapsBet = Math.min(Math.max(50, crapsBet), Math.max(50, S.chips));
-  $("craps-bet").textContent = fmt(crapsBet);
-  crapsPoint = 0; crapsState = "comeout";
-  renderCrapsDice([1,1], false);
-  $("craps-point").textContent = "";
-  $("craps-result").className = "result"; $("craps-result").textContent = T("cr_comeout");
-  checkBroke();
-}
-$("crb2-minus").onclick = ()=>{ if(crapsRolling || crapsState==="point") return; crapsBet = Math.max(50, crapsBet-50); $("craps-bet").textContent = fmt(crapsBet); blip(600,.03); };
-$("crb2-plus").onclick  = ()=>{ if(crapsRolling || crapsState==="point") return; crapsBet = Math.min(S.chips, crapsBet+50); $("craps-bet").textContent = fmt(crapsBet); blip(700,.03); };
-function renderCrapsDice(dice, rolling){
-  $("craps-dice").innerHTML = dice.map(d=>'<div class="die'+(rolling?" rolling":"")+'">'+DIE_FACES[d]+'</div>').join("");
-}
-$("craps-roll").onclick = ()=>{
-  if(crapsRolling) return;
-  // on come-out, this places the pass-line bet
-  if(crapsState === "comeout"){
-    if(S.chips < crapsBet){ toast(T("t_toolow")); checkBroke(); return; }
-    ac(); addChips(-crapsBet); S.stats.spins++; wager(crapsBet); save();
-  }
-  crapsRolling = true; $("craps-roll").disabled = true;
-  renderCrapsDice([1,1], true);
-  if(prefersReducedMotion()){ crapsResolveRoll(); return; }
-  let ticks = 0;
-  const ti = setInterval(()=>{
-    renderCrapsDice([1+(Math.random()*6|0),1+(Math.random()*6|0)], true);
-    sfxTick();
-    if(++ticks > 9){ clearInterval(ti); crapsResolveRoll(); }
-  }, 90);
-};
-function crapsResolveRoll(){
-  const dice = [1+randomInt(6), 1+randomInt(6)];
-  const total = dice[0]+dice[1];
-  renderCrapsDice(dice, false);
-  crapsRolling = false; $("craps-roll").disabled = false;
-  const res = $("craps-result");
-  if(crapsState === "comeout"){
-    if(total === 7 || total === 11){
-      // natural win
-      const win = crapsBet*2; addChips(win); recordOutcome("craps", win-crapsBet);
-      res.className = "result win"; res.textContent = T("cr_natural",{a:fmt(win-crapsBet)});
-      sfxWin(); crapsState = "comeout"; $("craps-point").textContent = "";
-    }else if(total === 2 || total === 3 || total === 12){
-      // craps loss
-      recordOutcome("craps", -crapsBet);
-      res.className = "result lose"; res.textContent = T("cr_craps");
-      sfxLose(); crapsState = "comeout"; $("craps-point").textContent = "";
-    }else{
-      // point set
-      crapsPoint = total; crapsState = "point";
-      $("craps-point").textContent = T("cr_point",{n:total});
-      res.className = "result"; res.textContent = T("cr_point_set",{n:total});
-      sfxChip();
-    }
-  }else{
-    // point phase: hit point = win, 7 = lose
-    if(total === crapsPoint){
-      const win = crapsBet*2; addChips(win); recordOutcome("craps", win-crapsBet);
-      res.className = "result win"; res.textContent = T("cr_hit_point",{a:fmt(win-crapsBet)});
-      sfxWin(); crapsState = "comeout"; crapsPoint = 0; $("craps-point").textContent = "";
-    }else if(total === 7){
-      recordOutcome("craps", -crapsBet);
-      res.className = "result lose"; res.textContent = T("cr_seven_out");
-      sfxLose(); crapsState = "comeout"; crapsPoint = 0; $("craps-point").textContent = "";
-    }else{
-      res.className = "result"; res.textContent = T("cr_point",{n:crapsPoint}) + " · " + T("cr_rolling");
-      sfxTick();
-    }
-  }
-  refreshChips(); checkBroke();
-}
 </script>
 
 <script>
@@ -3317,49 +2867,6 @@ function buildRewards(){
 }
 </script>
 
-
-<script>
-"use strict";
-/* =========================================================================
-   GAME 19 — CASINO WAR
-   ========================================================================= */
-let warBet=25,warDeck=[],warState="ready";
-function warCopy(){return WAR_I18N[S.lang]||WAR_I18N.en;}
-function warValue(card){return card.r===0?13:card.r;}
-function renderWarControls(){
-  const c=warCopy(),tie=warState==="tie";$("war-title").textContent=c.name;$("war-rule").textContent=c.rule;$("war-you-label").textContent=T("you");$("war-dealer-label").textContent=T("dealer");$("war-bet-label").textContent=T("bet");
-  $("war-bet").textContent=fmt(warBet);$("war-deal").textContent=warState==="done"?c.next:c.deal;$("war-surrender").textContent=c.surrender;$("war-go").textContent=c.war;
-  $("war-deal-row").classList.toggle("hidden",tie);$("war-tie-row").classList.toggle("hidden",!tie);$("war-betbar").classList.toggle("hidden",tie);$("war-go").disabled=tie&&S.chips<warBet;
-}
-function enterWar(){
-  warBet=Math.min(Math.max(5,warBet),Math.max(5,S.chips));
-  if(warState!=="tie"){warState="ready";$("war-player").innerHTML="";$("war-dealer").innerHTML="";$("war-result").className="result";$("war-result").textContent="";}
-  renderWarControls();checkBroke();
-}
-function warShow(player,dealer){$("war-player").innerHTML=cardHTML(player,false);$("war-dealer").innerHTML=cardHTML(dealer,false);sfxCard();}
-function warFinish(profit,msg,cls){const res=$("war-result");res.className="result "+cls;res.textContent=msg;recordOutcome("casinoWar",profit);warState="done";renderWarControls();profit>0?sfxWin():profit===0?sfxChip():sfxLose();refreshChips();checkBroke();}
-$("warb-minus").onclick=()=>{warBet=Math.max(5,warBet-5);renderWarControls();blip(600,.03);};
-$("warb-plus").onclick=()=>{warBet=Math.min(S.chips,warBet+5);renderWarControls();blip(700,.03);};
-$("war-deal").onclick=()=>{
-  if(warState==="done"){warState="ready";$("war-player").innerHTML="";$("war-dealer").innerHTML="";$("war-result").textContent="";renderWarControls();return;}
-  if(S.chips<warBet){toast(T("t_toolow"));checkBroke();return;}
-  addChips(-warBet);wager(warBet);S.stats.hands++;warDeck=freshDeck();const player=warDeck.pop(),dealer=warDeck.pop();warShow(player,dealer);
-  const pv=warValue(player),dv=warValue(dealer),c=warCopy();
-  if(pv>dv){addChips(warBet*2);warFinish(warBet,c.win.replace("{a}",fmt(warBet)),"win");}
-  else if(pv<dv)warFinish(-warBet,c.lose,"lose");
-  else{warState="tie";$("war-result").className="result push";$("war-result").textContent=c.tie;renderWarControls();sfxChip();}
-};
-$("war-surrender").onclick=()=>{
-  if(warState!=="tie")return;const returned=Math.floor(warBet/2);addChips(returned);warFinish(returned-warBet,warCopy().surrender,"push");
-};
-$("war-go").onclick=()=>{
-  if(warState!=="tie"||S.chips<warBet){toast(T("t_toolow"));return;}
-  addChips(-warBet);wager(warBet);for(let i=0;i<3;i++)warDeck.pop();const player=warDeck.pop(),dealer=warDeck.pop();warShow(player,dealer);
-  const win=warValue(player)>=warValue(dealer),c=warCopy();
-  if(win){addChips(warBet*3);const msg=warValue(player)===warValue(dealer)?c.secondtie:c.warwin;warFinish(warBet,msg.replace("{a}",fmt(warBet)),"win");}
-  else warFinish(-warBet*2,c.warlose,"lose");
-};
-</script>
 
 <script>
 /* ================= PWA + BOOT ================= */
